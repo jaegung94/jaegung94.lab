@@ -1,0 +1,21 @@
+# Modified for jaegung94.lab · karpenter v1.1.1 · Apache-2.0 · Source, attribution and changes in THIRD_PARTY_NOTICES.md.
+# helm pull oci://public.ecr.aws/karpenter/karpenter --version 1.1.1 --untar
+# 실습용으로 편집된 구성입니다. 공식 릴리스와 차이가 있습니다.
+# 버전 변경 시: update-charts.sh karpenter 실행
+
+apiVersion: v2
+name: karpenter
+description: A Helm chart for Karpenter, an open-source node provisioning project built for Kubernetes.
+type: application
+version: 1.1.1
+appVersion: 1.1.1
+keywords:
+  - cluster
+  - node
+  - provisioning
+  - autoscaling
+home: https://karpenter.sh
+sources:
+  - https://github.com/aws/karpenter-provider-aws
+annotations:
+  artifacthub.io/license: Apache-2.0

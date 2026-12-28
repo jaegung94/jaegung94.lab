@@ -1,0 +1,95 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 10s
+
+tests:
+  - name: normal traffic leaves the pager quiet
+    interval: 10s
+    input_series:
+      - series: 'demo_http_requests_total{job="checkout",service="checkout",status_class="2xx"}'
+        values: '0+20x36'
+      - series: 'demo_http_requests_total{job="checkout",service="checkout",status_class="5xx"}'
+        values: '0+0x36'
+    promql_expr_test:
+      - expr: 'count_over_time(ALERTS{alertname="CheckoutErrorBudgetBurn",alertstate="firing"}[6m])'
+        eval_time: 6m
+        exp_samples: []
+
+  - name: a ten-second spike exceeds the ratio but clears before paging
+    interval: 10s
+    input_series:
+      - series: 'demo_http_requests_total{job="checkout",service="checkout",status_class="2xx"}'
+        values: '0+20x30 600+20x35'
+      - series: 'demo_http_requests_total{job="checkout",service="checkout",status_class="5xx"}'
+        values: '0+0x30 20+0x35'
+    promql_expr_test:
+      - expr: 'ALERTS{alertname="CheckoutErrorBudgetBurn",alertstate="pending"}'
+        eval_time: 5m20s
+        exp_samples:
+          - labels: 'ALERTS{alertname="CheckoutErrorBudgetBurn",alertstate="pending",service="checkout",severity="page",team="checkout"}'
+            value: 1
+      - expr: 'count_over_time(ALERTS{alertname="CheckoutErrorBudgetBurn",alertstate="firing"}[6m])'
+        eval_time: 11m
+        exp_samples: []
+
+  - name: sustained ten percent failure pages once per service and clears after recovery
+    interval: 10s
+    input_series:
+      - series: 'demo_http_requests_total{job="checkout",instance="a",service="checkout",status_class="2xx"}'
+        values: '0+8x30 250+10x20'
+      - series: 'demo_http_requests_total{job="checkout",instance="a",service="checkout",status_class="5xx"}'
+        values: '0+2x30 60+0x20'
+      - series: 'demo_http_requests_total{job="checkout",instance="b",service="checkout",status_class="2xx"}'
+        values: '0+10x51'
+    alert_rule_test:
+      - eval_time: 1m30s
+        alertname: CheckoutErrorBudgetBurn
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: CheckoutErrorBudgetBurn
+        exp_alerts:
+          - exp_labels:
+              service: checkout
+              severity: page
+              team: checkout
+            exp_annotations:
+              summary: "체크아웃 오류 예산이 빠르게 소진되고 있습니다."
+              action: "Grafana에서 checkout의 5xx 로그를 열고 trace_id로 실패한 span을 확인하세요."
+      - eval_time: 6m10s
+        alertname: CheckoutErrorBudgetBurn
+        exp_alerts: []
+
+  - name: six failures a minute in a quiet service stay below the traffic floor
+    interval: 10s
+    input_series:
+      - series: 'demo_http_requests_total{job="checkout",service="checkout",status_class="5xx"}'
+        values: '0+1x36'
+    promql_expr_test:
+      - expr: 'count_over_time(ALERTS{alertname="CheckoutErrorBudgetBurn",alertstate="firing"}[6m])'
+        eval_time: 6m
+        exp_samples: []
+
+  - name: lost scrapes warn only while all checkout replicas are unreachable
+    interval: 10s
+    input_series:
+      - series: 'up{job="checkout",instance="a"}'
+        values: '0+0x36'
+      - series: 'up{job="checkout",instance="b"}'
+        values: '1+0x6 0+0x20 1+0x8'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: CheckoutMetricsUnavailable
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: CheckoutMetricsUnavailable
+        exp_alerts:
+          - exp_labels:
+              service: checkout
+              severity: warning
+              team: checkout
+            exp_annotations:
+              summary: "모든 체크아웃 타깃에서 메트릭 수집이 중단됐습니다."
+              action: "Prometheus의 Targets에서 checkout 타깃과 마지막 스크레이프 오류를 확인하세요."
+      - eval_time: 5m
+        alertname: CheckoutMetricsUnavailable
+        exp_alerts: []

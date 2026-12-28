@@ -1,0 +1,6 @@
+.claude/
+ops/runtime/logs/*.log
+ops/runtime/tmp/
+
+!ops/runtime/logs/.gitkeep
+!ops/runtime/outputs/.gitkeep

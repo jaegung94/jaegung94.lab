@@ -1,0 +1,5 @@
+# host group node_id
+# blank lines and lines starting with # are ignored
+10.0.1.10 edge haproxy-edge-a
+10.0.1.11 edge haproxy-edge-b
+10.0.1.12 internal haproxy-internal-a

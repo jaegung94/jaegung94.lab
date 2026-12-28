@@ -1,0 +1,12 @@
+# Claude Code 로컬 설정
+CLAUDE.local.md
+.claude/
+.claude/settings.local.json
+
+# macOS
+.DS_Store
+
+# 임시 파일
+*.tmp
+*.swp
+*~

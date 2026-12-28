@@ -1,0 +1,96 @@
+name: monitoring-lab
+
+services:
+  demo:
+    image: python:3.12-slim-bookworm
+    command: ["python", "-u", "/app/demo/server.py"]
+    environment:
+      LOG_FILE: /var/log/demo/checkout.jsonl
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+    volumes:
+      - ./demo:/app/demo:ro
+      - checkout-logs:/var/log/demo
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  traffic:
+    image: python:3.12-slim-bookworm
+    command: ["python", "-u", "/app/demo/traffic.py", "--url", "http://demo:8000", "--rate", "2"]
+    volumes:
+      - ./demo:/app/demo:ro
+    depends_on:
+      - demo
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager", "--cluster.listen-address="]
+    volumes:
+      - ./monitoring/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    ports:
+      - "127.0.0.1:9093:9093"
+
+  notification-sink:
+    image: python:3.12-slim-bookworm
+    command: ["python", "-u", "/app/sink.py"]
+    volumes:
+      - ./monitoring/alertmanager/sink.py:/app/sink.py:ro
+
+  alloy:
+    image: grafana/alloy:v1.22.0
+    command: ["run", "--storage.path=/var/lib/alloy/data", "/etc/alloy/config.alloy"]
+    volumes:
+      - ./monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - checkout-logs:/var/log/demo:ro
+      - alloy-data:/var/lib/alloy/data
+
+  loki:
+    image: grafana/loki:3.7.10
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    volumes:
+      - ./monitoring/loki/loki.yml:/etc/loki/local-config.yaml:ro
+      - loki-data:/loki
+
+  tempo:
+    image: grafana/tempo:2.10.10
+    command: ["-config.file=/etc/tempo.yml"]
+    volumes:
+      - ./monitoring/tempo/tempo.yml:/etc/tempo.yml:ro
+      - tempo-data:/var/tempo
+
+  grafana:
+    image: grafana/grafana:12.4.16
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  smoke:
+    image: python:3.12-slim-bookworm
+    profiles: ["check"]
+    command: ["python", "-u", "/checks/signals.py"]
+    volumes:
+      - ./checks:/checks:ro
+
+volumes:
+  checkout-logs:
+  prometheus-data:
+  alertmanager-data:
+  alloy-data:
+  loki-data:
+  tempo-data:
+  grafana-data:

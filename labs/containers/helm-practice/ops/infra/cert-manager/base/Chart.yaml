@@ -1,0 +1,22 @@
+# Modified for jaegung94.lab · cert-manager v1.16.2 · Apache-2.0 · Source, attribution and changes in THIRD_PARTY_NOTICES.md.
+# helm pull jetstack/cert-manager --version v1.16.2 --untar
+# 실습용으로 편집된 구성입니다. 공식 릴리스와 차이가 있습니다.
+# 버전 변경 시: update-charts.sh cert-manager 실행
+
+apiVersion: v2
+name: cert-manager
+description: A Helm chart for cert-manager
+type: application
+version: v1.16.2
+appVersion: v1.16.2
+keywords:
+  - cert-manager
+  - certificates
+  - ACME
+  - TLS
+  - PKI
+home: https://cert-manager.io
+sources:
+  - https://github.com/cert-manager/cert-manager
+annotations:
+  artifacthub.io/license: Apache-2.0

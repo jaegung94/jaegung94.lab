@@ -1,0 +1,12 @@
+{{/* Modified lab template. Helm scaffold portions: Copyright The Helm Authors. Apache-2.0. See THIRD_PARTY_NOTICES.md. */}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "production-app.configMapName" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "production-app.labels" . | nindent 4 }}
+data:
+  {{- range $key, $value := .Values.config }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
