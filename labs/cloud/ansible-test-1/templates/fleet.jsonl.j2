@@ -1,0 +1,14 @@
+{% for host in ansible_play_hosts_all | sort %}
+{% set probe = hostvars[host].fleet_probe %}
+{% set facts = probe.get('ansible_facts', {}) %}
+{% if probe.get('unreachable') %}
+{% set status = 'unreachable' %}
+{% elif probe.get('failed') %}
+{% set status = 'failed' %}
+{% elif not ('ansible_kernel' in facts and 'ansible_distribution' in facts and 'ansible_distribution_version' in facts and 'ansible_architecture' in facts) %}
+{% set status = 'incomplete' %}
+{% else %}
+{% set status = 'ok' %}
+{% endif %}
+{{ {'host': host, 'status': status, 'os': facts.get('ansible_distribution'), 'version': facts.get('ansible_distribution_version'), 'kernel': facts.get('ansible_kernel'), 'arch': facts.get('ansible_architecture')} | to_json }}
+{% endfor %}

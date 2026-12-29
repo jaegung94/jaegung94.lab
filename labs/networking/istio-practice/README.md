@@ -1,47 +1,53 @@
-# istio-practice
+[jaegung94.lab](../../../README.md) / [네트워크와 서버](../README.md)
 
-A hands-on knowledge base for running Istio on EKS — built from real operational experience.
+# Istio
 
-- **Environment**: EKS / Istio 1.28.3
-- **Namespaces**: control plane `istio-system` · app `default` · gateway `istio-ingress`
+> **첫 질문**　[새 버전에 요청 일부만 보내려면?](docs/03-traffic-management/virtualservice-guide.md)
+
+EKS에서 Istio로 서비스 간 트래픽을 나누고 통신을 보호하는 과정을 실습합니다.
+
+- **환경**　EKS / Istio 1.28.3
+- **네임스페이스**　control plane `istio-system` · app `default` · gateway `istio-ingress`
 
 ---
 
-## 어디서 시작할까
+## 시작하기
 
-- 문서 지도: `docs/README.md`
-- Nginx 관점 비교: `docs/01-foundations/nginx-vs-istio.md`
-- 첫 문서: `docs/02-installation/install.md`
-- 운영 보조 자료: `ops/README.md`
-- AI 작업 지침: `CLAUDE.md`
+- [문서 목차](docs/README.md)
+- [Nginx 관점 비교](docs/01-foundations/nginx-vs-istio.md)
+- [첫 문서](docs/02-installation/install.md)
+- [실습 자료](ops/README.md)
+- [원본 AI 작업 지침](assistant-guide.md)
 
 ## 구조
 
 | 경로 | 내용 |
 |------|------|
-| `docs/` | 개념, 설치, 트래픽 관리, 보안, 관측, Envoy, 표준, 템플릿, AI 지침 |
-| `ops/` | 샘플 앱과 Istio 리소스 YAML |
-| `CLAUDE.md` | 이 레포에서 Claude가 참고할 작업 지침 |
+| [docs/](docs/README.md) | 개념, 설치, 트래픽 관리, 보안, 관측, Envoy, 표준, 템플릿, AI 지침 |
+| [ops/](ops/README.md) | 샘플 앱과 Istio 리소스 YAML |
+| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
 
 ---
 
-## Table of Contents
+## 목차
 
-- [어디서 시작할까](#어디서-시작할까)
+- [시작하기](#시작하기)
 - [구조](#구조)
-- [Learning Path](#learning-path)
-- [Documents](#documents)
+- [학습 순서](#학습-순서)
+- [문서 목록](#문서-목록)
   - [Installation](#-installation-4-docs)
   - [Traffic Management](#-traffic-management-11-docs)
   - [Security](#-security-8-docs)
   - [Observability](#-observability-6-docs)
   - [Envoy Deep Dive](#-envoy-deep-dive-7-docs)
 - [상세 구조](#상세-구조)
-- [Key Concept Summary](#key-concept-summary)
+- [핵심 개념 요약](#핵심-개념-요약)
 
 ---
 
-## Learning Path
+<a id="learning-path"></a>
+
+## 학습 순서
 
 ```
 1. Installation      → docs/02-installation/
@@ -68,13 +74,15 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 ---
 
-## Documents
+<a id="documents"></a>
+
+## 문서 목록
 
 ### 🧭 Concepts (1 doc)
 
 > Nginx와 비교해 Istio의 역할, 기능, 성능 비용, 운영 방식을 이해
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [nginx-vs-istio.md](./docs/01-foundations/nginx-vs-istio.md) | Nginx upstream/location/proxy_pass 관점에서 Istio Gateway, VirtualService, DestinationRule, mTLS, observability를 매핑 |
 
@@ -84,7 +92,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 > Istio 설치, 업그레이드, 사이드카 주입 원리, 성능 튜닝
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [install.md](./docs/02-installation/install.md) | Install Istio (Base, Istiod, Ingress Gateway) via Helm |
 | [mutatingadmissionwebhook-example.md](./docs/02-installation/mutatingadmissionwebhook-example.md) | How sidecar auto-injection works (MutatingAdmissionWebhook) and troubleshooting |
@@ -99,7 +107,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 #### Basics
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [virtualservice-guide.md](./docs/03-traffic-management/virtualservice-guide.md) | VirtualService — weight, path matching, header-based routing |
 | [destinationrule-guide.md](./docs/03-traffic-management/destinationrule-guide.md) | DestinationRule — subset definition, load balancing, circuit breaker |
@@ -109,7 +117,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 #### Deep Dive
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [circuit-breaker-guide.md](./docs/03-traffic-management/circuit-breaker-guide.md) | Circuit Breaker — Outlier Detection, connection pool limits |
 | [fault-injection-guide.md](./docs/03-traffic-management/fault-injection-guide.md) | Fault Injection — simulate delays and aborts for resilience testing |
@@ -126,7 +134,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 #### Basics
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [mtls-guide.md](./docs/04-security/mtls-guide.md) | mTLS — PeerAuthentication, STRICT/PERMISSIVE modes |
 | [tls-mtls-handshake-flow.md](./docs/04-security/tls-mtls-handshake-flow.md) | TLS/mTLS handshake — TCP 3-way handshake, Gateway termination, 내부 mTLS 재암호화 흐름 |
@@ -135,7 +143,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 #### Deep Dive
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [mtls-certificate-lifecycle.md](./docs/04-security/mtls-certificate-lifecycle.md) | SPIFFE/SVID certificate issuance and renewal — istiod CA and SDS internals |
 | [mtls-migration-guide.md](./docs/04-security/mtls-migration-guide.md) | PERMISSIVE → STRICT migration — step-by-step with rollback procedures |
@@ -150,7 +158,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 #### Basics
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [observability-guide.md](./docs/05-observability/observability-guide.md) | Observability stack overview — Prometheus, Grafana, Jaeger setup |
 | [install-kiali.md](./docs/05-observability/install-kiali.md) | Kiali — install and use service graph visualization |
@@ -158,7 +166,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 #### Deep Dive
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [prometheus-metrics.md](./docs/05-observability/prometheus-metrics.md) | Istio standard metrics, Envoy raw stats, custom labels, alerting queries |
 | [distributed-tracing-guide.md](./docs/05-observability/distributed-tracing-guide.md) | B3/W3C header propagation, sampling config, app-level context forwarding |
@@ -172,7 +180,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 #### Architecture & Protocol
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [envoy-architecture.md](./docs/06-envoy-deep-dive/envoy-architecture.md) | Listener → Filter Chain → Cluster → Endpoint flow, `istioctl proxy-config` |
 | [xds-protocol.md](./docs/06-envoy-deep-dive/xds-protocol.md) | LDS/RDS/CDS/EDS — how istiod pushes config to Envoy sidecars |
@@ -180,7 +188,7 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 
 #### Operations & Debugging
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [envoy-access-log.md](./docs/06-envoy-deep-dive/envoy-access-log.md) | Access log format, response flag reference (UH/UF/UO/NR), JSON customization |
 | [envoy-admin-api.md](./docs/06-envoy-deep-dive/envoy-admin-api.md) | Admin API (port 15000) — config_dump, clusters, stats, log level tuning |
@@ -190,6 +198,9 @@ A hands-on knowledge base for running Istio on EKS — built from real operation
 ---
 
 ## 상세 구조
+
+<details>
+<summary>폴더 구성 펼치기</summary>
 
 ```
 ops/app/
@@ -205,9 +216,13 @@ ops/istio/
 └── virtual-service-0-100.yaml     # full cutover  (v2: 100%)
 ```
 
+</details>
+
 ---
 
-## Key Concept Summary
+<a id="key-concept-summary"></a>
+
+## 핵심 개념 요약
 
 **VirtualService + DestinationRule** is the core of Istio traffic management.
 

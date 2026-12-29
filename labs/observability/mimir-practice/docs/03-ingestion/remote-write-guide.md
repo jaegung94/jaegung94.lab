@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [모니터링과 관측성](../../../README.md) / [Grafana Mimir](../../README.md)
+
 # Write Path — Prometheus Remote Write
 
 Prometheus에서 Mimir로 메트릭을 전송하는 방법입니다.

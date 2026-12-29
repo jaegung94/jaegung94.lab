@@ -1,4 +1,8 @@
-# harbor-practice
+[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
+
+# Harbor
+
+> **첫 질문**　[이미지를 저장소에 올리고 다시 내려받으려면?](docs/03-artifacts/push-pull-guide.md)
 
 EKS 환경에서 Harbor Container Registry를 설치하고 프로젝트/RBAC, 이미지 push/pull, 취약점 스캔, 복제, 프록시 캐시, HA 운영까지 학습하는 실습 저장소입니다.
 
@@ -31,25 +35,28 @@ EKS 환경에서 Harbor Container Registry를 설치하고 프로젝트/RBAC, �
 
 ## 디렉터리 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```text
 harbor-practice/
 ├── README.md
-├── CLAUDE.md          # AI 작업 지침
+├── assistant-guide.md
 ├── docs/
-│   ├── README.md     # 문서 전체 목차
-│   ├── install/      # 설치와 업그레이드
-│   ├── access/       # 프로젝트, 사용자, RBAC, Robot Account
-│   ├── artifacts/    # 이미지 Push/Pull, Helm Chart Registry
-│   ├── security/     # Trivy 취약점 스캔
-│   ├── policies/     # 보존 정책
-│   ├── distribution/ # Replication, Proxy Cache
-│   ├── integrations/ # Webhook
-│   ├── architecture/ # HA 아키텍처와 백업
-│   ├── operations/   # 트러블슈팅
-│   ├── tutorials/    # End-to-End 실습
-│   ├── agents/       # AI 역할별 작업 지침
-│   ├── rules/        # 문서/운영 규칙
-│   └── templates/    # 서비스 문서, 런북, 장애 보고서 템플릿
+│   ├── README.md
+│   ├── 01-installation/         # 설치와 업그레이드
+│   ├── 02-architecture/         # HA 아키텍처와 백업
+│   ├── 03-artifacts/            # 이미지 Push/Pull, Helm Chart Registry
+│   ├── 04-access-control/       # 프로젝트, 사용자, RBAC, Robot Account
+│   ├── 05-policies/             # 보존 정책
+│   ├── 06-security/             # Trivy 취약점 스캔
+│   ├── 07-distribution/         # Replication, Proxy Cache
+│   ├── 08-integrations/         # Webhook
+│   ├── 09-operations/           # 트러블슈팅
+│   ├── 10-tutorials/            # End-to-End 실습
+│   ├── 90-standards/            # 문서/운영 규칙
+│   ├── 91-templates/            # 서비스 문서, 런북, 장애 보고서 템플릿
+│   └── 99-agents/               # AI 역할별 작업 지침
 └── ops/
     ├── README.md
     ├── install/
@@ -59,6 +66,8 @@ harbor-practice/
     ├── robot-accounts/
     └── replication/
 ```
+
+</details>
 
 ## 환경 정보
 

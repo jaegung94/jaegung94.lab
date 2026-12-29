@@ -1,33 +1,37 @@
-# kyverno-practice
+[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
 
-A hands-on repository for learning Kyverno on Kubernetes.
-- **Environment**: EKS / Kyverno 1.12.x
-- **Namespace**: `kyverno`
-- **App namespace**: `default`
+# Kyverno
+
+> **첫 질문**　[클러스터 규칙을 어긴 배포를 어떻게 막을까?](docs/02-guides/validate-policy-guide.md)
+
+Kubernetes에 배포할 리소스를 Kyverno 정책으로 검사하고 변경하는 과정을 실습합니다.
+- **환경**　EKS / Kyverno 1.12.x
+- **네임스페이스**　`kyverno`
+- **앱 네임스페이스**　`default`
 
 ---
 
-## 어디서 시작할까
+## 시작하기
 
-- 문서 지도: `docs/README.md`
-- 첫 문서: `docs/02-guides/install.md`
-- 운영 보조 자료: `ops/README.md`
-- AI 작업 지침: `CLAUDE.md`
-- Codex 작업 지침: `AGENTS.md` → `CLAUDE.md`
+- [문서 목차](docs/README.md)
+- [첫 문서](docs/02-guides/install.md)
+- [실습 자료](ops/README.md)
+- [원본 AI 작업 지침](assistant-guide.md)
 
 ## 구조
 
 | 경로 | 내용 |
 |------|------|
-| `docs/` | 가이드 문서, AI 작업 보조 자료, 작성 규칙, 템플릿 |
-| `docs/02-guides/` | 설치, 정책 유형, CLI, 보안, 트러블슈팅 가이드 |
-| `ops/` | Kyverno 정책, 테스트 케이스, Kubernetes 예제 리소스 |
-| `CLAUDE.md` | Claude/Codex 공통 작업 지침 원본 |
-| `AGENTS.md` | `CLAUDE.md` 심볼릭 링크 |
+| [docs/](docs/README.md) | 가이드 문서, AI 작업 보조 자료, 작성 규칙, 템플릿 |
+| [docs/02-guides/](docs/02-guides/README.md) | 설치, 정책 유형, CLI, 보안, 트러블슈팅 가이드 |
+| [ops/](ops/README.md) | Kyverno 정책, 테스트 케이스, Kubernetes 예제 리소스 |
+| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
 
 ---
 
-## Learning Path
+<a id="learning-path"></a>
+
+## 학습 순서
 
 ```
 1. Installation    → docs/02-guides/install.md
@@ -45,46 +49,51 @@ A hands-on repository for learning Kyverno on Kubernetes.
 
 ---
 
-## Documents
+<a id="documents"></a>
+
+## 문서 목록
 
 ### Installation
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [install.md](./docs/02-guides/install.md) | Helm으로 Kyverno 설치 및 초기 설정 |
 
 ### Core Concepts
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [architecture-guide.md](./docs/02-guides/architecture-guide.md) | Kyverno 동작 원리 — Admission Webhook 흐름 |
 | [policy-types-guide.md](./docs/02-guides/policy-types-guide.md) | ClusterPolicy vs Policy, Rule 종류(Validate/Mutate/Generate) |
 
 ### Policy Types
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [validate-policy-guide.md](./docs/02-guides/validate-policy-guide.md) | Validate — 리소스 검증, 차단/감사(Audit) 모드 |
 | [mutate-policy-guide.md](./docs/02-guides/mutate-policy-guide.md) | Mutate — 리소스 자동 수정, patchStrategicMerge / patchesJson6902 |
 | [generate-policy-guide.md](./docs/02-guides/generate-policy-guide.md) | Generate — 리소스 자동 생성, 네임스페이스별 기본 정책 배포 |
 
 ### Advanced
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [pss-guide.md](./docs/02-guides/pss-guide.md) | Pod Security Standards — Baseline/Restricted 프로파일 적용 |
 | [verify-image-guide.md](./docs/02-guides/verify-image-guide.md) | Image Verification — Cosign 서명 검증, attestation |
 | [exception-guide.md](./docs/02-guides/exception-guide.md) | PolicyException — 특정 리소스를 정책에서 예외 처리 |
 
 ### CLI & Testing
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [kyverno-cli-guide.md](./docs/02-guides/kyverno-cli-guide.md) | kyverno CLI — `test`, `apply` 명령으로 로컬 정책 검증 |
 
 ### Troubleshooting
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [troubleshooting-guide.md](./docs/02-guides/troubleshooting-guide.md) | 정책 디버깅, PolicyReport 분석, 자주 발생하는 문제 |
 
 ---
 
 ## 상세 구조
+
+<details>
+<summary>폴더 구성 펼치기</summary>
 
 ```
 ops/policies/                            # Kyverno ClusterPolicy YAML
@@ -112,9 +121,13 @@ ops/tests/                               # kyverno test 명령용 테스트 케�
 └── generate/                        # generate 정책 테스트
 ```
 
+</details>
+
 ---
 
-## Key Concept Summary
+<a id="key-concept-summary"></a>
+
+## 핵심 개념 요약
 
 **Policy → Rule → Match + Condition + Action** 이 Kyverno의 핵심 구조입니다.
 

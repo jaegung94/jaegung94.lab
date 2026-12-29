@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [컨테이너와 배포](../../README.md) / [KEDA](../README.md)
+
 # KEDA Ops
 
 KEDA를 실제로 설치하거나 실습할 때 사용하는 스크립트와 Kubernetes 매니페스트를 두는 공간입니다. 개념 설명은 `docs/`에, 적용 가능한 실행 자산은 `ops/`에 둡니다.
@@ -7,12 +9,12 @@ KEDA를 실제로 설치하거나 실습할 때 사용하는 스크립트와 Kub
 | 폴더 | 내용 |
 |------|------|
 | `01-installation/` | Helm 기반 KEDA 설치 스크립트와 values |
-| `upgrade/` | KEDA Helm 업그레이드 스크립트 |
-| `manifests/kafka/` | Kafka consumer Deployment, ScaledObject, TriggerAuthentication, Secret |
-| `manifests/cron/` | Cron scaler 대상 Deployment와 ScaledObject |
-| `manifests/redis/` | Redis worker Deployment, ScaledObject, TriggerAuthentication, Secret |
-| `manifests/prometheus/` | Prometheus scaler 대상 Deployment와 ScaledObject |
-| `manifests/cloudwatch/` | CloudWatch scaler 대상 Deployment, TriggerAuthentication, ScaledObject |
+| [upgrade/](upgrade/) | KEDA Helm 업그레이드 스크립트 |
+| [manifests/kafka/](manifests/kafka/) | Kafka consumer Deployment, ScaledObject, TriggerAuthentication, Secret |
+| [manifests/cron/](manifests/cron/) | Cron scaler 대상 Deployment와 ScaledObject |
+| [manifests/redis/](manifests/redis/) | Redis worker Deployment, ScaledObject, TriggerAuthentication, Secret |
+| [manifests/prometheus/](manifests/prometheus/) | Prometheus scaler 대상 Deployment와 ScaledObject |
+| [manifests/cloudwatch/](manifests/cloudwatch/) | CloudWatch scaler 대상 Deployment, TriggerAuthentication, ScaledObject |
 
 ## 관련 문서
 

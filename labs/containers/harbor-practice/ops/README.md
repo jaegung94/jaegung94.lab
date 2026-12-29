@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [컨테이너와 배포](../../README.md) / [Harbor](../README.md)
+
 # Harbor Ops
 
 Harbor를 실제로 설치하거나 실습할 때 사용하는 Helm values, 설치 스크립트, API payload를 두는 공간입니다. 개념 설명은 `docs/`에, 적용 가능한 실행 자산은 `ops/`에 둡니다.
@@ -7,18 +9,18 @@ Harbor를 실제로 설치하거나 실습할 때 사용하는 Helm values, 설�
 | 폴더 | 내용 |
 |------|------|
 | `01-installation/` | Helm, Docker Compose, systemd 설치 예시 |
-| `upgrade/` | Harbor Helm 업그레이드 스크립트 |
-| `values/` | Helm values 예제 |
-| `projects/` | 프로젝트 API payload 예제 |
-| `robot-accounts/` | Robot Account API payload 예제 |
-| `replication/` | Replication 정책 payload 예제 |
+| [upgrade/](upgrade/) | Harbor Helm 업그레이드 스크립트 |
+| [values/](values/) | Helm values 예제 |
+| [projects/](projects/) | 프로젝트 API payload 예제 |
+| [robot-accounts/](robot-accounts/) | Robot Account API payload 예제 |
+| [replication/](replication/) | Replication 정책 payload 예제 |
 
 ## 주요 파일
 
 | 파일 | 내용 |
 |------|------|
-| `values/values-minimal.yaml` | 단일 클러스터 기본 설치용 values |
-| `values/values-s3-ha.yaml` | EKS + S3 + 외부 DB/Redis HA values |
+| [values/values-minimal.yaml](values/values-minimal.yaml) | 단일 클러스터 기본 설치용 values |
+| [values/values-s3-ha.yaml](values/values-s3-ha.yaml) | EKS + S3 + 외부 DB/Redis HA values |
 | `projects/backend-project.json` | backend 프로젝트 생성 payload |
 | `robot-accounts/project-ci-pusher.json` | CI push용 project robot account payload |
 | `replication/dr-full-replication.json` | DR Harbor 복제 정책 payload |

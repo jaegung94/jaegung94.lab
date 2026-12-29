@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [컨테이너와 배포](../../../README.md) / [Karpenter](../../README.md)
+
 # Karpenter NodePool 가이드
 
 `NodePool`은 Karpenter가 노드를 프로비저닝할 때 따르는 규칙을 정의합니다.

@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [클라우드와 자동화](../../../README.md) / [Ansible](../../README.md)
+
 # 02. 인벤토리 (Inventory)
 
 > "어느 서버에 실행할지 알려주는 목록"

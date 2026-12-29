@@ -1,19 +1,21 @@
+[jaegung94.lab](../../../../README.md) / [컨테이너와 배포](../../README.md) / [Kubernetes](../README.md)
+
 # Kubernetes Ops
 
 Kubernetes 실습 코드와 실행 자산은 이 디렉터리에서 관리합니다.
 
 | 폴더 | 내용 |
 |------|------|
-| `scripts/` | kubectl 기반 클러스터/워크로드 진단 스크립트 |
-| `manifests/` | Pod, Deployment, Service, RBAC, NetworkPolicy 예제 |
-| `labs/` | DNS, scheduling, rollout, resource, storage 실습 |
-| `runbooks/` | Kubernetes 장애 상황별 대응 절차 |
-| `checklists/` | 클러스터/배포/보안 점검 체크리스트 |
-| `configs/` | kubeadm, Kubespray, kind, kubectl, plugin 설정 예시 |
-| `outputs/` | 실습 결과와 kubectl 출력 샘플 |
-| `operator-example/` | controller-runtime 기반 Go Operator 예제 |
+| [scripts/](scripts/) | kubectl 기반 클러스터/워크로드 진단 스크립트 |
+| [manifests/](manifests/) | Pod, Deployment, Service, RBAC, NetworkPolicy 예제 |
+| [labs/](labs/) | DNS, scheduling, rollout, resource, storage 실습 |
+| [runbooks/](runbooks/) | Kubernetes 장애 상황별 대응 절차 |
+| [checklists/](checklists/) | 클러스터/배포/보안 점검 체크리스트 |
+| [configs/](configs/) | kubeadm, Kubespray, kind, kubectl, plugin 설정 예시 |
+| [outputs/](outputs/README.md) | 실습 결과와 kubectl 출력 샘플 |
+| [operator-example/](operator-example/) | controller-runtime 기반 Go Operator 예제 |
 
-문서와 설명은 `../docs/README.md`를 참고합니다.
+문서와 설명은 [../docs/README.md](../docs/README.md)를 참고합니다.
 
 ## 빠른 실행
 

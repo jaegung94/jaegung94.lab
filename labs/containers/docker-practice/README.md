@@ -1,4 +1,8 @@
+[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
+
 # Docker 실습 저장소
+
+> **첫 질문**　[이미지를 다시 빌드할 때 어떤 레이어를 재사용할까?](docs/03-concepts/image-guide.md)
 
 > **통합본** · PostgreSQL과 Grafana를 포함하는 Compose 파일은 각각 `POSTGRES_PASSWORD`와 `GF_SECURITY_ADMIN_PASSWORD` 환경변수가 필요합니다. 값을 파일에 커밋하지 마세요.
 
@@ -6,20 +10,20 @@ Docker를 처음부터 운영 수준까지 학습하는 실습 저장소입니�
 
 ---
 
-## 어디서 시작할까
+## 시작하기
 
-- 문서 지도: `docs/README.md`
-- 첫 문서: `docs/02-getting-started/install.md`
-- 운영 보조 자료: `ops/README.md`
-- AI 작업 지침: `CLAUDE.md`
+- [문서 목차](docs/README.md)
+- [첫 문서](docs/02-getting-started/install.md)
+- [실습 자료](ops/README.md)
+- [원본 AI 작업 지침](assistant-guide.md)
 
 ## 구조
 
 | 경로 | 내용 |
 |------|------|
-| `docs/` | 학습 문서와 AI 작업 보조 자료 |
-| `ops/` | Compose 예제, Dockerfile 예제, 운영 보조 스크립트 |
-| `CLAUDE.md` | 이 레포에서 Claude가 참고할 작업 지침 |
+| [docs/](docs/README.md) | 학습 문서와 AI 작업 보조 자료 |
+| [ops/](ops/README.md) | Compose 예제, Dockerfile 예제, 운영 보조 스크립트 |
+| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
 
 ---
 
@@ -72,30 +76,34 @@ curl http://localhost:8080
 
 ## 상세 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```
 docker-practice/
 ├── README.md
-├── CLAUDE.md
+├── assistant-guide.md
 ├── docs/
 │   ├── README.md
-│   ├── getting-started/
-│   │   └── install.md
-│   ├── concepts/
-│   │   ├── architecture-guide.md
-│   │   ├── image-guide.md
-│   │   ├── network-guide.md
-│   │   └── volume-guide.md
-│   ├── compose/
-│   │   └── compose-guide.md
-│   ├── operations/
-│   │   ├── port-management-guide.md
-│   │   └── troubleshooting-guide.md
-│   ├── agents/
-│   ├── rules/
-│   └── templates/
+│   ├── 01-installation/
+│   ├── 02-getting-started/
+│   ├── 03-concepts/
+│   ├── 04-compose/
+│   ├── 05-operations/
+│   ├── 90-standards/
+│   ├── 91-templates/
+│   └── 99-agents/
 └── ops/
-    └── README.md
+    ├── README.md
+    ├── cli/
+    ├── compose/
+    ├── dockerfiles/
+    ├── install/
+    ├── scripts/
+    └── upgrade/
 ```
+
+</details>
 
 ---
 

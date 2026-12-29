@@ -1,10 +1,14 @@
+[jaegung94.lab](../../../README.md) / [모니터링과 관측성](../README.md)
+
 # 서버 2,000대 모니터링 실험실
+
+> **첫 질문**　[어떤 조건에서 당직자에게 알림이 갈까?](#알림이-울리는-기준)
 
 출발점은 세 가지 운영 질문이다. 결제가 실패할 때 몇 분 안에 알아차리는가? 당직자가 알림 하나에서 실패한 호출까지 찾아갈 수 있는가? 수집기나 저장소가 고장났을 때도 고객 장애와 구별할 수 있는가?
 
 | 해보고 싶은 일 | 시작점 |
 | --- | --- |
-| 결제 장애 발생 → 알림 → 로그 → 실패한 트레이스 → 복구 알림 | 아래 로컬 실험 |
+| 결제 장애 발생 → 알림 → 로그 → 실패한 트레이스 → 복구 알림 | [로컬 실험](#첫-장애를-재현하기) |
 | EC2 2,000대에서 생기는 수집량과 비용 요인, HA, 보관 기간, 도구 선택 | [용량과 운영 설계](docs/fleet-architecture.md) |
 | 호스트 메트릭·로그 설치, EC2 자동 발견, 샤드별 HA 수집 | [서버 수집 구성](deploy/fleet/README.md) |
 | 프록시 뒤 수집기 한 대 중지, S3 호환 버킷의 실제 데이터 확인 | [오브젝트 스토리지 실험](deploy/object-store/README.md) |
@@ -13,7 +17,7 @@
 
 ## 첫 장애를 재현하기
 
-Docker Engine과 Compose v2가 있는 머신에서 저장소 루트에서 실행한다. AWS 계정 없이 진행할 수 있다.
+Docker Engine과 Compose v2를 준비하고 `labs/observability/monitoring-test-1/`에서 실행한다. AWS 계정 없이 진행할 수 있다.
 
 ```sh
 sh checks/config.sh
@@ -21,7 +25,7 @@ docker compose up -d
 docker compose run --rm smoke
 ```
 
-`checks/config.sh`는 설정과 알림 규칙의 테스트 시계열을 검사한다. `smoke`는 결제 실패를 한 건 발생시키고 **Prometheus의 5xx 카운터 증가, Loki의 오류 로그, 같은 trace ID로 찾은 Tempo의 실패 span**을 실제 백엔드 API에서 기다린다. 오류가 나면 실패한 단계를 출력하고 종료한다.
+[checks/config.sh](checks/config.sh)는 설정과 알림 규칙의 테스트 시계열을 검사한다. `smoke`는 결제 실패를 한 건 발생시키고 **Prometheus의 5xx 카운터 증가, Loki의 오류 로그, 같은 trace ID로 찾은 Tempo의 실패 span**을 실제 백엔드 API에서 기다린다. 오류가 나면 실패한 단계를 출력하고 종료한다.
 
 [Grafana 대시보드](http://localhost:3000/d/checkout-overview/)를 연다. 첫 로그인은 `admin` / `admin`이며 화면에서 새 비밀번호를 설정한다. 정상 부하는 초당 2건이다. 그래프가 한동안 비어 있으면 [Prometheus Targets](http://localhost:9090/targets)에서 `checkout`의 마지막 수집 시각을 확인한다. 5분간 기준선을 쌓은 다음, 터미널 두 개에서 다음 실험을 진행한다.
 

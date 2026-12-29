@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [기초와 개발 도구](../../README.md) / [CS](../README.md)
+
 # CS Ops
 
 CS 개념을 재현하거나 검증하는 실습 자산을 두는 공간입니다.
@@ -9,4 +11,4 @@ CS 개념을 재현하거나 검증하는 실습 자산을 두는 공간입니�
 | `labs/` | 네트워크, OS, DB, 분산 시스템 실습 |
 | `scripts/` | 개념 검증용 스크립트 |
 
-문서와 설명은 `../docs/README.md`를 참고합니다.
+문서와 설명은 [../docs/README.md](../docs/README.md)를 참고합니다.

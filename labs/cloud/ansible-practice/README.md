@@ -1,43 +1,48 @@
+[jaegung94.lab](../../../README.md) / [클라우드와 자동화](../README.md)
+
 # Ansible Practice — 실전 인프라 자동화
+
+> **첫 질문**　[플레이북을 실행할 서버를 어떻게 묶을까?](docs/01-basics/02_inventory.md)
 
 > **통합본** · 인벤토리의 `group_vars/vault.example.yml`은 값이 비어 있는 예시입니다. 별도 실습 환경에서 사본을 `vault.yml`로 만들어 필요한 값만 안전하게 주입하세요. 이 저장소에는 실사용 파일을 추가하지 마세요.
 
-Terraform으로 프로비저닝된 AWS 인프라를 Ansible로 구성 관리하는 실전 예제 프로젝트.
+Terraform으로 만든 AWS 인프라에 Ansible을 적용합니다. 인벤토리와 플레이북이 익숙하다면 [Linux 서버 2,000대의 수집과 패치 사례](../ansible-test-1/README.md)로 이어 가세요.
 
 ---
 
-## 어디서 시작할까
+## 시작하기
 
-- 문서 지도: `docs/README.md`
-- 시작 가이드: `docs/01-basics/getting-started.md`
-- 서비스 구축 가이드: `docs/02-examples/service-build-guide.md`
-- 규칙 가이드: `docs/90-standards/README.md`
-- AI 작업 지침: `docs/99-agents/README.md`
-- 운영 실행 가이드: `ops/README.md`
-- 기초 학습: `docs/01-basics/README.md`
-- 실행 예제 설명: `docs/02-examples/README.md`
-- Claude 원본 지침: `CLAUDE.md`
-- Codex 작업 지침: `AGENTS.md` → `CLAUDE.md`
-- 전체 배포 진입점: `ops/playbooks/site.yml`
+- [문서 목차](docs/README.md)
+- [시작 가이드](docs/01-basics/getting-started.md)
+- [서비스 구축 가이드](docs/02-examples/service-build-guide.md)
+- [규칙 가이드](docs/90-standards/README.md)
+- [AI 작업 지침](docs/99-agents/README.md)
+- [운영 실행 가이드](ops/README.md)
+- [기초 학습](docs/01-basics/README.md)
+- [실행 예제 설명](docs/02-examples/README.md)
+- [원본 AI 작업 지침](assistant-guide.md)
+- [전체 배포 진입점](ops/playbooks/site.yml)
 
 ---
 
 ## 디렉토리 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```
 ansible-practice/
 ├── README.md                      # 프로젝트 입구
-├── CLAUDE.md                      # Claude/Codex 공통 작업 지침 원본
-├── AGENTS.md -> CLAUDE.md         # Codex용 지침 링크
+├── assistant-guide.md
 ├── docs/                          # 문서 규칙, 템플릿, AI 에이전트 지침
 │   ├── README.md
-│   ├── agents/
-│   ├── basics/
-│   ├── checklists/
-│   ├── examples/
-│   ├── rules/
-│   ├── runbooks/
-│   └── templates/
+│   ├── 01-basics/
+│   ├── 02-examples/
+│   ├── 03-checklists/
+│   ├── 04-runbooks/
+│   ├── 90-standards/
+│   ├── 91-templates/
+│   └── 99-agents/
 └── ops/                           # 실제 Ansible 실행 자산
     ├── config/                    # Ansible, yamllint 도구 설정
     ├── dependencies/              # Galaxy 컬렉션/롤 의존성
@@ -52,33 +57,34 @@ ansible-practice/
     └── ci/                        # GitHub Actions 워크플로 예시
 ```
 
+</details>
+
 ## 구조 기준
 
-이 저장소는 문서와 실행 가능한 Ansible 자산이 함께 있는 실전형 저장소입니다. `prometheus-practice`처럼 공통 문서 보조 자료는 `docs/`에 모으고, 실제 실행 자산은 `ops/` 아래에 둡니다.
+이 저장소는 문서와 실행 가능한 Ansible 자산이 함께 있는 실전형 저장소입니다. `prometheus-practice`처럼 공통 문서 보조 자료는 [docs/](docs/README.md)에 모으고, 실제 실행 자산은 [ops/](ops/README.md) 아래에 둡니다.
 
 | 경로 | 역할 |
 |------|------|
-| `docs/` | AI 에이전트 지침, 기초 학습, 운영 절차, 템플릿 |
-| `docs/02-examples/service-build-guide.md` | 서비스 구축 패턴과 롤 분해 기준 |
-| `docs/99-agents/` | AI 작업 지침 |
-| `docs/01-basics/` | Ansible 기초 학습 문서와 짧은 예제 |
-| `docs/02-examples/` | `ops/02-examples/` 실행 예제 설명 |
-| `docs/03-checklists/` | 배포 전 점검과 롤 리뷰 기준 |
-| `docs/04-runbooks/` | 플레이북 실패 대응, Vault 회전 운영 절차 |
-| `docs/90-standards/` | 문서 작성 규칙과 Ansible 컨벤션 |
-| `docs/91-templates/` | 서비스 문서, 런북, 장애 보고서 템플릿 |
-| `ops/config/` | Ansible, yamllint 등 도구 설정 |
-| `ops/dependencies/` | Galaxy 컬렉션과 외부 롤 의존성 |
+| [docs/](docs/README.md) | AI 에이전트 지침, 기초 학습, 운영 절차, 템플릿 |
+| [service-build-guide.md](docs/02-examples/service-build-guide.md) | 서비스 구축 패턴과 롤 분해 기준 |
+| [docs/99-agents/](docs/99-agents/README.md) | AI 작업 지침 |
+| [docs/01-basics/](docs/01-basics/README.md) | Ansible 기초 학습 문서와 짧은 예제 |
+| [docs/02-examples/](docs/02-examples/README.md) | `ops/02-examples/` 실행 예제 설명 |
+| [docs/03-checklists/](docs/03-checklists/README.md) | 배포 전 점검과 롤 리뷰 기준 |
+| [docs/04-runbooks/](docs/04-runbooks/README.md) | 플레이북 실패 대응, Vault 회전 운영 절차 |
+| [docs/90-standards/](docs/90-standards/README.md) | 문서 작성 규칙과 Ansible 컨벤션 |
+| [docs/91-templates/](docs/91-templates/README.md) | 서비스 문서, 런북, 장애 보고서 템플릿 |
+| [ops/config/](ops/config/README.md) | Ansible, yamllint 등 도구 설정 |
+| [ops/dependencies/](ops/dependencies/README.md) | Galaxy 컬렉션과 외부 롤 의존성 |
 | `ops/02-examples/` | 독립 실행 예제 코드 |
-| `ops/inventories/` | 환경별 인벤토리와 group_vars |
-| `ops/playbooks/` | 배포, 운영, 장애 대응 실행 단위 |
-| `ops/roles/` | 재사용 가능한 구성 관리 단위 |
-| `ops/tests/` | Molecule 등 롤 테스트 |
-| `ops/filter_plugins/` | 커스텀 Jinja2 필터 |
-| `ops/scripts/` | syntax-check, dry-run, 실패 로그 추출 보조 스크립트 |
-| `ops/runtime/` | 로그, dry-run 결과, 임시 파일 등 실행 산출물 |
+| [ops/inventories/](ops/inventories/README.md) | 환경별 인벤토리와 group_vars |
+| [ops/playbooks/](ops/playbooks/README.md) | 배포, 운영, 장애 대응 실행 단위 |
+| [ops/roles/](ops/roles/README.md) | 재사용 가능한 구성 관리 단위 |
+| [ops/tests/](ops/tests/README.md) | Molecule 등 롤 테스트 |
+| [ops/filter_plugins/](ops/filter_plugins/) | 커스텀 Jinja2 필터 |
+| [ops/scripts/](ops/scripts/) | syntax-check, dry-run, 실패 로그 추출 보조 스크립트 |
+| [ops/runtime/](ops/runtime/README.md) | 로그, dry-run 결과, 임시 파일 등 실행 산출물 |
 
-`CLAUDE.md`와 `AGENTS.md`는 별도 파일로 관리하지 않습니다. `AGENTS.md`는 `CLAUDE.md`를 가리키는 심볼릭 링크이므로, 작업 지침은 `CLAUDE.md`만 수정하면 됩니다.
 
 ---
 
@@ -389,13 +395,13 @@ main 머지
 
 | Terraform | Ansible | 역할 |
 |-----------|---------|------|
-| `modules/` | `ops/roles/` | 재사용 가능한 컴포넌트 |
-| `envs/dev/`, `envs/prod/` | `ops/inventories/dev/`, `ops/inventories/prod/` | 환경별 설정 |
+| `modules/` | [ops/roles/](ops/roles/README.md) | 재사용 가능한 컴포넌트 |
+| `envs/dev/`, `envs/prod/` | [ops/inventories/dev/](ops/inventories/dev/), [ops/inventories/prod/](ops/inventories/prod/) | 환경별 설정 |
 | `terraform.tfvars` | `group_vars/all.yml` | 환경별 변수값 |
 | `variables.tf` | `defaults/main.yml` | 변수 정의 및 기본값 |
 | `outputs.tf` | `register` + `debug` | 결과값 출력 |
 | `provider.tf` + `backend.tf` | `ops/config/ansible.cfg` | 도구 설정 |
-| `main.tf` (envs) | `ops/playbooks/site.yml` | 전체 오케스트레이션 |
+| `main.tf` (envs) | [ops/playbooks/site.yml](ops/playbooks/site.yml) | 전체 오케스트레이션 |
 | Terraform Cloud / AWS Secrets Manager | Ansible Vault | 시크릿 관리 |
 
 ---

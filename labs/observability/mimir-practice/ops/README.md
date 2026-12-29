@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [모니터링과 관측성](../../README.md) / [Grafana Mimir](../README.md)
+
 # Mimir Ops
 
 Mimir를 실제로 설치하거나 실습할 때 사용하는 Helm values와 Prometheus remote_write 예시를 두는 공간입니다. 개념 설명은 `docs/`에, 적용 가능한 실행 자산은 `ops/`에 둡니다.
@@ -6,8 +8,8 @@ Mimir를 실제로 설치하거나 실습할 때 사용하는 Helm values와 Pro
 
 | 폴더 | 내용 |
 |------|------|
-| `config/helm/` | 개발/HA용 Mimir Helm values |
-| `config/prometheus/` | Prometheus remote_write 설정 예시 |
+| [config/helm/](config/helm/) | 개발/HA용 Mimir Helm values |
+| [config/prometheus/](config/prometheus/) | Prometheus remote_write 설정 예시 |
 
 ## 관련 문서
 

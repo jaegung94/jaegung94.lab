@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [네트워크와 서버](../../../README.md) / [Cilium](../../README.md)
+
 # Hubble — 네트워크 가시성
 
 Hubble은 Cilium에 내장된 **eBPF 기반 네트워크 관찰 플랫폼**입니다.

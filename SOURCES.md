@@ -47,6 +47,10 @@
 | [tomcat-practice](https://github.com/jaegung94/tomcat-practice) | `main` | [b2adabff0204](https://github.com/jaegung94/tomcat-practice/tree/b2adabff0204e41b4b5cb44813aa9bf27ba54d24) | [labs/networking/tomcat-practice](labs/networking/tomcat-practice/README.md) |
 | [victoriametrics-practice](https://github.com/jaegung94/victoriametrics-practice) | `main` | [a4e766ca5b96](https://github.com/jaegung94/victoriametrics-practice/tree/a4e766ca5b9679a50b656741fa9427df77ce62b3) | [labs/observability/victoriametrics-practice](labs/observability/victoriametrics-practice/README.md) |
 
+## 추가로 통합한 실습
+
+[Ansible로 Linux 서버 2,000대 운영하기](labs/cloud/ansible-test-1/README.md)는 `ansible-test-1-main.zip`에 기록된 커밋 `1734cc742d74affc0130dabb5a08774bdb8d8adc`를 기준으로 합니다. 수집 플레이북과 보고서 템플릿은 원본을 사용하고, 안내서에 실습 경로와 관련 문서 링크를 추가했습니다.
+
 ## 통합 기준
 
 - [공용 자료](shared/README.md)는 원본 파일의 SHA-256이 같고 한 경로로 옮겨도 같은 역할을 하는 경우에만 합쳤습니다. 상대 경로에 의존하는 구성과 독립 실행에 필요한 파일은 각각 보존했습니다.

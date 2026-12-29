@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [클라우드와 자동화](../../README.md) / [NVIDIA GPU](../README.md)
+
 # nvidia-basic 문서
 
 이 디렉토리는 주제별 번호 체계로 문서를 정리합니다. 앞 번호는 학습과 운영 흐름을 나타내며, 90번대는 저장소 관리용 문서입니다.

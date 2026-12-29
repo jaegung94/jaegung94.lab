@@ -1,11 +1,15 @@
+[jaegung94.lab](../../../README.md) / [클라우드와 자동화](../README.md)
+
 # Terraform AWS 인프라 실습 저장소
+
+> **첫 질문**　[여러 환경에서 쓸 모듈은 어떻게 만들까?](docs/01-guide/module-build-guide.md)
 
 프로덕션 수준의 Terraform 모듈 모음으로, VPC부터 EKS, RDS, CloudFront까지 AWS 전체 스택을 다룹니다.
 각 모듈은 **dev / prod 두 가지 환경**에 걸쳐 실무 운영 패턴을 포함합니다.
 
 ---
 
-## 어디서 시작할까
+## 시작하기
 
 | 목적 | 위치 |
 |------|------|
@@ -57,18 +61,20 @@
 
 ## 디렉토리 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```
 terraform-practice/
 ├── README.md                 # 프로젝트 입구
-├── CLAUDE.md                 # Claude/Codex 공통 작업 지침 원본
-├── AGENTS.md -> CLAUDE.md    # Codex용 지침 링크
+├── assistant-guide.md
 ├── docs/                     # 가이드, 표준, 운영 절차, 템플릿, AI 지침
 │   ├── README.md
-│   ├── 01-guide/             # 처음 읽는 안내서
-│   ├── 02-standards/         # Terraform 코드/문서 작성 기준
-│   ├── 03-operations/        # 체크리스트, 런북, 산출물 보관 기준
-│   ├── 04-templates/         # 문서 템플릿
-│   └── 99-agents/            # AI 작업 보조 지침
+│   ├── 01-guide/                # 처음 읽는 안내서
+│   ├── 02-standards/            # Terraform 코드/문서 작성 기준
+│   ├── 03-operations/           # 체크리스트, 런북, 산출물 보관 기준
+│   ├── 04-templates/            # 문서 템플릿
+│   └── 99-agents/               # AI 작업 보조 지침
 └── ops/                      # 실제 Terraform/Terragrunt 실행 자산
     ├── terragrunt.hcl        # ops 루트: remote_state + provider 자동 생성
     ├── envs/                 # 환경별 기준값 참조 문서 (dev.hcl, prod.hcl)
@@ -97,30 +103,31 @@ terraform-practice/
             └── Makefile
 ```
 
+</details>
+
 ## 구조 기준
 
-이 저장소는 일반적인 문서형 practice 저장소보다 실행 코드가 많습니다. 따라서 `prometheus-practice`처럼 문서 보조 자료는 `docs/`에 모으고, 실제 Terraform 실행 자산은 `ops/` 아래에 둡니다.
+이 저장소는 일반적인 문서형 practice 저장소보다 실행 코드가 많습니다. 따라서 `prometheus-practice`처럼 문서 보조 자료는 [docs/](docs/README.md)에 모으고, 실제 Terraform 실행 자산은 [ops/](ops/README.md) 아래에 둡니다.
 
-`ops/live/<account>/<region>/<env>/`는 실제 운영 조직에서 흔히 쓰는 live configuration 구조입니다. 계정, 리전, 환경을 경로로 분리하면 prod/nonprod 권한 경계가 명확해지고, 멀티 리전이나 신규 환경을 추가할 때 기존 state key와 실행 경로를 예측하기 쉽습니다. `ops/modules/`는 재사용 모듈 카탈로그이고, 실제 apply 진입점은 항상 `ops/live/` 하위 경로입니다.
+`ops/live/<account>/<region>/<env>/`는 실제 운영 조직에서 흔히 쓰는 live configuration 구조입니다. 계정, 리전, 환경을 경로로 분리하면 prod/nonprod 권한 경계가 명확해지고, 멀티 리전이나 신규 환경을 추가할 때 기존 state key와 실행 경로를 예측하기 쉽습니다. [ops/modules/](ops/modules/)는 재사용 모듈 카탈로그이고, 실제 apply 진입점은 항상 [ops/live/](ops/live/) 하위 경로입니다.
 
 | 경로 | 역할 |
 |------|------|
-| `docs/` | 가이드, 표준, 운영 절차, 템플릿, AI 작업 보조 지침 |
-| `docs/01-guide/getting-started.md` | 저장소 읽는 순서 |
-| `docs/01-guide/module-build-guide.md` | Terragrunt/모듈 구조 이해 |
-| `docs/02-standards/` | Terraform 코드/문서 작성 규칙 |
-| `docs/03-operations/` | apply 전 점검, 모듈 리뷰, drift/import 런북, 산출물 보관 규칙 |
-| `docs/04-templates/` | README, 런북, 장애 보고서 템플릿 |
-| `docs/99-agents/` | AI 작업 보조 지침 |
-| `ops/bootstrap/` | Terraform backend용 S3/DynamoDB 최초 생성 |
-| `ops/live/nonprod/ap-northeast-2/dev/` | nonprod 계정의 dev 환경 Terragrunt live configuration |
-| `ops/live/prod/ap-northeast-2/prod/` | prod 계정의 prod 환경 Terragrunt live configuration |
-| `ops/modules/` | 재사용 Terraform 모듈과 standalone 직접 실행 예제 |
-| `ops/envs/` | 환경별 공통 변수 참조 |
-| `ops/scripts/` | 반복 plan, state 요약 등 보조 스크립트 |
-| `ops/outputs/` | plan, graph, 점검 결과 보관 위치 |
+| [docs/](docs/README.md) | 가이드, 표준, 운영 절차, 템플릿, AI 작업 보조 지침 |
+| [getting-started.md](docs/01-guide/getting-started.md) | 저장소 읽는 순서 |
+| [module-build-guide.md](docs/01-guide/module-build-guide.md) | Terragrunt/모듈 구조 이해 |
+| [docs/02-standards/](docs/02-standards/) | Terraform 코드/문서 작성 규칙 |
+| [docs/03-operations/](docs/03-operations/) | apply 전 점검, 모듈 리뷰, drift/import 런북, 산출물 보관 규칙 |
+| [docs/04-templates/](docs/04-templates/) | README, 런북, 장애 보고서 템플릿 |
+| [docs/99-agents/](docs/99-agents/) | AI 작업 보조 지침 |
+| [ops/bootstrap/](ops/bootstrap/) | Terraform backend용 S3/DynamoDB 최초 생성 |
+| [ops/live/nonprod/ap-northeast-2/dev/](ops/live/nonprod/ap-northeast-2/dev/) | nonprod 계정의 dev 환경 Terragrunt live configuration |
+| [ops/live/prod/ap-northeast-2/prod/](ops/live/prod/ap-northeast-2/prod/) | prod 계정의 prod 환경 Terragrunt live configuration |
+| [ops/modules/](ops/modules/) | 재사용 Terraform 모듈과 standalone 직접 실행 예제 |
+| [ops/envs/](ops/envs/) | 환경별 공통 변수 참조 |
+| [ops/scripts/](ops/scripts/) | 반복 plan, state 요약 등 보조 스크립트 |
+| [ops/outputs/](ops/outputs/) | plan, graph, 점검 결과 보관 위치 |
 
-`CLAUDE.md`와 `AGENTS.md`는 별도 파일로 관리하지 않습니다. `AGENTS.md`는 `CLAUDE.md`를 가리키는 심볼릭 링크이므로, 작업 지침은 `CLAUDE.md`만 수정하면 됩니다.
 
 ---
 

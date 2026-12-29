@@ -1,4 +1,8 @@
-# keda-practice
+[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
+
+# KEDA
+
+> **첫 질문**　[Kafka에 쌓인 메시지 수를 기준으로 소비자를 늘리려면?](docs/03-scalers/kafka-scaler.md)
 
 > **통합본** · Kafka와 Redis용 `secret.example.yaml`은 구조 예시입니다. `REPLACE_ME`를 그대로 배포하지 마세요.
 
@@ -28,25 +32,30 @@ EKS 환경에서 KEDA를 사용해 이벤트 기반 오토스케일링을 학습
 
 ## 디렉터리 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```text
 keda-practice/
 ├── README.md
-├── CLAUDE.md          # AI 작업 지침
+├── assistant-guide.md
 ├── docs/
-│   ├── README.md     # 문서 전체 목차
-│   ├── install/      # 설치와 업그레이드
-│   ├── concepts/     # ScaledObject, ScaledJob, TriggerAuthentication
-│   ├── scalers/      # Kafka, Cron, Redis, Prometheus, CloudWatch scaler
-│   ├── tutorials/    # hands-on 실습
-│   ├── agents/       # AI 역할별 작업 지침
-│   ├── rules/        # 문서/운영 규칙
-│   └── templates/    # 서비스 문서, 런북, 장애 보고서 템플릿
+│   ├── README.md
+│   ├── 01-installation/         # 설치와 업그레이드
+│   ├── 02-concepts/             # ScaledObject, ScaledJob, TriggerAuthentication
+│   ├── 03-scalers/              # Kafka, Cron, Redis, Prometheus, CloudWatch scaler
+│   ├── 04-tutorials/            # hands-on 실습
+│   ├── 90-standards/            # 문서/운영 규칙
+│   ├── 91-templates/            # 서비스 문서, 런북, 장애 보고서 템플릿
+│   └── 99-agents/               # AI 역할별 작업 지침
 └── ops/
     ├── README.md     # 운영 자산 설명
     ├── install/      # Helm 설치 스크립트와 values
     ├── upgrade/      # 업그레이드 스크립트
     └── manifests/    # scaler별 Kubernetes 매니페스트
 ```
+
+</details>
 
 ## 문서 분류
 

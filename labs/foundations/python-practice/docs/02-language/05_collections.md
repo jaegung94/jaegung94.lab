@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [기초와 개발 도구](../../../README.md) / [Python](../../README.md)
+
 # 05. 컬렉션 타입
 
 Python에서 데이터를 묶어 다룰 때는 `list`, `tuple`, `dict`, `set`을 주로 사용합니다.

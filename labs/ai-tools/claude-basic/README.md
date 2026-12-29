@@ -1,4 +1,8 @@
-# claude-basic
+[jaegung94.lab](../../../README.md) / [AI 개발 도구](../README.md)
+
+# Claude
+
+> **첫 질문**　[같은 질문도 범위를 좁히면 토큰 사용량이 얼마나 달라질까?](docs/guides/token-comparison.md)
 
 Claude 사용법과 토큰 관리를 정리하는 개인 학습/운영 공간입니다.
 
@@ -6,19 +10,20 @@ Claude 사용법과 토큰 관리를 정리하는 개인 학습/운영 공간입
 
 ## 빠른 시작
 
-- `CLAUDE.md` — Claude/Codex가 함께 참고할 프로젝트 컨텍스트와 TokenOps 규칙 원본
-- `AGENTS.md -> CLAUDE.md` — Codex/agent 진입점 링크
-- `INDEX.md` — 전체 문서 목차
-- `docs/guides/claude-guide.md` — Claude 핵심 개념과 활용 흐름
+- [원본 AI 작업 지침](assistant-guide.md)
+- [INDEX.md](INDEX.md) — 전체 문서 목차
+- [claude-guide.md](docs/guides/claude-guide.md) — Claude 핵심 개념과 활용 흐름
 
 ## 폴더 구조
+
+<details>
+<summary>폴더 구성 펼치기</summary>
 
 ```text
 claude-basic/
 ├── README.md
 ├── INDEX.md
-├── CLAUDE.md
-├── AGENTS.md -> CLAUDE.md
+├── assistant-guide.md
 ├── docs/
 │   ├── guides/     # 학습/참고 문서
 │   ├── rules/      # 프롬프트/토큰/워크플로 규칙
@@ -27,10 +32,12 @@ claude-basic/
 └── ops/            # TokenOps 로그, 대시보드, 예산
 ```
 
+</details>
+
 ## 문서 위치
 
-- `docs/guides/` — Claude 가이드, 토큰 비교, 토큰 예측, 고급 활용 기법
-- `docs/rules/` — 토큰 절약, 프롬프트 작성, 에이전트, 캐싱, 워크플로, 실수 방지 규칙
-- `docs/templates/` — 서비스 문서, 런북, 이슈 보고서 템플릿
-- `docs/agents/` — 문서 작성, 프롬프트 코칭, TokenOps 분석, 워크플로 설계 프롬프트
-- `ops/` — 세션 로그, 누적 대시보드, 예산 관리
+- [docs/guides/](docs/guides/) — Claude 가이드, 토큰 비교, 토큰 예측, 고급 활용 기법
+- [docs/rules/](docs/rules/README.md) — 토큰 절약, 프롬프트 작성, 에이전트, 캐싱, 워크플로, 실수 방지 규칙
+- [docs/templates/](docs/templates/) — 서비스 문서, 런북, 이슈 보고서 템플릿
+- [docs/agents/](docs/agents/) — 문서 작성, 프롬프트 코칭, TokenOps 분석, 워크플로 설계 프롬프트
+- [ops/](ops/) — 세션 로그, 누적 대시보드, 예산 관리

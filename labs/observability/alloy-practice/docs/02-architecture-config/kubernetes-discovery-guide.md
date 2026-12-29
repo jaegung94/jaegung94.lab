@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [모니터링과 관측성](../../../README.md) / [Grafana Alloy](../../README.md)
+
 # Kubernetes 서비스 디스커버리 가이드
 
 Alloy는 Kubernetes API를 통해 스크랩 대상을 자동으로 발견합니다.

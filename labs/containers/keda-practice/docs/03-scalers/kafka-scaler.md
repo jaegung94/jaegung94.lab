@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [컨테이너와 배포](../../../README.md) / [KEDA](../../README.md)
+
 # Kafka Scaler
 
 Kafka scaler는 Consumer Group의 lag(미처리 메시지 수)을 기반으로 파드를 스케일링합니다.

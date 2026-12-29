@@ -1,22 +1,26 @@
-# python-practice
+[jaegung94.lab](../../../README.md) / [기초와 개발 도구](../README.md)
+
+# Python
+
+> **첫 질문**　[목록의 순서와 중복을 어떻게 다룰까?](docs/02-language/05_collections.md)
 
 Python을 기초 문법부터 자동화, 테스트, 운영 스크립트 작성까지 공부하기 위한 개인 학습 공간입니다.
 
-## 어디서 시작할까
+## 시작하기
 
-- 문서 지도: `docs/README.md`
-- 첫 문서: `docs/01-installation/01_environment.md`
-- 실습 예제: `ops/examples/`
-- 운영 보조 자료: `ops/README.md`
-- AI 작업 지침: `CLAUDE.md`
+- [문서 목차](docs/README.md)
+- [첫 문서](docs/01-installation/01_environment.md)
+- [실습 예제](ops/examples/)
+- [실습 자료](ops/README.md)
+- [원본 AI 작업 지침](assistant-guide.md)
 
 ## 구조
 
 | 경로 | 내용 |
 |------|------|
-| `docs/` | 설치, 언어 기초, 표준 라이브러리, 도구, 자동화, 웹 문서 |
-| `ops/` | 실행 예제, 학습 기록, 보조 도구 |
-| `CLAUDE.md` | 이 레포에서 AI가 참고할 작업 지침 |
+| [docs/](docs/README.md) | 설치, 언어 기초, 표준 라이브러리, 도구, 자동화, 웹 문서 |
+| [ops/](ops/README.md) | 실행 예제, 학습 기록, 보조 도구 |
+| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
 
 ## 빠른 명령
 
@@ -34,10 +38,12 @@ python ops/examples/01_hello.py
 
 - 문서는 핵심 개념과 판단 기준을 정리합니다.
 - 예제는 직접 실행 가능한 코드로 둡니다.
-- 반복해서 쓰는 패턴은 `ops/tools/`에 도구 형태로 분리합니다.
+- 반복해서 쓰는 패턴은 [ops/tools/](ops/tools/)에 도구 형태로 분리합니다.
 - 나중에 Nginx 로그 분석, Terraform/Ansible 보조 스크립트 같은 DevOps 자동화로 확장합니다.
 
-## Learning Path
+<a id="learning-path"></a>
+
+## 학습 순서
 
 ```
 1. Environment      -> docs/01-installation/

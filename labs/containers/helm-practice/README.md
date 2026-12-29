@@ -1,29 +1,35 @@
-# helm-practice
+[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
 
-A hands-on repository for learning Helm on Kubernetes.
-- **Environment**: EKS / Helm 3.x
-- **Charts**: my-app (기본 실습), production-app (실전 패턴)
+# Helm
+
+> **첫 질문**　[같은 차트에 환경마다 다른 값을 넣으려면?](docs/03-core/values-template-guide.md)
+
+Helm 차트를 만들고 환경별 설정을 바꿔 가며 Kubernetes에 배포합니다.
+- **환경**　EKS / Helm 3.x
+- **차트**　my-app (기본 실습), production-app (실전 패턴)
 
 ---
 
-## 어디서 시작할까
+## 시작하기
 
-- 문서 지도: `docs/README.md`
-- 첫 문서: `docs/02-getting-started/install.md`
-- 운영 보조 자료: `ops/README.md`
-- AI 작업 지침: `CLAUDE.md`
+- [문서 목차](docs/README.md)
+- [첫 문서](docs/02-getting-started/install.md)
+- [실습 자료](ops/README.md)
+- [원본 AI 작업 지침](assistant-guide.md)
 
 ## 구조
 
 | 경로 | 내용 |
 |------|------|
-| `docs/` | 목적별로 정리한 Helm 학습 문서와 AI 작업 보조 자료 |
-| `ops/` | Helm chart, 애플리케이션 helmfile, 인프라 helmfile 자산 |
-| `CLAUDE.md` | 이 레포에서 Claude가 참고할 작업 지침 |
+| [docs/](docs/README.md) | 목적별로 정리한 Helm 학습 문서와 AI 작업 보조 자료 |
+| [ops/](ops/README.md) | Helm chart, 애플리케이션 helmfile, 인프라 helmfile 자산 |
+| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
 
 ---
 
-## Learning Path
+<a id="learning-path"></a>
+
+## 학습 순서
 
 ```
 1. Installation    → docs/02-getting-started/install.md
@@ -40,35 +46,37 @@ A hands-on repository for learning Helm on Kubernetes.
 
 ---
 
-## Documents
+<a id="documents"></a>
+
+## 문서 목록
 
 ### Installation
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [install.md](./docs/02-getting-started/install.md) | Helm 설치 및 기본 환경 설정 |
 
 ### Core Concepts
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [chart-structure-guide.md](./docs/03-core/chart-structure-guide.md) | Chart 디렉토리 구조와 각 파일 역할 |
 | [values-template-guide.md](./docs/03-core/values-template-guide.md) | values.yaml과 Go 템플릿 문법 |
 | [repository-guide.md](./docs/03-core/repository-guide.md) | Chart Repository 추가·검색·관리 |
 
 ### Advanced
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [lifecycle-guide.md](./docs/04-advanced/lifecycle-guide.md) | Install / Upgrade / Rollback 라이프사이클 |
 | [hooks-guide.md](./docs/04-advanced/hooks-guide.md) | Helm Hooks — pre/post install, test |
 | [dependencies-guide.md](./docs/04-advanced/dependencies-guide.md) | Chart 의존성(Subchart) 관리 |
 
 ### Hands-on
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [first-chart-practice.md](./docs/05-hands-on/first-chart-practice.md) | 커스텀 Chart 처음부터 만들고 배포하는 실습 |
 | [ops/charts/production-app/](./ops/charts/production-app/) | HPA·PDB·Secret·Probe·환경별 values 포함 실전 Chart |
 
 ### Tips
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [tips-guide.md](./docs/06-operations/tips-guide.md) | 실전 운영에서 유용한 팁 15가지 (Secret 관리, 무중단 배포, 디버깅 등) |
 
@@ -76,17 +84,21 @@ A hands-on repository for learning Helm on Kubernetes.
 
 ## 상세 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```
 docs/
 ├── README.md
-├── getting-started/               # 설치, 초기 설정
-├── core/                          # Chart 구조, values/template, repository
-├── advanced/                      # lifecycle, hooks, dependencies
-├── hands-on/                      # 첫 Chart 실습
-├── operations/                    # 운영 팁, 트러블슈팅
-├── agents/
-├── rules/
-└── templates/
+├── 01-installation/
+├── 02-getting-started/          # 설치, 초기 설정
+├── 03-core/                     # Chart 구조, values/template, repository
+├── 04-advanced/                 # lifecycle, hooks, dependencies
+├── 05-hands-on/                 # 첫 Chart 실습
+├── 06-operations/               # 운영 팁, 트러블슈팅
+├── 90-standards/
+├── 91-templates/
+└── 99-agents/
 
 ops/charts/
 ├── my-app/                     # 기본 실습 Chart
@@ -116,9 +128,13 @@ ops/charts/
         └── NOTES.txt           # 배포 후 안내 메시지
 ```
 
+</details>
+
 ---
 
-## Key Concept Summary
+<a id="key-concept-summary"></a>
+
+## 핵심 개념 요약
 
 **Chart + Values + Templates** 가 Helm의 핵심입니다.
 

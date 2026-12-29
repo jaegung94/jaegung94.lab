@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [기초와 개발 도구](../../README.md) / [DevOps · CI/CD](../README.md)
+
 # DevOps Ops
 
 DevOps 실습 코드와 운영 자동화 자산을 두는 공간입니다.
@@ -11,4 +13,4 @@ DevOps 실습 코드와 운영 자동화 자산을 두는 공간입니다.
 | `terraform/` | IaC 실습 코드 |
 | `helm/` | Helm chart 예제 |
 
-문서와 설명은 `../docs/README.md`를 참고합니다.
+문서와 설명은 [../docs/README.md](../docs/README.md)를 참고합니다.

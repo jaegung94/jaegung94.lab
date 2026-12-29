@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [클라우드와 자동화](../../../README.md) / [NVIDIA GPU](../../README.md)
+
 # nvidia-smi 기본 사용법
 
 ## 1. 개요

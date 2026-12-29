@@ -1,4 +1,8 @@
-# opentelemetry-practice
+[jaegung94.lab](../../../README.md) / [모니터링과 관측성](../README.md)
+
+# OpenTelemetry
+
+> **첫 질문**　[한 요청에서 생긴 여러 작업을 어떻게 연결할까?](docs/03-signals/tracing-guide.md)
 
 EKS 환경에서 OpenTelemetry Operator와 Collector를 사용해 traces, metrics, logs를 수집하고 Grafana Tempo, Prometheus, Loki로 연동하는 과정을 정리한 학습 문서입니다.
 
@@ -27,21 +31,31 @@ EKS 환경에서 OpenTelemetry Operator와 Collector를 사용해 traces, metric
 
 ## 디렉터리 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```text
 opentelemetry-practice/
 ├── README.md
-├── CLAUDE.md       # AI 작업 지침
+├── assistant-guide.md
 ├── docs/
-│   ├── README.md  # 문서 전체 목차
-│   ├── install/   # 설치/업그레이드
-│   ├── agents/    # AI 역할별 작업 지침
-│   ├── rules/     # 문서/운영 규칙
-│   ├── templates/ # 서비스 문서, 런북, 장애 보고서 템플릿
-│   └── *.md       # 주제별 가이드
+│   ├── README.md
+│   ├── 01-installation/         # 설치/업그레이드
+│   ├── 02-architecture/
+│   ├── 03-signals/
+│   ├── 04-instrumentation/
+│   ├── 05-collector/
+│   ├── 06-practice/
+│   ├── 07-operations/
+│   ├── 90-standards/            # 문서/운영 규칙
+│   ├── 91-templates/            # 서비스 문서, 런북, 장애 보고서 템플릿
+│   └── 99-agents/               # AI 역할별 작업 지침
 └── ops/
     ├── README.md  # 운영 자산 설명
     └── config/    # Collector, Instrumentation, 샘플 앱 매니페스트
 ```
+
+</details>
 
 ## 문서 분류
 
@@ -65,4 +79,4 @@ opentelemetry-practice/
 
 ## 운영 자산
 
-실제 적용 가능한 Collector, Instrumentation, 샘플 앱 매니페스트는 [ops/README.md](ops/README.md)와 `ops/config/` 아래에 둡니다.
+실제 적용 가능한 Collector, Instrumentation, 샘플 앱 매니페스트는 [ops/README.md](ops/README.md)와 [ops/config/](ops/config/) 아래에 둡니다.

@@ -1,4 +1,8 @@
-# codex-basic
+[jaegung94.lab](../../../README.md) / [AI 개발 도구](../README.md)
+
+# Codex CLI
+
+> **첫 질문**　[버그를 발견한 뒤 어떤 순서로 수정하고 검증할까?](docs/guides/workflows.md)
 
 Codex CLI를 레포 작업에 안정적으로 적용하기 위한 개인 학습/운영 공간입니다.
 
@@ -6,19 +10,20 @@ Codex CLI를 레포 작업에 안정적으로 적용하기 위한 개인 학습/
 
 ## 빠른 시작
 
-- `CLAUDE.md` — Claude/Codex가 함께 참고할 기본 작업 규칙 원본
-- `AGENTS.md -> CLAUDE.md` — Codex/agent 진입점 링크
-- `INDEX.md` — 전체 문서 목차
-- `docs/guides/codex-guide.md` — Codex CLI 핵심 개념과 표준 작업 흐름
+- [원본 AI 작업 지침](assistant-guide.md)
+- [INDEX.md](INDEX.md) — 전체 문서 목차
+- [codex-guide.md](docs/guides/codex-guide.md) — Codex CLI 핵심 개념과 표준 작업 흐름
 
 ## 폴더 구조
+
+<details>
+<summary>폴더 구성 펼치기</summary>
 
 ```text
 codex-basic/
 ├── README.md
 ├── INDEX.md
-├── CLAUDE.md
-├── AGENTS.md -> CLAUDE.md
+├── assistant-guide.md
 ├── docs/
 │   ├── guides/     # 학습/참고 문서
 │   ├── rules/      # 작업 규칙
@@ -27,10 +32,12 @@ codex-basic/
 └── ops/            # 로그, 대시보드, 예산
 ```
 
+</details>
+
 ## 문서 위치
 
-- `docs/guides/` — 가이드, 워크플로, 치트시트, 패치 예제, 샌드박스/승인 가이드
-- `docs/rules/` — 명령, 패치, 테스트, git, 커뮤니케이션, 안전 규칙
-- `docs/templates/` — 변경 요청, 디버그 런북, 리뷰 체크리스트
-- `docs/agents/` — 문서 작성, 버그 수정, 테스트 작성, 리팩터 계획용 프롬프트
-- `ops/` — 세션 로그, 누적 현황, 작업량 예산
+- [docs/guides/](docs/guides/) — 가이드, 워크플로, 치트시트, 패치 예제, 샌드박스/승인 가이드
+- [docs/rules/](docs/rules/README.md) — 명령, 패치, 테스트, git, 커뮤니케이션, 안전 규칙
+- [docs/templates/](docs/templates/) — 변경 요청, 디버그 런북, 리뷰 체크리스트
+- [docs/agents/](docs/agents/) — 문서 작성, 버그 수정, 테스트 작성, 리팩터 계획용 프롬프트
+- [ops/](ops/) — 세션 로그, 누적 현황, 작업량 예산

@@ -1,4 +1,8 @@
-# etcd-practice
+[jaegung94.lab](../../../README.md) / [데이터와 메시징](../README.md)
+
+# etcd
+
+> **첫 질문**　[클러스터를 복구하려면 무엇을 백업해야 할까?](docs/04-backup-restore/backup-guide.md)
 
 Helm, systemd, Docker Compose로 etcd를 설치하고 단일 노드부터 5중화 클러스터, 백업/복구, Kubernetes 연동, 장애 대응까지 학습하는 실습 저장소입니다.
 
@@ -29,22 +33,25 @@ Helm, systemd, Docker Compose로 etcd를 설치하고 단일 노드부터 5중�
 
 ## 디렉터리 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```text
 etcd-practice/
 ├── README.md
-├── CLAUDE.md          # AI 작업 지침
+├── assistant-guide.md
 ├── docs/
-│   ├── README.md     # 문서 전체 목차
-│   ├── install/      # 설치와 업그레이드
-│   ├── architecture/ # etcd 구조, Raft, MVCC
-│   ├── operations/   # 기본 명령, HA 운영
-│   ├── cluster/      # 3/5노드 클러스터 구성
-│   ├── backup/       # 스냅샷 백업과 복원
-│   ├── kubernetes/   # kube-apiserver 저장 구조와 k8s 운영
-│   ├── troubleshooting/ # 장애 진단
-│   ├── agents/       # AI 역할별 작업 지침
-│   ├── rules/        # 문서/운영 규칙
-│   └── templates/    # 서비스 문서, 런북, 장애 보고서 템플릿
+│   ├── README.md
+│   ├── 01-installation/         # 설치와 업그레이드
+│   ├── 02-architecture/         # etcd 구조, Raft, MVCC
+│   ├── 03-cluster/              # 3/5노드 클러스터 구성
+│   ├── 04-backup-restore/       # 스냅샷 백업과 복원
+│   ├── 05-kubernetes/           # kube-apiserver 저장 구조와 k8s 운영
+│   ├── 06-operations/           # 기본 명령, HA 운영
+│   ├── 07-troubleshooting/      # 장애 진단
+│   ├── 90-standards/            # 문서/운영 규칙
+│   ├── 91-templates/            # 서비스 문서, 런북, 장애 보고서 템플릿
+│   └── 99-agents/               # AI 역할별 작업 지침
 └── ops/
     ├── README.md
     ├── install/
@@ -54,6 +61,8 @@ etcd-practice/
     ├── restore/
     └── scripts/
 ```
+
+</details>
 
 ## 환경 정보
 

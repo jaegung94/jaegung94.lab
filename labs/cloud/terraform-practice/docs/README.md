@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [클라우드와 자동화](../../README.md) / [Terraform 모듈](../README.md)
+
 # Terraform Docs
 
 이 디렉터리는 Terraform/Terragrunt 저장소를 읽고 운영할 때 필요한 문서를 목적별로 모은다.
@@ -19,24 +21,24 @@
 
 | 위치 | 목적 | 문서 |
 |------|------|------|
-| `01-guide/` | 처음 읽는 안내서 | `getting-started.md`, `module-build-guide.md` |
-| `02-standards/` | 코드/문서 작성 기준 | `terraform-conventions.md`, `security.md`, `monitoring.md`, `doc-writing.md` |
-| `03-operations/` | 적용 전 점검과 운영 절차 | `pre-apply-checklist.md`, `module-review-checklist.md`, `drift-detection-runbook.md`, `state-import-runbook.md`, `outputs.md` |
-| `04-templates/` | 복사해서 쓰는 문서 골격 | `service-doc.md`, `runbook.md`, `incident-report.md` |
-| `99-agents/` | AI 작업 보조 지침 | `doc-writer.md`, `module-reviewer.md`, `security-auditor.md`, `cost-optimizer.md` |
+| [01-guide/](01-guide/) | 처음 읽는 안내서 | `getting-started.md`, `module-build-guide.md` |
+| [02-standards/](02-standards/) | 코드/문서 작성 기준 | `terraform-conventions.md`, `security.md`, `monitoring.md`, `doc-writing.md` |
+| [03-operations/](03-operations/) | 적용 전 점검과 운영 절차 | `pre-apply-checklist.md`, `module-review-checklist.md`, `drift-detection-runbook.md`, `state-import-runbook.md`, `outputs.md` |
+| [04-templates/](04-templates/) | 복사해서 쓰는 문서 골격 | `service-doc.md`, `runbook.md`, `incident-report.md` |
+| [99-agents/](99-agents/) | AI 작업 보조 지침 | `doc-writer.md`, `module-reviewer.md`, `security-auditor.md`, `cost-optimizer.md` |
 
 ## 코드 위치
 
 | 경로 | 내용 |
 |------|------|
-| `../ops/bootstrap/` | Remote State용 S3/DynamoDB 최초 생성 코드 |
-| `../ops/live/nonprod/ap-northeast-2/dev/` | dev 환경 Terragrunt 호출부 |
-| `../ops/live/prod/ap-northeast-2/prod/` | prod 환경 Terragrunt 호출부 |
-| `../ops/modules/` | 재사용 Terraform 모듈과 standalone 직접 실행 구조 |
-| `../ops/envs/` | 환경별 공통 변수 참조 파일 |
-| `../ops/scripts/` | 반복 점검용 보조 스크립트 |
-| `../ops/outputs/` | plan, graph, 점검 결과 산출물 보관 위치 |
-| `../ops/README.md` | 실제 Terraform/Terragrunt 실행 가이드 |
+| [../ops/bootstrap/](../ops/bootstrap/) | Remote State용 S3/DynamoDB 최초 생성 코드 |
+| [../ops/live/nonprod/ap-northeast-2/dev/](../ops/live/nonprod/ap-northeast-2/dev/) | dev 환경 Terragrunt 호출부 |
+| [../ops/live/prod/ap-northeast-2/prod/](../ops/live/prod/ap-northeast-2/prod/) | prod 환경 Terragrunt 호출부 |
+| [../ops/modules/](../ops/modules/) | 재사용 Terraform 모듈과 standalone 직접 실행 구조 |
+| [../ops/envs/](../ops/envs/) | 환경별 공통 변수 참조 파일 |
+| [../ops/scripts/](../ops/scripts/) | 반복 점검용 보조 스크립트 |
+| [../ops/outputs/](../ops/outputs/) | plan, graph, 점검 결과 산출물 보관 위치 |
+| [../ops/README.md](../ops/README.md) | 실제 Terraform/Terragrunt 실행 가이드 |
 
 ## 문서 읽는 순서
 
@@ -53,4 +55,4 @@
 - 문서, 규칙, 체크리스트, 런북, 템플릿은 `docs/` 아래의 목적별 폴더에 둔다.
 - 실행 코드는 `ops/` 아래의 기존 환경/모듈 경계 안에서 수정한다.
 - 모듈 바로 옆의 `ops/modules/*/README.md`는 해당 모듈의 로컬 설명서로 유지한다.
-- `AGENTS.md`는 `CLAUDE.md`를 가리키는 심볼릭 링크다. AI 작업 지침은 `CLAUDE.md`를 원본으로 관리한다.
+- 원본 AI 작업 지침은 [가이드](../assistant-guide.md)에서 확인한다.

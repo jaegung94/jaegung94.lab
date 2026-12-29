@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [데이터와 메시징](../../../README.md) / [Apache Kafka](../../README.md)
+
 # Consumer Group
 
 Consumer Group(컨슈머 그룹)은 Kafka에서 메시지를 병렬 처리하는 단위입니다. 동일 Group ID를 가진 Consumer들이 Topic의 파티션을 분담하여 처리하며, Offset(오프셋)을 통해 처리 진행 상황을 추적합니다.

@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [네트워크와 서버](../../README.md) / [NGINX](../README.md)
+
 # Nginx Docs
 
 Nginx 학습 문서는 목적별 폴더로 나누고, 파일 번호로 전체 읽는 순서를 유지합니다.
@@ -8,18 +10,18 @@ Nginx 학습 문서는 목적별 폴더로 나누고, 파일 번호로 전체 �
 - 파일 번호: 전체 커리큘럼에서의 문서 순서
 - 파일명 형식: `{번호}_{주제}.md`
 
-예: `02-configuration/17_rewrite_redirect.md`는 설정 영역의 문서이고, 전체 순서에서는 17번째입니다.
+예: [02-configuration/17_rewrite_redirect.md](02-configuration/17_rewrite_redirect.md)는 설정 영역의 문서이고, 전체 순서에서는 17번째입니다.
 
 ## 목적별 폴더
 
 | 폴더 | 내용 |
 |------|------|
-| `01-foundations/` | 설치, Master/Worker 구조, 이벤트 처리 |
-| `02-configuration/` | nginx.conf 구조, context, server/location, 변수, rewrite, 자주 쓰는 모듈 |
-| `03-proxy-routing/` | upstream, reverse proxy, FastCGI, WebSocket, TCP/UDP stream |
-| `04-security/` | TLS, 보안 헤더, rate limiting |
-| `05-performance/` | 캐싱, gzip, OS/Nginx 튜닝 |
-| `06-operations/` | 로깅, 모니터링, 설정 분리, 부하 대응, 배포, 업그레이드 |
+| [01-foundations/](01-foundations/) | 설치, Master/Worker 구조, 이벤트 처리 |
+| [02-configuration/](02-configuration/) | nginx.conf 구조, context, server/location, 변수, rewrite, 자주 쓰는 모듈 |
+| [03-proxy-routing/](03-proxy-routing/) | upstream, reverse proxy, FastCGI, WebSocket, TCP/UDP stream |
+| [04-security/](04-security/) | TLS, 보안 헤더, rate limiting |
+| [05-performance/](05-performance/) | 캐싱, gzip, OS/Nginx 튜닝 |
+| [06-operations/](06-operations/) | 로깅, 모니터링, 설정 분리, 부하 대응, 배포, 업그레이드 |
 
 처음 읽을 문서는 [01. Nginx 설치 및 업그레이드](01-foundations/01_installation.md)입니다.
 

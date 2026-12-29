@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [모니터링과 관측성](../../../README.md) / [Grafana Loki](../../README.md)
+
 # LogQL 기초 가이드
 
 LogQL은 Loki의 쿼리 언어입니다. PromQL(Prometheus)에서 영감을 받아 설계되었으며, 두 가지 쿼리 타입을 지원합니다.

@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [클라우드와 자동화](../../../README.md) / [AWS 아키텍처](../../README.md)
+
 # 03. Account 전략
 
 ## 개요

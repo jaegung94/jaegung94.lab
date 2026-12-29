@@ -1,16 +1,22 @@
-# cilium-practice
+[jaegung94.lab](../../../README.md) / [네트워크와 서버](../README.md)
 
-A hands-on knowledge base for running Cilium on EKS — built from real operational experience.
+# Cilium
 
-- **Environment**: EKS / Cilium 1.16.x (ENI mode)
-- **Namespaces**: CNI `kube-system` · app `default`
+> **첫 질문**　[Hubble로 차단된 Pod 통신을 어떻게 찾을까?](docs/05-observability/hubble-guide.md)
+
+EKS에서 Cilium으로 Pod 통신을 제어하고 Hubble로 트래픽을 관찰합니다.
+
+- **환경**　EKS / Cilium 1.16.x (ENI mode)
+- **네임스페이스**　CNI `kube-system` · app `default`
 
 ---
 
-## Table of Contents
+## 목차
 
-- [Learning Path](#learning-path)
-- [Documents](#documents)
+[예제 파일](examples/) · [원본 AI 작업 지침](assistant-guide.md)
+
+- [학습 순서](#학습-순서)
+- [문서 목록](#문서-목록)
   - [Installation](#-installation-2-docs)
   - [Architecture](#-architecture-1-doc)
   - [Security](#-security-3-docs)
@@ -19,11 +25,13 @@ A hands-on knowledge base for running Cilium on EKS — built from real operatio
   - [Service Mesh](#-service-mesh-1-doc)
   - [Operations](#-operations-3-docs)
 - [Manifest Structure](#manifest-structure)
-- [Key Concept Summary](#key-concept-summary)
+- [핵심 개념 요약](#핵심-개념-요약)
 
 ---
 
-## Learning Path
+<a id="learning-path"></a>
+
+## 학습 순서
 
 ```
 1. Installation      → docs/01-installation/
@@ -47,13 +55,15 @@ A hands-on knowledge base for running Cilium on EKS — built from real operatio
 
 ---
 
-## Documents
+<a id="documents"></a>
+
+## 문서 목록
 
 ### 📦 Installation (2 docs)
 
 > Cilium 설치, 업그레이드, Helm 설정
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [install.md](./docs/01-installation/install.md) | Install Cilium on EKS via Helm (ENI mode, kube-proxy replacement) |
 | [cilium-upgrade.md](./docs/01-installation/cilium-upgrade.md) | Upgrade Cilium — Helm rolling upgrade, rollback, compatibility checks |
@@ -64,7 +74,7 @@ A hands-on knowledge base for running Cilium on EKS — built from real operatio
 
 > eBPF 기반 아키텍처, 컴포넌트 구조, 패킷 흐름
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [architecture-guide.md](./docs/02-architecture/architecture-guide.md) | Cilium architecture — eBPF, Agent, Operator, Hubble, ENI mode |
 
@@ -74,7 +84,7 @@ A hands-on knowledge base for running Cilium on EKS — built from real operatio
 
 > 네트워크 정책, 암호화, FQDN 기반 Egress 제어
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [network-policy-guide.md](./docs/04-security/network-policy-guide.md) | Network policies — K8s NetworkPolicy, CiliumNetworkPolicy, Zero Trust patterns |
 | [wireguard-encryption-guide.md](./docs/04-security/wireguard-encryption-guide.md) | WireGuard transparent encryption — node-to-node encryption, key management |
@@ -86,7 +96,7 @@ A hands-on knowledge base for running Cilium on EKS — built from real operatio
 
 > Hubble, Prometheus 메트릭, Grafana 대시보드
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [hubble-guide.md](./docs/05-observability/hubble-guide.md) | Hubble — real-time flow observation, UI, Prometheus metrics |
 | [prometheus-metrics.md](./docs/05-observability/prometheus-metrics.md) | Prometheus metrics — Cilium Agent/Hubble metrics, alert rules, ServiceMonitor |
@@ -98,7 +108,7 @@ A hands-on knowledge base for running Cilium on EKS — built from real operatio
 
 > BPF 로드밸런싱, Egress Gateway, BGP, ENI 모드
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [load-balancing-guide.md](./docs/03-networking/load-balancing-guide.md) | BPF load balancing — kube-proxy replacement, DSR, Maglev hashing |
 | [egress-gateway-guide.md](./docs/03-networking/egress-gateway-guide.md) | Egress Gateway — route pod traffic through fixed EIP |
@@ -111,7 +121,7 @@ A hands-on knowledge base for running Cilium on EKS — built from real operatio
 
 > 사이드카 없는 eBPF 기반 서비스 메시
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [service-mesh-guide.md](./docs/06-service-mesh/service-mesh-guide.md) | Cilium Service Mesh — sidecar-less mTLS, L7 policies, traffic management |
 
@@ -121,7 +131,7 @@ A hands-on knowledge base for running Cilium on EKS — built from real operatio
 
 > 트러블슈팅, E2E 실습, eBPF 디버깅
 
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [troubleshooting-guide.md](./docs/07-operations/troubleshooting-guide.md) | Common issues and diagnostic commands |
 | [e2e-practice.md](./docs/07-operations/e2e-practice.md) | End-to-End lab (install → policy → Hubble observation) |
@@ -144,7 +154,9 @@ helm/
 
 ---
 
-## Key Concept Summary
+<a id="key-concept-summary"></a>
+
+## 핵심 개념 요약
 
 **eBPF** is the core technology powering Cilium — programs run in kernel space for packet processing.
 

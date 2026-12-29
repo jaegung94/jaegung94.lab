@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [모니터링과 관측성](../../README.md) / [Grafana Loki](../README.md)
+
 # Loki Ops
 
 Loki를 실제로 설치하거나 실습할 때 사용하는 Helm values, 알림 규칙, 샘플 애플리케이션 매니페스트를 두는 공간입니다. 개념 설명은 `docs/`에, 적용 가능한 실행 자산은 `ops/`에 둡니다.
@@ -6,8 +8,8 @@ Loki를 실제로 설치하거나 실습할 때 사용하는 Helm values, 알림
 
 | 폴더 | 내용 |
 |------|------|
-| `config/loki/` | Loki/Promtail Helm values, 로그 기반 알림 규칙 |
-| `config/app/` | 로그를 생성하는 샘플 애플리케이션 매니페스트 |
+| [config/loki/](config/loki/) | Loki/Promtail Helm values, 로그 기반 알림 규칙 |
+| [config/app/](config/app/) | 로그를 생성하는 샘플 애플리케이션 매니페스트 |
 
 ## 관련 문서
 

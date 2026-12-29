@@ -1,29 +1,35 @@
-# karpenter-practice
+[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
 
-A hands-on repository for learning Karpenter on EKS.
-- **Environment**: EKS / Karpenter 1.2.1
-- **Namespaces**: controller `kube-system`, app `default`
+# Karpenter
+
+> **첫 질문**　[Pod를 배치할 노드의 조건은 어디에 적을까?](docs/03-core/nodepool-guide.md)
+
+EKS에서 Pod 배치 조건에 맞춰 Karpenter가 어떤 노드를 추가하고 정리하는지 살펴봅니다.
+- **환경**　EKS / Karpenter 1.2.1
+- **네임스페이스**　controller `kube-system`, app `default`
 
 ---
 
-## 어디서 시작할까
+## 시작하기
 
-- 문서 지도: `docs/README.md`
-- 첫 문서: `docs/02-getting-started/install.md`
-- 운영 보조 자료: `ops/README.md`
-- AI 작업 지침: `CLAUDE.md`
+- [문서 목차](docs/README.md)
+- [첫 문서](docs/02-getting-started/install.md)
+- [실습 자료](ops/README.md)
+- [원본 AI 작업 지침](assistant-guide.md)
 
 ## 구조
 
 | 경로 | 내용 |
 |------|------|
-| `docs/` | 목적별로 정리한 Karpenter 학습 문서와 AI 작업 보조 자료 |
-| `ops/` | Karpenter YAML, CRD 예제, 스케일 테스트 워크로드 |
-| `CLAUDE.md` | 이 레포에서 Claude가 참고할 작업 지침 |
+| [docs/](docs/README.md) | 목적별로 정리한 Karpenter 학습 문서와 AI 작업 보조 자료 |
+| [ops/](ops/README.md) | Karpenter YAML, CRD 예제, 스케일 테스트 워크로드 |
+| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
 
 ---
 
-## Learning Path
+<a id="learning-path"></a>
+
+## 학습 순서
 
 ```
 1. Installation    → docs/02-getting-started/install.md
@@ -41,21 +47,23 @@ A hands-on repository for learning Karpenter on EKS.
 
 ---
 
-## Documents
+<a id="documents"></a>
+
+## 문서 목록
 
 ### Installation
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [docs/02-getting-started/install.md](./docs/02-getting-started/install.md) | Install Karpenter via Helm on EKS (IAM, IRSA, Helm) |
 
 ### Core Concepts
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [docs/03-core/nodepool-guide.md](./docs/03-core/nodepool-guide.md) | NodePool — node provisioning rules (instance types, limits, taints) |
 | [docs/03-core/ec2nodeclass-guide.md](./docs/03-core/ec2nodeclass-guide.md) | EC2NodeClass — AWS-specific settings (AMI, subnet, security group) |
 
 ### Advanced — Cost
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [docs/05-cost/cost-optimization-guide.md](./docs/05-cost/cost-optimization-guide.md) | Cost strategy — env-based NodePool, scheduled node on/off (EventBridge+Lambda) |
 | [docs/05-cost/consolidation-guide.md](./docs/05-cost/consolidation-guide.md) | Node Consolidation — automatic bin-packing and cost optimization |
@@ -63,32 +71,32 @@ A hands-on repository for learning Karpenter on EKS.
 | [docs/05-cost/graviton-guide.md](./docs/05-cost/graviton-guide.md) | Graviton (ARM64) — multi-arch strategy, ~20% cost reduction |
 
 ### Advanced — Control
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [docs/07-operations/disruption-guide.md](./docs/07-operations/disruption-guide.md) | Disruption Controls — budgets, do-not-disrupt annotations, drift |
 | [docs/04-scheduling/batch-job-guide.md](./docs/04-scheduling/batch-job-guide.md) | Batch/Job patterns — protecting jobs, graceful shutdown, zero-scale |
 
 ### Advanced — Scale & Integration
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [docs/04-scheduling/topology-spread-guide.md](./docs/04-scheduling/topology-spread-guide.md) | Topology Spread Constraints — AZ/node distribution with Karpenter |
 | [docs/09-integrations/keda-guide.md](./docs/09-integrations/keda-guide.md) | KEDA + Karpenter — event-driven autoscaling (SQS, Kafka, Prometheus) |
 
 ### Advanced — Operations
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [docs/03-core/multi-nodepool-guide.md](./docs/03-core/multi-nodepool-guide.md) | Multi-NodePool design — workload isolation, GPU, team-based separation |
 | [docs/07-operations/ca-migration-guide.md](./docs/07-operations/ca-migration-guide.md) | CA → Karpenter migration — zero-downtime migration checklist |
 
 ### Advanced — Security & Observability
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [docs/08-security/security-guide.md](./docs/08-security/security-guide.md) | Security hardening — IMDSv2, IAM least privilege, PSS, node expiry |
 | [docs/06-observability/observability-guide.md](./docs/06-observability/observability-guide.md) | Prometheus + Grafana setup, key Karpenter metrics |
 | [docs/06-observability/observability-advanced-guide.md](./docs/06-observability/observability-advanced-guide.md) | Advanced observability — cost alerts, SLO, PromQL recipes, Loki |
 
 ### Hands-on
-| File | Description |
+| 파일 | 설명 |
 |------|-------------|
 | [docs/11-hands-on/scale-test.md](./docs/11-hands-on/scale-test.md) | Step-by-step scale-out / scale-in test with inflate workload |
 
@@ -96,22 +104,26 @@ A hands-on repository for learning Karpenter on EKS.
 
 ## 상세 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```
 docs/
 ├── README.md
-├── getting-started/               # 설치, 초기 설정
-├── core/                          # NodePool, EC2NodeClass, 멀티 NodePool
-├── cost/                          # 비용 최적화, Spot, Graviton, Consolidation
-├── scheduling/                    # 토폴로지 분산, 배치 작업
-├── operations/                    # Disruption, CA 마이그레이션, 운영 패턴
-├── observability/                 # Prometheus, Grafana, SLO, 알림
-├── security/                      # 보안 설정
-├── integrations/                  # KEDA 등 외부 도구 연동
-├── hands-on/                      # 실습
-├── deep-dive/                     # 내부 동작 심화
-├── agents/
-├── rules/
-└── templates/
+├── 01-installation/
+├── 02-getting-started/          # 설치, 초기 설정
+├── 03-core/                     # NodePool, EC2NodeClass, 멀티 NodePool
+├── 04-scheduling/               # 토폴로지 분산, 배치 작업
+├── 05-cost/                     # 비용 최적화, Spot, Graviton, Consolidation
+├── 06-observability/            # Prometheus, Grafana, SLO, 알림
+├── 07-operations/               # Disruption, CA 마이그레이션, 운영 패턴
+├── 08-security/                 # 보안 설정
+├── 09-integrations/             # KEDA 등 외부 도구 연동
+├── 10-deep-dive/                # 내부 동작 심화
+├── 11-hands-on/                 # 실습
+├── 90-standards/
+├── 91-templates/
+└── 99-agents/
 
 ops/app/
 ├── deployment-inflate.yaml        # scale-out test workload (replicas: 0 → N)
@@ -124,9 +136,13 @@ ops/karpenter/
 └── nodepool-spot.yaml             # Spot NodePool
 ```
 
+</details>
+
 ---
 
-## Key Concept Summary
+<a id="key-concept-summary"></a>
+
+## 핵심 개념 요약
 
 **NodePool + EC2NodeClass** is the core of Karpenter node provisioning.
 

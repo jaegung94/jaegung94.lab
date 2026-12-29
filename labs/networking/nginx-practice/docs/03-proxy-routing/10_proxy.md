@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../../README.md) / [네트워크와 서버](../../../README.md) / [NGINX](../../README.md)
+
 # 10. Reverse Proxy
 
 nginx를 앞단에 두고 백엔드 서버로 요청을 전달합니다.

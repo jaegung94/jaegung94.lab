@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [모니터링과 관측성](../../README.md) / [OpenTelemetry](../README.md)
+
 # OpenTelemetry Ops
 
 OpenTelemetry를 실제로 배포하거나 실습할 때 사용하는 설정과 Kubernetes 매니페스트를 두는 공간입니다. 개념 설명은 `docs/`에, 적용 가능한 실행 자산은 `ops/`에 둡니다.
@@ -6,8 +8,8 @@ OpenTelemetry를 실제로 배포하거나 실습할 때 사용하는 설정과 
 
 | 폴더 | 내용 |
 |------|------|
-| `config/collector/` | Collector Deployment/DaemonSet, Instrumentation CR |
-| `config/app/` | 계측된 샘플 애플리케이션 매니페스트 |
+| [config/collector/](config/collector/) | Collector Deployment/DaemonSet, Instrumentation CR |
+| [config/app/](config/app/) | 계측된 샘플 애플리케이션 매니페스트 |
 
 ## 관련 문서
 

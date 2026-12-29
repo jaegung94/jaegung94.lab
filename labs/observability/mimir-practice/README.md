@@ -1,4 +1,8 @@
-# mimir-practice
+[jaegung94.lab](../../../README.md) / [모니터링과 관측성](../README.md)
+
+# Grafana Mimir
+
+> **첫 질문**　[Prometheus 메트릭을 장기 저장소로 보내려면?](docs/03-ingestion/remote-write-guide.md)
 
 EKS 환경에서 Grafana Mimir Distributed 기반 장기 메트릭 저장소, remote write, 멀티 테넌시, S3 스토리지, 규칙/알림, 고가용성을 학습하는 문서 저장소입니다.
 
@@ -31,29 +35,34 @@ EKS 환경에서 Grafana Mimir Distributed 기반 장기 메트릭 저장소, re
 
 ## 디렉터리 구조
 
+<details>
+<summary>폴더 구성 펼치기</summary>
+
 ```text
 mimir-practice/
 ├── README.md
-├── CLAUDE.md          # AI 작업 지침
+├── assistant-guide.md
 ├── docs/
-│   ├── README.md     # 문서 전체 목차
-│   ├── install/      # 설치와 업그레이드
-│   ├── architecture/ # Mimir 컴포넌트와 read/write path
-│   ├── storage/      # S3, IRSA, 블록 저장소
-│   ├── tenancy/      # 멀티 테넌시와 tenant limits
-│   ├── ingestion/    # Prometheus remote_write
-│   ├── query/        # Grafana 데이터소스와 조회
-│   ├── rules-alerting/ # Recording Rules, Alerting
-│   ├── operations/   # Compactor, HA, monitoring, troubleshooting
-│   ├── delivery/     # GitOps 기반 규칙 관리
-│   ├── tutorials/    # End-to-End 실습
-│   ├── agents/       # AI 역할별 작업 지침
-│   ├── rules/        # 문서/운영 규칙
-│   └── templates/    # 서비스 문서, 런북, 장애 보고서 템플릿
+│   ├── README.md
+│   ├── 01-installation/         # 설치와 업그레이드
+│   ├── 02-architecture/         # Mimir 컴포넌트와 read/write path
+│   ├── 03-ingestion/            # Prometheus remote_write
+│   ├── 04-storage/              # S3, IRSA, 블록 저장소
+│   ├── 05-query/                # Grafana 데이터소스와 조회
+│   ├── 06-rules-alerting/       # Recording Rules, Alerting
+│   ├── 07-tenancy/              # 멀티 테넌시와 tenant limits
+│   ├── 08-delivery/             # GitOps 기반 규칙 관리
+│   ├── 09-operations/           # Compactor, HA, monitoring, troubleshooting
+│   ├── 10-tutorials/            # End-to-End 실습
+│   ├── 90-standards/            # 문서/운영 규칙
+│   ├── 91-templates/            # 서비스 문서, 런북, 장애 보고서 템플릿
+│   └── 99-agents/               # AI 역할별 작업 지침
 └── ops/
     ├── README.md
     └── config/       # Mimir Helm values와 Prometheus remote_write 예시
 ```
+
+</details>
 
 ## 환경
 

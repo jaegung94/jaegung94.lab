@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../README.md) / [AI 개발 도구](../README.md) / [Claude](README.md)
+
 # Claude 학습 공간
 
 > 목적: Claude를 효율적으로 사용하고 토큰을 FinOps 방식으로 관리 (TokenOps)
@@ -7,8 +9,8 @@
 ## 폴더 구조
 
 ```
-claude-practice/
-├── CLAUDE.md                  ← 프로젝트 컨텍스트 + TokenOps 규칙 (자동 로드)
+claude-basic/
+├── assistant-guide.md         ← 프로젝트 컨텍스트와 TokenOps 규칙
 ├── INDEX.md                   ← 지금 이 파일
 ├── docs/
 │   ├── guides/
@@ -31,21 +33,21 @@ claude-practice/
 
 | 문서 | 역할 | 언제 열어볼까 |
 |------|------|------------|
-| `CLAUDE.md` | TokenOps 규칙 적용, 응답 동작 제어 | 규칙 변경 시 |
-| `docs/guides/claude-guide.md` | 개념 학습용 | 개념이 헷갈릴 때 |
-| `docs/guides/token-comparison.md` | 질문 방식 비교 예시 | 토큰 차이 체감할 때 |
-| `docs/guides/token-estimation.md` | 토큰 수 예측 방법 | 보내기 전 토큰 가늠할 때 |
-| `docs/guides/advanced-techniques.md` | 고급 기법 8가지 | 품질/효율 한 단계 올리고 싶을 때 |
-| `ops/log.md` | 세션별 토큰 상세 기록 | 매 작업 후 기록 |
-| `ops/dashboard.md` | 누적 현황 한눈에 | 주간/월간 리뷰 시 |
-| `ops/budget.md` | 예산 설정 및 최적화 목표 | 최적화 방향 검토 시 |
-| `docs/rules/README.md` | 규칙 빠른 참조 | 규칙 찾을 때 |
+| [assistant-guide.md](assistant-guide.md) | 원본 TokenOps 규칙과 응답 지침 | 규칙 변경 시 |
+| [claude-guide.md](docs/guides/claude-guide.md) | 개념 학습용 | 개념이 헷갈릴 때 |
+| [token-comparison.md](docs/guides/token-comparison.md) | 질문 방식 비교 예시 | 토큰 차이 체감할 때 |
+| [token-estimation.md](docs/guides/token-estimation.md) | 토큰 수 예측 방법 | 보내기 전 토큰 가늠할 때 |
+| [advanced-techniques.md](docs/guides/advanced-techniques.md) | 고급 기법 8가지 | 품질/효율 한 단계 올리고 싶을 때 |
+| [ops/log.md](ops/log.md) | 세션별 토큰 상세 기록 | 매 작업 후 기록 |
+| [ops/dashboard.md](ops/dashboard.md) | 누적 현황 한눈에 | 주간/월간 리뷰 시 |
+| [ops/budget.md](ops/budget.md) | 예산 설정 및 최적화 목표 | 최적화 방향 검토 시 |
+| [README.md](docs/rules/README.md) | 규칙 빠른 참조 | 규칙 찾을 때 |
 
 ---
 
 ## TokenOps 현황 요약
 
-> 상세 내용은 `ops/dashboard.md` 참조
+> 상세 내용은 [ops/dashboard.md](ops/dashboard.md) 참조
 
 | 항목 | 값 |
 |------|-----|

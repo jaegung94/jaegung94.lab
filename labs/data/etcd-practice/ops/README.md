@@ -1,3 +1,5 @@
+[jaegung94.lab](../../../../README.md) / [데이터와 메시징](../../README.md) / [etcd](../README.md)
+
 # etcd Ops
 
 etcd를 실제로 설치하거나 실습할 때 사용하는 Docker Compose 예제, 설치/업그레이드/백업/복원 스크립트, 점검 스크립트를 두는 공간입니다. 개념 설명은 `docs/`에, 적용 가능한 실행 자산은 `ops/`에 둡니다.
@@ -7,11 +9,11 @@ etcd를 실제로 설치하거나 실습할 때 사용하는 Docker Compose 예�
 | 폴더 | 내용 |
 |------|------|
 | `01-installation/` | Helm, Docker Compose, systemd 설치 예시 |
-| `upgrade/` | systemd 기반 etcd 업그레이드 스크립트 |
+| [upgrade/](upgrade/) | systemd 기반 etcd 업그레이드 스크립트 |
 | `03-cluster/` | 클러스터 구성 예제 |
 | `04-backup-restore/` | 백업 스크립트 |
-| `restore/` | 복구 스크립트 |
-| `scripts/` | 점검과 자동화 스크립트 |
+| [restore/](restore/) | 복구 스크립트 |
+| [scripts/](scripts/) | 점검과 자동화 스크립트 |
 
 ## 주요 파일
 
@@ -20,11 +22,11 @@ etcd를 실제로 설치하거나 실습할 때 사용하는 Docker Compose 예�
 | `01-installation/compose-single.yaml` | Docker Compose 기반 단일 노드 etcd |
 | `01-installation/install-etcd-systemd.sh` | systemd 기반 etcd 설치 스크립트 |
 | `01-installation/install-etcd-helm.sh` | Bitnami Helm Chart 기반 etcd 설치 스크립트 |
-| `upgrade/upgrade-etcd-systemd.sh` | snapshot 백업 후 etcd 바이너리 업그레이드 |
+| [upgrade/upgrade-etcd-systemd.sh](upgrade/upgrade-etcd-systemd.sh) | snapshot 백업 후 etcd 바이너리 업그레이드 |
 | `03-cluster/compose-3node.yaml` | Docker Compose 기반 3중화 etcd 클러스터 |
 | `04-backup-restore/backup-etcd-docker.sh` | Docker 환경 snapshot 백업 스크립트 |
-| `restore/restore-single-node.sh` | snapshot 단일 노드 복원 스크립트 |
-| `scripts/etcd-healthcheck.sh` | endpoint health/status/member 점검 스크립트 |
+| [restore/restore-single-node.sh](restore/restore-single-node.sh) | snapshot 단일 노드 복원 스크립트 |
+| [scripts/etcd-healthcheck.sh](scripts/etcd-healthcheck.sh) | endpoint health/status/member 점검 스크립트 |
 
 ## 관련 문서
 

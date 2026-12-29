@@ -1,7 +1,7 @@
 # Karpenter CRD / YAML 레퍼런스
 
 > Karpenter v1.2.1 기준 | EKS 환경
-> 동작 원리 및 전체 아키텍처는 [루트 README](../README.md#karpenter-동작-원리) 참고
+> 동작 원리 및 전체 아키텍처는 [루트 README](../../README.md#karpenter-동작-원리) 참고
 
 ---
 
