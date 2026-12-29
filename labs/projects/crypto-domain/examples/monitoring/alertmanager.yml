@@ -1,0 +1,6 @@
+# 실습에서는 외부 메시지를 보내지 않고 Alertmanager에서 확인합니다.
+route:
+  receiver: local
+  group_by: [alertname, job]
+receivers:
+  - name: local

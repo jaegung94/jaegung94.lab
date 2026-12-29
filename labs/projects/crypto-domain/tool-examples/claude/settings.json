@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-4-6",
+  "permissions": {
+    "allow": [
+      "Bash(geth:*)",
+      "Bash(bitcoin-cli:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(kubectl:*)",
+      "Bash(docker:*)",
+      "Bash(docker-compose:*)",
+      "Bash(git:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(geth account delete:*)",
+      "Bash(bitcoin-cli deletewallet:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] 파일 저장: $CLAUDE_TOOL_OUTPUT\" >> .claude/save-log.txt"
+          }
+        ]
+      }
+    ]
+  }
+}

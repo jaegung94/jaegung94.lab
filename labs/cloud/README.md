@@ -18,6 +18,8 @@
 
 [공유 네트워크 실험](../README.md#공유-네트워크)에서 결제와 정산의 배포 대상을 비교한 뒤, [VPC 설계](aws-basic/docs/network/vpc-subnet-design.md)에서 두 서비스가 쓸 주소 범위를 정해 보세요.
 
+서비스가 늘어난 뒤 주소를 나누는 방법은 [다섯 서비스의 VPC 설계표](../projects/cloud-portfolio/docs/service-network-architecture.md)에서 비교해 보세요.
+
 <details>
 <summary>문서 목차와 실습 파일 모아 보기</summary>
 

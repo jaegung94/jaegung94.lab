@@ -1,4 +1,4 @@
-![jaegung94.lab — 서울의 야경을 배경으로 모니터 옆에 고양이가 잠든 작은 연구실](.github/images/night-lab.png)
+![jaegung94.lab — 실험용 고글을 쓰고 초록색 플라스크를 든 고양이와 서버가 있는 픽셀 연구실](.github/images/lab-cat.png)
 
 # jaegung94의 인프라 실험실
 
@@ -6,7 +6,7 @@
 
 안녕하세요, **jaegung94**입니다. 서버를 운영하다 생긴 질문을 이곳에서 하나씩 풀어 봅니다. Python으로 서비스 목록을 정리한 이야기부터 결제 장애를 재현하는 실험과 서버 2,000대를 위한 모니터링 설계까지 모았습니다.
 
-[첫 실험 고르기](labs/README.md)　·　[주제별 서가](#주제별-서가)　·　[실습 전 확인](#실습-전-확인)　·　[공용 자료](shared/README.md)
+[첫 실험 고르기](labs/README.md)　·　[프로젝트 탐방](labs/projects/README.md)　·　[주제별 서가](#주제별-서가)　·　[실습 전 확인](#실습-전-확인)　·　[공용 자료](shared/README.md)
 
 ## 🧪 처음 오셨다면
 
@@ -21,6 +21,7 @@
 
 | 주제 | 실습 바로가기 |
 | --- | --- |
+| [프로젝트](labs/projects/README.md) | [AWS 네트워크와 EKS 설계](labs/projects/cloud-portfolio/README.md) · [시세 API와 알림 서비스](labs/projects/claude-driven-platform/README.md) · [블록체인 노드 운영](labs/projects/crypto-domain/README.md) |
 | [기초와 개발 도구](labs/foundations/README.md) | [CS](labs/foundations/cs-basic/README.md) · [Linux](labs/foundations/linux-basic/README.md) · [Git](labs/foundations/git-basic/README.md) · [Python](labs/foundations/python-practice/README.md) · [CI/CD](labs/foundations/devops-basic/README.md) |
 | [AI 개발 도구](labs/ai-tools/README.md) | [Claude](labs/ai-tools/claude-basic/README.md) · [Codex](labs/ai-tools/codex-basic/README.md) |
 | [클라우드와 자동화](labs/cloud/README.md) | [AWS](labs/cloud/aws-basic/README.md) · [아키텍처](labs/cloud/architecture-basic/README.md) · [Terraform 모듈](labs/cloud/terraform-practice/README.md) · [저장소 설계](labs/cloud/terraform-test-1/README.md) · [Ansible 기초](labs/cloud/ansible-practice/README.md) · [서버 2,000대 운영](labs/cloud/ansible-test-1/README.md) · [NVIDIA GPU](labs/cloud/nvidia-basic/README.md) |

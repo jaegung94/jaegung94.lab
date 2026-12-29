@@ -51,6 +51,21 @@
 
 [Ansible로 Linux 서버 2,000대 운영하기](labs/cloud/ansible-test-1/README.md)는 `ansible-test-1-main.zip`에 기록된 커밋 `1734cc742d74affc0130dabb5a08774bdb8d8adc`를 기준으로 합니다. 수집 플레이북과 보고서 템플릿은 원본을 사용하고, 안내서에 실습 경로와 관련 문서 링크를 추가했습니다.
 
+## 프로젝트 자료
+
+추가로 받은 ZIP 세 개의 커밋은 압축 파일에 기록된 값을 기준으로 합니다.
+
+| 원본 ZIP | 커밋 | 통합 위치 |
+| --- | --- | --- |
+| `cloud-porfolio-1-main.zip` | `fcf66d8e38c931cb275b7d4420428580b3df1b9c` | [AWS 네트워크와 Private EKS](labs/projects/cloud-portfolio/README.md) |
+| `claude-driven-platform-main.zip` | `70c34120370be47a0a94ea9db28ca81fb57a1a1d` | [시세 API와 알림 서비스](labs/projects/claude-driven-platform/README.md) |
+| `crypto-domain-main.zip` | `99a1603850a9800546c9da5db7d5dbac7d4e6493` | [블록체인 노드 운영](labs/projects/crypto-domain/README.md) |
+
+- 클라우드 포트폴리오는 주소 설계표·구성도·Terraform과 원본 PDF를 한곳에 두었습니다. PDF와 빌드 원고에 나오는 `AGENTS.md`는 통합본의 [작업 가이드](labs/projects/cloud-portfolio/assistant-guide.md)입니다.
+- 시세 플랫폼의 진행표와 반복된 설계 목록은 프로젝트 안내와 [설계 결정](labs/projects/claude-driven-platform/docs/decisions/INDEX.md)으로 합쳤습니다. 원본 README의 MIT 표기는 해당 프로젝트에 적용됩니다. 로컬 DB 암호는 환경에서 읽고 알림 평가 주기는 코드의 변수명에 맞췄습니다. 배포 대상 저장소는 예시 값으로 바꿨습니다.
+- 블록체인 기초·노드·모니터링·배포·보안의 번호별 요약과 면접 질문은 상세 가이드로 연결했습니다. 스테이블코인 노트의 체인 간 이동과 잔고 대조는 [운영 사례](labs/projects/crypto-domain/docs/tokens-and-defi/cross-chain-operations.md)에 모았습니다. Compose와 경보 설정은 [한 폴더](labs/projects/crypto-domain/examples/monitoring/)에서 관리하며 기본 수신기는 로컬 확인용입니다.
+- Terraform 루트별 잠금 파일, 모듈의 공급자 요구사항, 독립 Helm 차트의 템플릿은 각각의 실행 경로에 둡니다.
+
 ## 통합 기준
 
 - [공용 자료](shared/README.md)는 원본 파일의 SHA-256이 같고 한 경로로 옮겨도 같은 역할을 하는 경우에만 합쳤습니다. 상대 경로에 의존하는 구성과 독립 실행에 필요한 파일은 각각 보존했습니다.

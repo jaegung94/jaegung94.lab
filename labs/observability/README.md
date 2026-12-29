@@ -19,6 +19,8 @@
 
 [결제 한 건의 실패](../README.md#결제-장애)를 추적한 뒤 [서버 2,000대의 모니터링 설계](monitoring-test-1/docs/fleet-architecture.md)에서 서버 수와 수집 간격에 따라 저장량이 어떻게 달라지는지 계산해 보세요.
 
+[블록체인 노드 알림 실습](../projects/crypto-domain/docs/monitoring/prometheus-setup.md)에서는 수집 대상이 응답하지 않을 때와 블록 동기화가 늦을 때를 구분합니다.
+
 <details>
 <summary>문서 목차와 실습 파일 모아 보기</summary>
 

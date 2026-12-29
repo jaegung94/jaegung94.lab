@@ -13,6 +13,8 @@
 
 [Claude의 질문 예시](claude-basic/docs/guides/token-comparison.md) 하나를 골라 [변경 요청 양식](codex-basic/docs/templates/change-request.md)에 옮겨 보세요. [리뷰 체크리스트](codex-basic/docs/templates/review-checklist.md)로 수정 범위와 검증 방법을 확인할 수 있습니다.
 
+[Claude와 만든 시세 알림 플랫폼](../projects/claude-driven-platform/README.md)에서 설계 결정이 실제 Go와 Python 코드로 이어지는 과정을 확인할 수 있습니다.
+
 <details>
 <summary>문서 목차와 실습 파일 모아 보기</summary>
 

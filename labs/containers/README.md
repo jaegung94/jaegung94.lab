@@ -18,6 +18,8 @@
 
 [Kafka 소비자 그룹](../data/kafka-practice/docs/01-core-concepts/consumer-group.md)에서 파티션 수를 확인하고 [KEDA 실습](keda-practice/docs/04-tutorials/hands-on.md)에서 소비자 수가 어떻게 변하는지 살펴보세요.
 
+[블록체인 노드 배포 사례](../projects/crypto-domain/docs/kubernetes/node-deployment.md)에서 Pod가 다시 만들어질 때 어떤 데이터를 보존해야 하는지 찾아보세요.
+
 <details>
 <summary>문서 목차와 실습 파일 모아 보기</summary>
 

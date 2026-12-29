@@ -107,4 +107,4 @@ python3 -B -m unittest discover -s labs/observability/monitoring-test-1/demo -v
 
 ---
 
-[주제별 서가로 돌아가기](../README.md#주제별-서가) · [실험 결과를 기록할 런북 양식](../shared/templates/runbook.md)
+[프로젝트 탐방](projects/README.md) · [주제별 서가로 돌아가기](../README.md#주제별-서가) · [실험 결과를 기록할 런북 양식](../shared/templates/runbook.md)
