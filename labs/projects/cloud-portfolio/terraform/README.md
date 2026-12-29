@@ -1,4 +1,4 @@
-[프로젝트 탐방](../../README.md) / [AWS 네트워크와 EKS](../README.md)
+[Projects](../../README.md) / [AWS 네트워크와 EKS](../README.md)
 
 # Terraform Structure
 

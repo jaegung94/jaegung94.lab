@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../../README.md) / [모니터링과 관측성](../../../README.md) / [Grafana Alloy](../../README.md)
+[jaegung94.lab](../../../../../README.md) / [Observability](../../../README.md) / [Grafana Alloy](../../README.md)
 
 # Kubernetes 서비스 디스커버리 가이드
 

@@ -1,4 +1,4 @@
-[프로젝트 탐방](../../README.md) / [시세 API와 알림](../README.md)
+[Projects](../../README.md) / [시세 API와 알림](../README.md)
 
 > 2026년 5월 원본 개발 기록입니다. 현재 실행 경로와 환경 변수는 [통합 안내서](../README.md)를 참고하세요.
 

@@ -1,33 +1,17 @@
-[jaegung94.lab](../../../README.md) / [모니터링과 관측성](../README.md)
+[jaegung94.lab](../../../README.md) / [Observability](../README.md)
 
 # OpenTelemetry
 
-> **첫 질문**　[한 요청에서 생긴 여러 작업을 어떻게 연결할까?](docs/03-signals/tracing-guide.md)
+[트레이스와 스팬](docs/03-signals/tracing-guide.md)으로 요청과 하위 작업을 연결하고 Collector가 각 신호를 전송하는 경로를 확인합니다.
 
-EKS 환경에서 OpenTelemetry Operator와 Collector를 사용해 traces, metrics, logs를 수집하고 Grafana Tempo, Prometheus, Loki로 연동하는 과정을 정리한 학습 문서입니다.
+[전체 문서](docs/README.md) · [실습 자료](ops/README.md)
 
-## 먼저 볼 문서
-
-| 목적 | 문서 |
-|------|------|
-| 전체 문서 목차 보기 | [docs/README.md](docs/README.md) |
-| 설치 방식 고르기 | [docs/01-installation/install.md](docs/01-installation/install.md) |
-| EKS에 Helm으로 설치하기 | [docs/01-installation/install-helm.md](docs/01-installation/install-helm.md) |
-| 전체 아키텍처 이해하기 | [docs/02-architecture/architecture-guide.md](docs/02-architecture/architecture-guide.md) |
-| Collector 파이프라인 이해하기 | [docs/05-collector/collector-guide.md](docs/05-collector/collector-guide.md) |
-| 직접 실습하기 | [docs/06-practice/otel-demo-test.md](docs/06-practice/otel-demo-test.md) |
-| 장애를 진단하기 | [docs/07-operations/troubleshooting-guide.md](docs/07-operations/troubleshooting-guide.md) |
-
-## 추천 학습 순서
-
-1. [설치 안내](docs/01-installation/install.md)
-2. [아키텍처](docs/02-architecture/architecture-guide.md)
-3. [Collector 파이프라인](docs/05-collector/collector-guide.md)
-4. [Tracing](docs/03-signals/tracing-guide.md), [Metrics](docs/03-signals/metrics-guide.md), [Logging](docs/03-signals/logging-guide.md)
-5. [계측](docs/04-instrumentation/instrumentation-guide.md), [샘플링](docs/04-instrumentation/sampling-guide.md)
-6. [백엔드 연동](docs/04-instrumentation/backend-integration-guide.md)
-7. [End-to-End 실습](docs/06-practice/otel-demo-test.md)
-8. [트러블슈팅](docs/07-operations/troubleshooting-guide.md)
+| 작업 | 관련 문서 |
+| --- | --- |
+| 설치와 구성 | [설치 안내](docs/01-installation/install.md) · [EKS에 Helm으로 설치하기](docs/01-installation/install-helm.md) · [아키텍처](docs/02-architecture/architecture-guide.md) · [Collector 파이프라인](docs/05-collector/collector-guide.md) |
+| 수집 신호 | [Tracing](docs/03-signals/tracing-guide.md) · [Metrics](docs/03-signals/metrics-guide.md) · [Logging](docs/03-signals/logging-guide.md) |
+| 계측과 전송 | [계측](docs/04-instrumentation/instrumentation-guide.md) · [샘플링](docs/04-instrumentation/sampling-guide.md) · [백엔드 연동](docs/04-instrumentation/backend-integration-guide.md) |
+| 검증 | [통합 실습](docs/06-practice/otel-demo-test.md) · [장애 대응](docs/07-operations/troubleshooting-guide.md) |
 
 ## 디렉터리 구조
 

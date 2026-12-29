@@ -1,29 +1,12 @@
-[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [컨테이너와 배포](../README.md)
 
-# Docker 실습 저장소
+# Docker 이미지와 컨테이너
 
-> **첫 질문**　[이미지를 다시 빌드할 때 어떤 레이어를 재사용할까?](docs/03-concepts/image-guide.md)
+[이미지 레이어와 캐시](docs/03-concepts/image-guide.md)를 비교하고 Compose로 여러 컨테이너를 함께 실행합니다.
 
-> **통합본** · PostgreSQL과 Grafana를 포함하는 Compose 파일은 각각 `POSTGRES_PASSWORD`와 `GF_SECURITY_ADMIN_PASSWORD` 환경변수가 필요합니다. 값을 파일에 커밋하지 마세요.
+> **실행 전 확인** · PostgreSQL과 Grafana를 포함하는 Compose 파일은 각각 `POSTGRES_PASSWORD`와 `GF_SECURITY_ADMIN_PASSWORD` 환경변수가 필요합니다. 값을 파일에 커밋하지 마세요.
 
-Docker를 처음부터 운영 수준까지 학습하는 실습 저장소입니다.
-
----
-
-## 시작하기
-
-- [문서 목차](docs/README.md)
-- [첫 문서](docs/02-getting-started/install.md)
-- [실습 자료](ops/README.md)
-- [원본 AI 작업 지침](assistant-guide.md)
-
-## 구조
-
-| 경로 | 내용 |
-|------|------|
-| [docs/](docs/README.md) | 학습 문서와 AI 작업 보조 자료 |
-| [ops/](ops/README.md) | Compose 예제, Dockerfile 예제, 운영 보조 스크립트 |
-| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
+[전체 문서](docs/README.md) · [설치 방법](docs/02-getting-started/install.md) · [실습 자료](ops/README.md) · [AI 작업 지침](assistant-guide.md)
 
 ---
 

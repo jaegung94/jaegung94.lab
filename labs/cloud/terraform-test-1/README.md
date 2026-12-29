@@ -1,10 +1,8 @@
-[jaegung94.lab](../../../README.md) / [클라우드와 자동화](../README.md)
+[jaegung94.lab](../../../README.md) / [Automation](../../automation/README.md)
 
-# 300개 서비스를 위한 AWS Terraform 저장소 구성
+# 서비스별 Terraform 저장소 설계
 
-> **첫 질문**　[같은 VPC를 쓰는 두 서비스는 언제 함께 검증할까?](#결제-승인과-정산을-따라가기)
-
-AWS 다중 계정 환경에서 조직 정책·공통 Terraform 모듈·서비스별 인프라를 독립된 Git 저장소로 관리하는 예제입니다. 결제와 정산이 한 AWS 계정을 공유하면서 dev·stg·prod 설정, 상태, 모듈 버전을 서비스별로 관리하는 방법을 담았습니다. 카탈로그와 문서의 계정 ID, 네트워크 대역, 팀 이름은 설명용 예시입니다.
+AWS 계정 정책, 공통 모듈, 서비스 설정을 관리 주체에 따라 분리합니다. [결제와 정산 사례](#결제-승인과-정산을-따라가기)에서는 두 서비스가 VPC를 공유하면서 Terraform 상태와 모듈 버전을 따로 관리합니다. 계정 ID와 주소 대역은 예시입니다.
 
 | 발행할 저장소 | 소유자 | 실제 내용 |
 |---|---|---|
@@ -13,9 +11,9 @@ AWS 다중 계정 환경에서 조직 정책·공통 Terraform 모듈·서비스
 | `payments-infra` | 결제 팀 | `01_PAYMENTS`와 `03_SETTLEMENT`의 dev·stg·prod. 결제 도메인에 해당하는 계정 할당만 포함 |
 | `orders-infra` | 주문 팀 | `02_ORDERS`의 dev·stg·prod. 결제 팀과 독립적으로 버전 승격·배포 |
 
-예를 들어 서비스 300개가 도메인 30개에 속하고 도메인마다 dev·stg·prod 계정 하나씩을 공유한다면, 워크로드는 **도메인 저장소 30개, 환경 루트 900개, AWS 계정 90개**가 됩니다. 여기에 거버넌스와 라이브러리 저장소가 각각 하나씩 있습니다. 실제 계정·저장소 수는 팀과 권한 경계에 맞춰 정합니다. [GitHub 공식 가이드와 코드 적용표](docs/github-standards.md) · [AWS·HashiCorp 지침 및 기업 사례](docs/design-references.md)
+계정은 카탈로그의 `accounts`에 한 번만 등록하고 환경별 `targets`에서 참조합니다. 저장소는 팀과 접근 권한을 기준으로 나눕니다. 예를 들어 정산 팀이 결제 운영 설정을 열람할 수 없다면 두 저장소를 분리합니다. `CODEOWNERS`는 리뷰 담당자를 정하는 데 씁니다.
 
-**이미 AWS 계정이 300개라면** 각 계정을 카탈로그의 `accounts`에 한 번 등록하고, 도메인·서비스별 `targets`에서 계정 ID를 참조합니다. 한 팀이 함께 운영하고 같은 쓰기 권한을 부여할 수 있는 서비스는 같은 저장소에 둡니다. 정산이 별도 팀으로 이관되거나 결제 운영 설정을 읽을 수 있는 인원이 달라지면 정산 저장소를 분리할 시점입니다. 디렉터리별 CODEOWNERS는 리뷰 담당자를 정하고 저장소 권한은 코드 열람 범위를 정합니다. [GitHub 팀과 리뷰 권한](docs/github-standards.md)
+[GitHub 팀과 리뷰 권한](docs/github-standards.md) · [AWS와 HashiCorp 설계 지침](docs/design-references.md)
 
 ## 결제 승인과 정산을 따라가기
 

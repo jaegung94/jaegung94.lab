@@ -1,27 +1,12 @@
-[jaegung94.lab](../../../README.md) / [네트워크와 서버](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [네트워크와 서버](../README.md)
 
 # NGINX
 
-> **첫 질문**　[요청 경로가 프록시를 지나면서 어떻게 바뀔까?](docs/03-proxy-routing/10_proxy.md)
+Amazon Linux 2023에 NGINX를 설치하고 [리버스 프록시](docs/03-proxy-routing/10_proxy.md)를 통해 백엔드로 전달되는 요청 경로와 헤더를 확인합니다.
 
-Amazon Linux 2023 환경을 기준으로 Nginx 설치, 설정, 프록시, 보안, 성능, 운영을 정리한 학습 공간입니다.
+[설치와 업그레이드](docs/01-foundations/01_installation.md) · [전체 문서](docs/README.md)
 
-## 시작하기
-
-| 목적 | 위치 |
-|------|------|
-| 처음 읽기 | [01. Nginx 설치 및 업그레이드](docs/01-foundations/01_installation.md) |
-| 전체 문서 지도 | [docs/README.md](docs/README.md) |
-| 운영 보조 자료 | [ops/README.md](ops/README.md) |
-| AI 작업 지침 | [원본 작업 가이드](assistant-guide.md) |
-
-## 문서 번호 규칙
-
-[docs/](docs/README.md) 아래 폴더 번호는 학습 목적별 영역의 권장 진행 순서이고, 문서 파일 번호는 전체 커리큘럼의 읽는 순서입니다.
-
-예를 들어 `02-configuration/17_rewrite_redirect.md`는 설정 영역에 속하지만, 전체 학습 순서에서는 17번째 문서입니다.
-
-## 구조
+## 작업별 문서
 
 | 경로 | 내용 |
 |------|------|

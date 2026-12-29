@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../README.md) / [네트워크와 서버](../../README.md) / [Istio](../README.md)
+[jaegung94.lab](../../../../README.md) / [Infrastructure](../../../infrastructure/README.md) / [네트워크와 서버](../../README.md) / [Istio](../README.md)
 
 # Istio Ops
 

@@ -1,31 +1,13 @@
-[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [컨테이너와 배포](../README.md)
 
 # Kyverno
 
-> **첫 질문**　[클러스터 규칙을 어긴 배포를 어떻게 막을까?](docs/02-guides/validate-policy-guide.md)
-
-Kubernetes에 배포할 리소스를 Kyverno 정책으로 검사하고 변경하는 과정을 실습합니다.
+[검증 정책](docs/02-guides/validate-policy-guide.md)으로 배포 조건을 정의하고, 조건을 위반한 리소스를 보고하거나 차단하는 두 가지 모드를 비교합니다.
 - **환경**　EKS / Kyverno 1.12.x
 - **네임스페이스**　`kyverno`
 - **앱 네임스페이스**　`default`
 
----
-
-## 시작하기
-
-- [문서 목차](docs/README.md)
-- [첫 문서](docs/02-guides/install.md)
-- [실습 자료](ops/README.md)
-- [원본 AI 작업 지침](assistant-guide.md)
-
-## 구조
-
-| 경로 | 내용 |
-|------|------|
-| [docs/](docs/README.md) | 가이드 문서, AI 작업 보조 자료, 작성 규칙, 템플릿 |
-| [docs/02-guides/](docs/02-guides/README.md) | 설치, 정책 유형, CLI, 보안, 트러블슈팅 가이드 |
-| [ops/](ops/README.md) | Kyverno 정책, 테스트 케이스, Kubernetes 예제 리소스 |
-| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
+[전체 문서](docs/README.md) · [설치 방법](docs/02-guides/install.md) · [실습 자료](ops/README.md) · [AI 작업 지침](assistant-guide.md) · [docs/02-guides/](docs/02-guides/README.md)
 
 ---
 

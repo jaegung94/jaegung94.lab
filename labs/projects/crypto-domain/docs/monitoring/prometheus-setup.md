@@ -1,4 +1,4 @@
-[프로젝트 탐방](../../../README.md) / [블록체인 노드 운영](../../README.md)
+[Projects](../../../README.md) / [블록체인 노드 운영](../../README.md)
 
 # 블록체인 노드 모니터링 가이드 (Prometheus + Grafana)
 

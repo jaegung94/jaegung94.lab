@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../README.md) / [모니터링과 관측성](../../README.md) / [Grafana Mimir](../README.md)
+[jaegung94.lab](../../../../README.md) / [Observability](../../README.md) / [Grafana Mimir](../README.md)
 
 # Mimir Docs
 

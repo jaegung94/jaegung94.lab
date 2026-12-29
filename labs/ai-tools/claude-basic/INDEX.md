@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../README.md) / [AI 개발 도구](../README.md) / [Claude](README.md)
+[jaegung94.lab](../../../README.md) / [AI Tools](../README.md) / [Claude](README.md)
 
 # Claude 학습 공간
 

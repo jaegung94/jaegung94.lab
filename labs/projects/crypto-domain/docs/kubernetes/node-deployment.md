@@ -1,4 +1,4 @@
-[프로젝트 탐방](../../../README.md) / [블록체인 노드 운영](../../README.md)
+[Projects](../../../README.md) / [블록체인 노드 운영](../../README.md)
 
 # 블록체인 노드 Kubernetes 배포 가이드
 

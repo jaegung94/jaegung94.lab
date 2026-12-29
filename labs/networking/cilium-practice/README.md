@@ -1,10 +1,8 @@
-[jaegung94.lab](../../../README.md) / [네트워크와 서버](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [네트워크와 서버](../README.md)
 
 # Cilium
 
-> **첫 질문**　[Hubble로 차단된 Pod 통신을 어떻게 찾을까?](docs/05-observability/hubble-guide.md)
-
-EKS에서 Cilium으로 Pod 통신을 제어하고 Hubble로 트래픽을 관찰합니다.
+Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observability/hubble-guide.md)에서 어떤 요청이 허용되거나 차단됐는지 확인합니다.
 
 - **환경**　EKS / Cilium 1.16.x (ENI mode)
 - **네임스페이스**　CNI `kube-system` · app `default`

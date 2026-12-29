@@ -1,38 +1,18 @@
-[jaegung94.lab](../../../README.md) / [네트워크와 서버](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [네트워크와 서버](../README.md)
 
 # Istio
 
-> **첫 질문**　[새 버전에 요청 일부만 보내려면?](docs/03-traffic-management/virtualservice-guide.md)
-
-EKS에서 Istio로 서비스 간 트래픽을 나누고 통신을 보호하는 과정을 실습합니다.
+[VirtualService 라우팅 규칙](docs/03-traffic-management/virtualservice-guide.md)으로 버전별 요청 비율을 바꾸고 서비스 간 통신을 점검합니다.
 
 - **환경**　EKS / Istio 1.28.3
 - **네임스페이스**　control plane `istio-system` · app `default` · gateway `istio-ingress`
 
----
-
-## 시작하기
-
-- [문서 목차](docs/README.md)
-- [Nginx 관점 비교](docs/01-foundations/nginx-vs-istio.md)
-- [첫 문서](docs/02-installation/install.md)
-- [실습 자료](ops/README.md)
-- [원본 AI 작업 지침](assistant-guide.md)
-
-## 구조
-
-| 경로 | 내용 |
-|------|------|
-| [docs/](docs/README.md) | 개념, 설치, 트래픽 관리, 보안, 관측, Envoy, 표준, 템플릿, AI 지침 |
-| [ops/](ops/README.md) | 샘플 앱과 Istio 리소스 YAML |
-| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
+[전체 문서](docs/README.md) · [Nginx 관점 비교](docs/01-foundations/nginx-vs-istio.md) · [설치 방법](docs/02-installation/install.md) · [실습 자료](ops/README.md) · [AI 작업 지침](assistant-guide.md)
 
 ---
 
 ## 목차
 
-- [시작하기](#시작하기)
-- [구조](#구조)
 - [학습 순서](#학습-순서)
 - [문서 목록](#문서-목록)
   - [Installation](#-installation-4-docs)

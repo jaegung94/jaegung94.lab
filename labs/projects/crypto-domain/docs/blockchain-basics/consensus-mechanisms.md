@@ -1,4 +1,4 @@
-[프로젝트 탐방](../../../README.md) / [블록체인 노드 운영](../../README.md)
+[Projects](../../../README.md) / [블록체인 노드 운영](../../README.md)
 
 # 합의 알고리즘 (Consensus Mechanisms) 가이드
 

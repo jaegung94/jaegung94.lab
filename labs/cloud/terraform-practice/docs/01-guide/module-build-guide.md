@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../../README.md) / [클라우드와 자동화](../../../README.md) / [Terraform 모듈](../../README.md)
+[jaegung94.lab](../../../../../README.md) / [Automation](../../../../automation/README.md) / [Terraform 모듈](../../README.md)
 
 # Terraform 모듈 구축 가이드
 

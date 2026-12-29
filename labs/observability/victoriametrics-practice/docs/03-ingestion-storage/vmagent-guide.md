@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../../README.md) / [모니터링과 관측성](../../../README.md) / [VictoriaMetrics](../../README.md)
+[jaegung94.lab](../../../../../README.md) / [Observability](../../../README.md) / [VictoriaMetrics](../../README.md)
 
 # vmagent — 메트릭 수집 가이드
 

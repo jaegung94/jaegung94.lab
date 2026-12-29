@@ -1,29 +1,26 @@
-[jaegung94.lab](../../README.md) / [주제별 서가](../../README.md#주제별-서가)
+[jaegung94.lab](../../README.md)
 
-# AI 개발 도구
+# AI Tools
 
-고칠 코드가 한 군데라면 어디까지 보여 줘야 할까요? 같은 코드를 다르게 질문한 예시부터 읽고, 수정 결과를 확인하는 순서까지 따라가 보세요.
+코드 변경을 요청할 때 필요한 정보와 결과를 검증하는 방법을 정리합니다.
 
-| 실습 안내서 | 궁금한 내용부터 읽기 |
-| --- | --- |
-| **[Claude](claude-basic/README.md)** | [같은 질문도 범위를 좁히면 토큰 사용량이 얼마나 달라질까?](claude-basic/docs/guides/token-comparison.md) |
-| **[Codex CLI](codex-basic/README.md)** | [버그를 발견한 뒤 어떤 순서로 수정하고 검증할까?](codex-basic/docs/guides/workflows.md) |
+| 도구 | 가이드 | 작업 자료 |
+| --- | --- | --- |
+| [Claude](claude-basic/README.md) | [프롬프트 구성](claude-basic/docs/rules/prompt-rules.md) | [질문 범위에 따른 토큰 사용량 비교](claude-basic/docs/guides/token-comparison.md) |
+| [Codex CLI](codex-basic/README.md) | [코드 수정과 테스트](codex-basic/docs/guides/workflows.md) | [변경 요청서](codex-basic/docs/templates/change-request.md) · [리뷰 체크리스트](codex-basic/docs/templates/review-checklist.md) |
 
-## 이어서 해 볼 실험
+## 코드 리뷰 예제
 
-[Claude의 질문 예시](claude-basic/docs/guides/token-comparison.md) 하나를 골라 [변경 요청 양식](codex-basic/docs/templates/change-request.md)에 옮겨 보세요. [리뷰 체크리스트](codex-basic/docs/templates/review-checklist.md)로 수정 범위와 검증 방법을 확인할 수 있습니다.
+시세 API에서 데이터베이스 장애가 발생했을 때의 동작을 검토합니다. [상태 검사 코드](../projects/claude-driven-platform/apps/crypto-price-api/internal/handler/handler.go)와 [배포 설정](../projects/claude-driven-platform/apps/crypto-price-api/helm/templates/deployment.yaml) 두 파일만 사용합니다.
 
-[Claude와 만든 시세 알림 플랫폼](../projects/claude-driven-platform/README.md)에서 설계 결정이 실제 Go와 Python 코드로 이어지는 과정을 확인할 수 있습니다.
+**리뷰 요청**
 
-<details>
-<summary>문서 목차와 실습 파일 모아 보기</summary>
+> DB 연결이 끊겼을 때 `/health`와 `/ready`가 각각 반환하는 HTTP 상태 코드를 확인해 주세요. 각 경로를 호출하는 Kubernetes 검사와 근거가 되는 함수 이름을 표로 정리해 주세요. 코드는 변경하지 마세요.
 
-**Claude** · [문서](claude-basic/docs/) · [실습 파일](claude-basic/ops/) · [원본 가이드](claude-basic/assistant-guide.md)<br>
-Claude 작업 흐름과 컨텍스트, 토큰 관리
+**검증 기준**
 
-**Codex CLI** · [문서](codex-basic/docs/) · [실습 파일](codex-basic/ops/) · [원본 가이드](codex-basic/assistant-guide.md)<br>
-Codex CLI 작업 계획과 코드 검토 절차
+- `Health`는 DB에 접근하지 않고 200을 반환합니다. 배포 설정의 `livenessProbe`가 이 경로를 호출합니다.
+- `Ready`는 DB 연결 확인에 실패하면 503을 반환합니다. `readinessProbe`가 이 경로를 호출합니다.
+- 파일에서 확인한 동작과 실제 클러스터에서 테스트한 결과를 구분합니다.
 
-</details>
-
-[첫 실험 노트](../README.md) · [원본 커밋](../../SOURCES.md)
+[시세 알림 서비스 개발에 Claude를 사용한 과정](../projects/claude-driven-platform/docs/ai-workflow.md) · [설계 결정 기록](../projects/claude-driven-platform/docs/decisions/INDEX.md)

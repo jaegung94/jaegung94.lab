@@ -49,7 +49,7 @@
 
 ## 추가로 통합한 실습
 
-[Ansible로 Linux 서버 2,000대 운영하기](labs/cloud/ansible-test-1/README.md)는 `ansible-test-1-main.zip`에 기록된 커밋 `1734cc742d74affc0130dabb5a08774bdb8d8adc`를 기준으로 합니다. 수집 플레이북과 보고서 템플릿은 원본을 사용하고, 안내서에 실습 경로와 관련 문서 링크를 추가했습니다.
+[Ansible 서버 자산 수집과 패치 관리](labs/cloud/ansible-test-1/README.md)는 `ansible-test-1-main.zip`에 기록된 커밋 `1734cc742d74affc0130dabb5a08774bdb8d8adc`를 기준으로 합니다. 수집 플레이북과 보고서 템플릿은 원본을 사용하고, 안내서에 실습 경로와 관련 문서 링크를 추가했습니다.
 
 ## 프로젝트 자료
 

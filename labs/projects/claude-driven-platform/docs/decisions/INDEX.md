@@ -1,4 +1,4 @@
-[프로젝트 탐방](../../../README.md) / [시세 API와 알림](../../README.md)
+[Projects](../../../README.md) / [시세 API와 알림](../../README.md)
 
 # Architecture Decision Records
 

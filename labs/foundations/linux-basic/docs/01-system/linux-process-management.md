@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../../README.md) / [기초와 개발 도구](../../../README.md) / [Linux](../../README.md)
+[jaegung94.lab](../../../../../README.md) / [Fundamentals](../../../README.md) / [Linux](../../README.md)
 
 # Linux 프로세스 조회와 제어
 

@@ -1,4 +1,4 @@
-[프로젝트 탐방](../../../README.md) / [블록체인 노드 운영](../../README.md)
+[Projects](../../../README.md) / [블록체인 노드 운영](../../README.md)
 
 # ERC-20 토큰 가이드
 

@@ -1,24 +1,20 @@
-[jaegung94.lab](../../../README.md) / [클라우드와 자동화](../README.md)
+[jaegung94.lab](../../../README.md) / [Automation](../../automation/README.md)
 
-# Ansible로 Linux 서버 2,000대 운영하기
+# Ansible 서버 자산 수집과 패치 관리
 
-> **첫 질문**　[원장에는 2,000대, 보고서에는 1,988대가 있다. 빠진 12대는 어디에서 찾을까?](scenarios/collection.md)
+자산 원장과 수집 보고서를 대조해 재시도할 서버를 정합니다. 패치할 때는 재부팅 후 서비스가 정상적으로 요청을 처리하는지 확인하고 다음 서버로 넘어갑니다.
 
 [로컬 수집 실습](#로컬-수집-실습) · [수집과 재시도](collection.md) · [패키지와 패치](maintenance.md) · [Ansible 기초](../ansible-practice/README.md)
 
-어느 서버를 다시 조회하고, 한 번에 몇 대까지 재부팅해도 될까? 세 가지 운영 사례에서 **작업 대상과 현재 상태를 대조하고, 완료를 판단할 근거**를 남겨 본다.
-
-이 가이드는 EC2와 사내 Linux 서버를 관리하는 운영팀을 위해 작성했다. OS·커널 수집은 포함된 플레이북으로 실습할 수 있다. 설치와 패치는 Amazon Linux 2023 사례를 중심으로 설명하고, RHEL 9와 Ubuntu LTS의 패키지·재부팅 판단 기준도 함께 다룬다.
-
 ## 운영 시나리오
 
-아래 세 사례는 독립적인 가상 상황이다. 대수·관찰 시간·중단 기준은 각 사례의 서비스 조건에 맞춰 정했다.
+로컬 실습에서는 OS와 커널 정보를 읽습니다. 설치와 패치는 Amazon Linux 2023을 기준으로 한 가상 사례입니다. RHEL 9와 Ubuntu LTS의 패키지 관리 방식도 함께 다룹니다.
 
-| 운영 사례 | 확인할 결과 |
+| 작업 | 판단 기준 |
 | --- | --- |
-| [OS와 커널 수집](scenarios/collection.md) | 2,000대 중 1,980대의 수집에 성공했다. 인벤토리에서 빠진 12대와 수집에 실패한 8대를 찾아 재시도 대상을 정한다. |
-| [점검 도구 배포](scenarios/package-rollout.md) | 결제 웹 서버 48대 중 `jq`가 없는 12대를 선별한다. 패키지 미러가 HTTP 503을 반환한 한 대는 설치 상태를 다시 확인한다. |
-| [커널 패치와 복구](scenarios/kernel-patch.md) | 결제 API 12대 중 두 번째 서버가 새 커널로 부팅한 뒤 거래 조회에 실패한다. 배포를 중단하고 서비스 복구 대수와 패치 완료 대수를 따로 집계한다. |
+| [OS와 커널 수집](scenarios/collection.md) | 인벤토리에서 누락된 서버와 접속에 실패한 서버를 분리합니다. |
+| [점검 도구 배포](scenarios/package-rollout.md) | `jq`가 없는 서버만 선택하고 패키지 미러 오류가 발생한 서버의 설치 상태를 다시 확인합니다. |
+| [커널 패치와 복구](scenarios/kernel-patch.md) | 재부팅 후 거래 조회가 실패하면 배포를 중단합니다. 서비스 복구와 패치 완료를 따로 집계합니다. |
 
 ## 로컬 수집 실습
 
@@ -76,7 +72,7 @@ cat "$run_dir/fleet.jsonl"
 | `serial` | 한 묶음이 플레이 전체를 마칠 때까지 다음 묶음의 시작을 대기 | 한 대씩 트래픽 제외 → 설치 → 재부팅 → 서비스 복귀 확인 |
 | `throttle` | 특정 태스크·블록에 할당할 워커 수. 상한은 forks와 serial의 제약을 따름 | 패키지 저장소 부하가 큰 다운로드 태스크만 4대씩 실행 |
 
-호스트당 수집에 평균 4초가 걸리면 워커 20개로 2,000대를 읽는 단순 추산은 400초다. 실제 정비 창을 정할 때는 대표 서버 50~100대에서 SSH 연결 지연, 타임아웃, 보고서 작성 시간과 제어 노드 메모리를 측정한다. 동시에 시작한 작업은 각각의 병렬 한도를 사용하므로, 같은 서비스나 저장소를 공유하는 작업은 동시 실행 수도 함께 관리한다. [Ansible 실행 전략과 배치](https://docs.ansible.com/projects/ansible/latest/playbooks_strategies.html)
+예상 수집 시간은 전체 서버 수를 워커 수로 나눈 뒤 호스트당 평균 수집 시간을 곱해 추산한다. 실제 정비 창을 정할 때는 대표 서버 50~100대에서 SSH 연결 지연, 타임아웃, 보고서 작성 시간과 제어 노드 메모리를 측정한다. 동시에 시작한 작업은 각각의 병렬 한도를 사용하므로, 같은 서비스나 저장소를 공유하는 작업은 동시 실행 수도 함께 관리한다. [Ansible 실행 전략과 배치](https://docs.ansible.com/projects/ansible/latest/playbooks_strategies.html)
 
 사설망 전체에 접근할 수 있는 제어 노드가 있고 정해진 시간 안에 끝난다면 CLI와 예약 작업으로 시작할 수 있다. 망·계정이 나뉘고 팀별 권한·승인·이력이 필요하면 Ansible Automation Platform의 인스턴스 그룹에 망별 실행 노드를 배치한다. 독립적인 조회는 job slicing으로 분산할 수 있다. 패치 작업을 슬라이스로 나누면 슬라이스마다 배치가 동시에 진행될 수 있으므로, 서비스 전체의 순서와 쿼럼을 지켜야 할 때는 한 워크플로에서 배치를 제어한다. [Red Hat Automation Controller 실행·용량 관리](https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.5/html-single/using_automation_execution/index)
 
@@ -95,4 +91,4 @@ NIST SP 800-40 Rev. 4는 패치 관리 과정을 식별, 우선순위 결정, �
 
 ---
 
-[EC2 태그로 대상 고르기](../terraform-test-1/docs/ansible-inventory.md) · [서버 2,000대 모니터링 설계](../../observability/monitoring-test-1/docs/fleet-architecture.md) · [실습 출처](../../../SOURCES.md#추가로-통합한-실습)
+[EC2 태그로 대상 고르기](../terraform-test-1/docs/ansible-inventory.md) · [서버 모니터링 용량 설계](../../observability/monitoring-test-1/docs/fleet-architecture.md) · [실습 출처](../../../SOURCES.md#추가로-통합한-실습)

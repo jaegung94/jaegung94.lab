@@ -1,26 +1,10 @@
-[jaegung94.lab](../../../README.md) / [기초와 개발 도구](../README.md)
+[jaegung94.lab](../../../README.md) / [Fundamentals](../README.md)
 
 # Python
 
-> **첫 질문**　[목록의 순서와 중복을 어떻게 다룰까?](docs/02-language/05_collections.md)
+서비스 이름을 모은 [목록과 집합, 딕셔너리](docs/02-language/05_collections.md)를 비교합니다. [서비스 목록 예제](../../README.md#서비스-목록)에서 중복을 제거하고 이름별 개수를 셉니다.
 
-Python을 기초 문법부터 자동화, 테스트, 운영 스크립트 작성까지 공부하기 위한 개인 학습 공간입니다.
-
-## 시작하기
-
-- [문서 목차](docs/README.md)
-- [첫 문서](docs/01-installation/01_environment.md)
-- [실습 예제](ops/examples/)
-- [실습 자료](ops/README.md)
-- [원본 AI 작업 지침](assistant-guide.md)
-
-## 구조
-
-| 경로 | 내용 |
-|------|------|
-| [docs/](docs/README.md) | 설치, 언어 기초, 표준 라이브러리, 도구, 자동화, 웹 문서 |
-| [ops/](ops/README.md) | 실행 예제, 학습 기록, 보조 도구 |
-| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
+[전체 문서](docs/README.md) · [Python 환경 설정](docs/01-installation/01_environment.md) · [실습 예제](ops/examples/) · [실습 자료](ops/README.md) · [AI 작업 지침](assistant-guide.md)
 
 ## 빠른 명령
 

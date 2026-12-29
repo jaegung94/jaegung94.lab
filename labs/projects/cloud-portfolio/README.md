@@ -1,10 +1,8 @@
-[jaegung94.lab](../../../README.md) / [프로젝트 탐방](../README.md)
+[jaegung94.lab](../../../README.md) / [Projects](../README.md)
 
 # AWS 네트워크와 Private EKS 설계
 
-> **첫 질문**　[서비스 다섯 개의 개발·스테이징·운영 VPC 주소가 서로 겹치지 않는지 어떻게 확인할까?](docs/service-network-architecture.md)
-
-[포트폴리오 PDF](enterprise-cloud-portfolio.pdf) · [전체 구성도](terraform/diagrams/aws-infrastructure-diagram.md) · [Terraform 코드 지도](terraform/README.md) · [설계 문서](docs/README.md)
+[포트폴리오 PDF](enterprise-cloud-portfolio.pdf) · [전체 구성도](terraform/diagrams/aws-infrastructure-diagram.md) · [Terraform 구성](terraform/README.md) · [설계 문서](docs/README.md)
 
 먼저 [commerce 운영 환경](terraform/services/commerce/prod/main.tf)에서 `10.65.0.0/16`과 가용 영역 수를 찾아보세요. [서브넷 계산 코드](terraform/modules/service-vpc/main.tf)의 `pod_subnets`는 주소 접두사에 3비트를 더합니다. [설계표](docs/service-network-architecture.md#commerce-prod-example)에서 세 영역의 Pod 대역이 각각 `/19`인지 대조해 보세요.
 

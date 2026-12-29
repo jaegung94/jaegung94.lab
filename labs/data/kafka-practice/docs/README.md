@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../README.md) / [데이터와 메시징](../../README.md) / [Apache Kafka](../README.md)
+[jaegung94.lab](../../../../README.md) / [Infrastructure](../../../infrastructure/README.md) / [데이터와 메시징](../../README.md) / [Apache Kafka](../README.md)
 
 # kafka-practice 문서
 

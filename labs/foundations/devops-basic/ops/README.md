@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../README.md) / [기초와 개발 도구](../../README.md) / [DevOps · CI/CD](../README.md)
+[jaegung94.lab](../../../../README.md) / [Automation](../../../automation/README.md) / [DevOps · CI/CD](../README.md)
 
 # DevOps Ops
 

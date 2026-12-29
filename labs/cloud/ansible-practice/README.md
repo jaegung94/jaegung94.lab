@@ -1,29 +1,21 @@
-[jaegung94.lab](../../../README.md) / [클라우드와 자동화](../README.md)
+[jaegung94.lab](../../../README.md) / [Automation](../../automation/README.md)
 
-# Ansible Practice — 실전 인프라 자동화
+# Ansible 인벤토리와 플레이북
 
-> **첫 질문**　[플레이북을 실행할 서버를 어떻게 묶을까?](docs/01-basics/02_inventory.md)
+Terraform으로 만든 AWS 인프라에서 [인벤토리](docs/01-basics/02_inventory.md)로 작업 대상을 지정합니다. [서버 자산 수집과 패치](../ansible-test-1/README.md)에서는 원장과 실행 결과를 비교합니다.
 
-> **통합본** · 인벤토리의 `group_vars/vault.example.yml`은 값이 비어 있는 예시입니다. 별도 실습 환경에서 사본을 `vault.yml`로 만들어 필요한 값만 안전하게 주입하세요. 이 저장소에는 실사용 파일을 추가하지 마세요.
+> **실행 전 확인** · 인벤토리의 `group_vars/vault.example.yml`은 값이 비어 있는 예시입니다. 별도 실습 환경에서 사본을 `vault.yml`로 만들어 필요한 값만 안전하게 주입하세요. 이 저장소에는 실사용 파일을 추가하지 마세요.
 
-Terraform으로 만든 AWS 인프라에 Ansible을 적용합니다. 인벤토리와 플레이북이 익숙하다면 [Linux 서버 2,000대의 수집과 패치 사례](../ansible-test-1/README.md)로 이어 가세요.
+[인벤토리와 플레이북](docs/01-basics/README.md) · [설치](docs/01-basics/getting-started.md) · [서비스 구축](docs/02-examples/service-build-guide.md) · [실행 예제](docs/02-examples/README.md)
 
----
+[전체 문서](docs/README.md) · [운영 가이드](ops/README.md) · [배포 플레이북](ops/playbooks/site.yml)
 
-## 시작하기
+<details>
+<summary>작성 규칙과 작업 지침</summary>
 
-- [문서 목차](docs/README.md)
-- [시작 가이드](docs/01-basics/getting-started.md)
-- [서비스 구축 가이드](docs/02-examples/service-build-guide.md)
-- [규칙 가이드](docs/90-standards/README.md)
-- [AI 작업 지침](docs/99-agents/README.md)
-- [운영 실행 가이드](ops/README.md)
-- [기초 학습](docs/01-basics/README.md)
-- [실행 예제 설명](docs/02-examples/README.md)
-- [원본 AI 작업 지침](assistant-guide.md)
-- [전체 배포 진입점](ops/playbooks/site.yml)
+[문서 작성](docs/90-standards/README.md) · [역할별 프롬프트](docs/99-agents/README.md) · [AI 작업 지침](assistant-guide.md)
 
----
+</details>
 
 ## 디렉토리 구조
 

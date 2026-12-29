@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../../README.md) / [AI 개발 도구](../../../README.md) / [Codex CLI](../../README.md)
+[jaegung94.lab](../../../../../README.md) / [AI Tools](../../../README.md) / [Codex CLI](../../README.md)
 
 # 워크플로 예시 (Codex CLI)
 

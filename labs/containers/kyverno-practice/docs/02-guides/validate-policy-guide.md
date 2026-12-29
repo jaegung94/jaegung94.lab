@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../../README.md) / [컨테이너와 배포](../../../README.md) / [Kyverno](../../README.md)
+[jaegung94.lab](../../../../../README.md) / [Infrastructure](../../../../infrastructure/README.md) / [컨테이너와 배포](../../../README.md) / [Kyverno](../../README.md)
 
 # Kyverno Validate Policy 가이드
 

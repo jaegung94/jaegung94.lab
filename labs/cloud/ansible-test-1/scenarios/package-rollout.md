@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../README.md) / [클라우드와 자동화](../../README.md) / [Ansible 서버 운영](../README.md)
+[jaegung94.lab](../../../../README.md) / [Automation](../../../automation/README.md) / [Ansible 서버 운영](../README.md)
 
 # 결제 웹 서버 48대에 승인된 jq 배포하기
 

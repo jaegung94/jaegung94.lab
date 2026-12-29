@@ -1,10 +1,8 @@
-[jaegung94.lab](../../../README.md) / [프로젝트 탐방](../README.md)
+[jaegung94.lab](../../../README.md) / [Projects](../README.md)
 
-# Claude와 만든 시세 알림 플랫폼
+# 시세 API와 알림 서비스
 
-> **첫 질문**　[시세 API가 살아 있는데 데이터베이스 연결이 끊기면 어느 상태 검사가 실패할까?](apps/crypto-price-api/internal/handler/handler.go)
-
-시세 한 건이 알림이 되기까지의 과정을 추적합니다. 로컬에서는 Go와 Python 서비스가 PostgreSQL을 공유합니다. AWS 설계에서는 서비스와 모니터링을 서로 다른 계정에 배치합니다.
+Go API가 PostgreSQL에 가격을 저장하고 Python 서비스가 알림 조건을 평가합니다. AWS 설계에서는 서비스와 모니터링을 서로 다른 계정에 배치합니다.
 
 [로컬에서 확인하기](#로컬에서-확인하기) · [AWS 구성](#aws-구성) · [설계 결정](docs/decisions/INDEX.md) · [Claude 협업 기록](docs/ai-workflow.md)
 

@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../README.md) / [클라우드와 자동화](../../README.md) / [Ansible 서버 운영](../README.md)
+[jaegung94.lab](../../../../README.md) / [Automation](../../../automation/README.md) / [Ansible 서버 운영](../README.md)
 
 # 결제 API 12대의 커널 패치 중 두 번째 서버에서 오류가 발생하면
 

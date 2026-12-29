@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../README.md) / [클라우드와 자동화](../../README.md) / [NVIDIA GPU](../README.md)
+[jaegung94.lab](../../../../README.md) / [Infrastructure](../../../infrastructure/README.md) / [클라우드](../../README.md) / [NVIDIA GPU](../README.md)
 
 # NVIDIA Ops
 

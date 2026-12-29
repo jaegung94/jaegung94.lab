@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../../README.md) / [컨테이너와 배포](../../../README.md) / [KEDA](../../README.md)
+[jaegung94.lab](../../../../../README.md) / [Infrastructure](../../../../infrastructure/README.md) / [컨테이너와 배포](../../../README.md) / [KEDA](../../README.md)
 
 # Kafka Scaler
 

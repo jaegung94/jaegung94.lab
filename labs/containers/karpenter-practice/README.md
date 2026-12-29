@@ -1,29 +1,12 @@
-[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [컨테이너와 배포](../README.md)
 
 # Karpenter
 
-> **첫 질문**　[Pod를 배치할 노드의 조건은 어디에 적을까?](docs/03-core/nodepool-guide.md)
-
-EKS에서 Pod 배치 조건에 맞춰 Karpenter가 어떤 노드를 추가하고 정리하는지 살펴봅니다.
+Pod를 배치할 노드가 부족할 때 [NodePool 조건](docs/03-core/nodepool-guide.md)에 따라 어떤 노드가 추가되는지 확인합니다.
 - **환경**　EKS / Karpenter 1.2.1
 - **네임스페이스**　controller `kube-system`, app `default`
 
----
-
-## 시작하기
-
-- [문서 목차](docs/README.md)
-- [첫 문서](docs/02-getting-started/install.md)
-- [실습 자료](ops/README.md)
-- [원본 AI 작업 지침](assistant-guide.md)
-
-## 구조
-
-| 경로 | 내용 |
-|------|------|
-| [docs/](docs/README.md) | 목적별로 정리한 Karpenter 학습 문서와 AI 작업 보조 자료 |
-| [ops/](ops/README.md) | Karpenter YAML, CRD 예제, 스케일 테스트 워크로드 |
-| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
+[전체 문서](docs/README.md) · [설치 방법](docs/02-getting-started/install.md) · [실습 자료](ops/README.md) · [AI 작업 지침](assistant-guide.md)
 
 ---
 

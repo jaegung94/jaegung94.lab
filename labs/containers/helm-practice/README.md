@@ -1,29 +1,12 @@
-[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [컨테이너와 배포](../README.md)
 
 # Helm
 
-> **첫 질문**　[같은 차트에 환경마다 다른 값을 넣으려면?](docs/03-core/values-template-guide.md)
-
-Helm 차트를 만들고 환경별 설정을 바꿔 가며 Kubernetes에 배포합니다.
+[환경별 설정값으로 템플릿을 렌더링](docs/03-core/values-template-guide.md)한 뒤 배포 파일에서 이미지 태그와 복제본 수를 비교합니다.
 - **환경**　EKS / Helm 3.x
 - **차트**　my-app (기본 실습), production-app (실전 패턴)
 
----
-
-## 시작하기
-
-- [문서 목차](docs/README.md)
-- [첫 문서](docs/02-getting-started/install.md)
-- [실습 자료](ops/README.md)
-- [원본 AI 작업 지침](assistant-guide.md)
-
-## 구조
-
-| 경로 | 내용 |
-|------|------|
-| [docs/](docs/README.md) | 목적별로 정리한 Helm 학습 문서와 AI 작업 보조 자료 |
-| [ops/](ops/README.md) | Helm chart, 애플리케이션 helmfile, 인프라 helmfile 자산 |
-| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
+[전체 문서](docs/README.md) · [설치 방법](docs/02-getting-started/install.md) · [실습 자료](ops/README.md) · [AI 작업 지침](assistant-guide.md)
 
 ---
 

@@ -1,28 +1,13 @@
-[jaegung94.lab](../../../README.md) / [클라우드와 자동화](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [클라우드](../README.md)
 
-# AWS
+# AWS 운영
 
-> **첫 질문**　[VPC의 주소 범위와 서브넷 크기는 어떻게 정할까?](docs/network/vpc-subnet-design.md)
+[VPC와 서브넷 설계](docs/network/vpc-subnet-design.md)에서 가용 영역별로 필요한 IP 주소 수를 계산하고, 실행 중인 리소스를 CLI와 SDK로 조회합니다.
 
-AWS 운영 경험을 바탕으로 EC2, EKS, 네트워크, 보안, 비용, 관측, 자동화 예제를 정리한 개인 지식 베이스입니다.
+| 작업 | 관련 문서 |
+| --- | --- |
+| 컴퓨팅 | [EC2 인스턴스](docs/ec2/README.md) · [EKS 클러스터](docs/eks/README.md) |
+| 접근 경로 | [네트워크 구성](docs/network/README.md) · [보안 설정](docs/security/README.md) |
+| 조회와 자동화 | [AWS CLI](ops/cli/README.md) · [Python SDK](ops/sdk/README.md) · [Lambda 함수](ops/lambda/README.md) |
 
-## 시작하기
-
-- [문서 목차](docs/README.md)
-- [실습 자료](ops/README.md)
-- [원본 AI 작업 지침](assistant-guide.md)
-
-## 구조
-
-| 경로 | 내용 |
-|------|------|
-| [docs/](docs/README.md) | AWS 서비스별 지식 문서, 에이전트, 작성 규칙, 템플릿 |
-| [ops/](ops/README.md) | AWS CLI 스크립트, boto3 SDK 예제, Lambda 함수 예제 |
-| [assistant-guide.md](assistant-guide.md) | 원본 AI 작업 지침 |
-
-## 학습 흐름
-
-1. [docs/README.md](docs/README.md)에서 서비스별 문서 위치 확인
-2. [docs/ec2/](docs/ec2/README.md), [docs/eks/](docs/eks/README.md), [docs/network/](docs/network/README.md), [docs/security/](docs/security/README.md) 순서로 핵심 운영 문서 학습
-3. [ops/cli/](ops/cli/README.md)와 [ops/sdk/](ops/sdk/README.md)에서 조회/진단 자동화 예제 확인
-4. [ops/lambda/](ops/lambda/README.md)에서 운영 자동화 함수 예제 확인
+[전체 문서](docs/README.md) · [실습 자료](ops/README.md) · [AI 작업 지침](assistant-guide.md)

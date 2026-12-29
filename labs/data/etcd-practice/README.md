@@ -1,35 +1,16 @@
-[jaegung94.lab](../../../README.md) / [데이터와 메시징](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [데이터와 메시징](../README.md)
 
 # etcd
 
-> **첫 질문**　[클러스터를 복구하려면 무엇을 백업해야 할까?](docs/04-backup-restore/backup-guide.md)
+etcd를 단일 노드와 클러스터로 구성하고 [스냅샷 백업](docs/04-backup-restore/backup-guide.md)과 복구 절차를 확인합니다.
 
-Helm, systemd, Docker Compose로 etcd를 설치하고 단일 노드부터 5중화 클러스터, 백업/복구, Kubernetes 연동, 장애 대응까지 학습하는 실습 저장소입니다.
+[전체 문서](docs/README.md) · [실습 자료](ops/README.md)
 
-## 먼저 볼 문서
-
-| 목적 | 문서 |
-|------|------|
-| 전체 문서 목차 보기 | [docs/README.md](docs/README.md) |
-| etcd 설치하기 | [docs/01-installation/install.md](docs/01-installation/install.md) |
-| 아키텍처와 Raft 이해하기 | [docs/02-architecture/architecture-guide.md](docs/02-architecture/architecture-guide.md) |
-| 기본 KV 조작하기 | [docs/06-operations/basic-operations-guide.md](docs/06-operations/basic-operations-guide.md) |
-| 3/5노드 클러스터 구성하기 | [docs/03-cluster/cluster-guide.md](docs/03-cluster/cluster-guide.md) |
-| 백업과 복구 익히기 | [docs/04-backup-restore/backup-guide.md](docs/04-backup-restore/backup-guide.md) |
-| Kubernetes etcd 운영 보기 | [docs/05-kubernetes/k8s-etcd-ops-guide.md](docs/05-kubernetes/k8s-etcd-ops-guide.md) |
-| 운영 자산 확인하기 | [ops/README.md](ops/README.md) |
-
-## 추천 학습 순서
-
-1. [etcd 설치](docs/01-installation/install.md)
-2. [아키텍처 및 Raft](docs/02-architecture/architecture-guide.md)
-3. [기본 KV 조작](docs/06-operations/basic-operations-guide.md)
-4. [클러스터 구성](docs/03-cluster/cluster-guide.md)
-5. [고가용성 운영](docs/06-operations/ha-guide.md)
-6. [백업 및 복원](docs/04-backup-restore/backup-guide.md)
-7. [Kubernetes etcd 저장 구조](docs/05-kubernetes/kube-apiserver-etcd-storage-guide.md)
-8. [대규모 Kubernetes etcd 운영](docs/05-kubernetes/k8s-etcd-ops-guide.md)
-9. [트러블슈팅](docs/07-troubleshooting/troubleshooting-guide.md)
+| 작업 | 관련 문서 |
+| --- | --- |
+| 구성 | [etcd 설치](docs/01-installation/install.md) · [아키텍처 및 Raft](docs/02-architecture/architecture-guide.md) · [기본 KV 조작](docs/06-operations/basic-operations-guide.md) · [클러스터 구성](docs/03-cluster/cluster-guide.md) |
+| 복구와 장애 대응 | [백업 및 복원](docs/04-backup-restore/backup-guide.md) · [고가용성 운영](docs/06-operations/ha-guide.md) · [장애 대응](docs/07-troubleshooting/troubleshooting-guide.md) |
+| Kubernetes 연동 | [Kubernetes etcd 저장 구조](docs/05-kubernetes/kube-apiserver-etcd-storage-guide.md) · [대규모 Kubernetes etcd 운영](docs/05-kubernetes/k8s-etcd-ops-guide.md) |
 
 ## 디렉터리 구조
 

@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../../README.md) / [네트워크와 서버](../../../README.md) / [HAProxy](../../README.md)
+[jaegung94.lab](../../../../../README.md) / [Infrastructure](../../../../infrastructure/README.md) / [네트워크와 서버](../../../README.md) / [HAProxy](../../README.md)
 
 # HAProxy 헬스체크 완전 가이드
 

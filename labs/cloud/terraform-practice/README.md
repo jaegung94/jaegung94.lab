@@ -1,25 +1,10 @@
-[jaegung94.lab](../../../README.md) / [클라우드와 자동화](../README.md)
+[jaegung94.lab](../../../README.md) / [Automation](../../automation/README.md)
 
-# Terraform AWS 인프라 실습 저장소
+# AWS 인프라용 Terraform 모듈
 
-> **첫 질문**　[여러 환경에서 쓸 모듈은 어떻게 만들까?](docs/01-guide/module-build-guide.md)
+[모듈 작성 가이드](docs/01-guide/module-build-guide.md)에 따라 공통 리소스와 개발·운영 환경별 설정을 분리합니다. VPC를 먼저 구성하고 EKS와 RDS가 참조하는 서브넷을 확인합니다.
 
-프로덕션 수준의 Terraform 모듈 모음으로, VPC부터 EKS, RDS, CloudFront까지 AWS 전체 스택을 다룹니다.
-각 모듈은 **dev / prod 두 가지 환경**에 걸쳐 실무 운영 패턴을 포함합니다.
-
----
-
-## 시작하기
-
-| 목적 | 위치 |
-|------|------|
-| 처음 읽기 | [docs/01-guide/getting-started.md](docs/01-guide/getting-started.md) |
-| 모듈 만들기/수정 | [docs/01-guide/module-build-guide.md](docs/01-guide/module-build-guide.md) |
-| 실제 실행 | [ops/README.md](ops/README.md) |
-| 적용 전 점검 | [docs/03-operations/pre-apply-checklist.md](docs/03-operations/pre-apply-checklist.md) |
-| 전체 문서 지도 | [docs/README.md](docs/README.md) |
-
----
+[환경 준비](docs/01-guide/getting-started.md) · [실행 방법](ops/README.md) · [적용 전 점검표](docs/03-operations/pre-apply-checklist.md) · [전체 문서](docs/README.md)
 
 ## 아키텍처 개요
 

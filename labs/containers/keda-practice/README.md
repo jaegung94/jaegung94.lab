@@ -1,34 +1,18 @@
-[jaegung94.lab](../../../README.md) / [컨테이너와 배포](../README.md)
+[jaegung94.lab](../../../README.md) / [Infrastructure](../../infrastructure/README.md) / [컨테이너와 배포](../README.md)
 
 # KEDA
 
-> **첫 질문**　[Kafka에 쌓인 메시지 수를 기준으로 소비자를 늘리려면?](docs/03-scalers/kafka-scaler.md)
+[Kafka 소비자 지연](docs/03-scalers/kafka-scaler.md)을 기준으로 Pod 수를 조절합니다. 큐에 쌓인 메시지가 줄어들 때 복제본 수가 어떻게 바뀌는지도 확인합니다.
 
-> **통합본** · Kafka와 Redis용 `secret.example.yaml`은 구조 예시입니다. `REPLACE_ME`를 그대로 배포하지 마세요.
+> **실행 전 확인** · Kafka와 Redis용 `secret.example.yaml`은 구조 예시입니다. `REPLACE_ME`를 그대로 배포하지 마세요.
 
-EKS 환경에서 KEDA를 사용해 이벤트 기반 오토스케일링을 학습하는 실습 저장소입니다. KEDA 설치, ScaledObject/ScaledJob, TriggerAuthentication, scaler별 예제, 운영 진단 문서를 함께 관리합니다.
+[전체 문서](docs/README.md) · [실습 자료](ops/README.md) · [AI 작업 지침](assistant-guide.md)
 
-## 먼저 볼 문서
-
-| 목적 | 문서 |
-|------|------|
-| 전체 문서 목차 보기 | [docs/README.md](docs/README.md) |
-| KEDA 설치하기 | [docs/01-installation/install.md](docs/01-installation/install.md) |
-| 핵심 리소스 이해하기 | [docs/02-concepts/scaledobject-guide.md](docs/02-concepts/scaledobject-guide.md), [docs/02-concepts/scaledjob-guide.md](docs/02-concepts/scaledjob-guide.md), [docs/02-concepts/triggerauth-guide.md](docs/02-concepts/triggerauth-guide.md) |
-| Kafka scaler 실습하기 | [docs/04-tutorials/hands-on.md](docs/04-tutorials/hands-on.md) |
-| 운영 YAML 확인하기 | [ops/README.md](ops/README.md) |
-| AI 작업 지침 보기 | [원본 작업 가이드](assistant-guide.md) |
-
-## 추천 학습 순서
-
-1. [KEDA 설치](docs/01-installation/install.md)
-2. [ScaledObject](docs/02-concepts/scaledobject-guide.md)
-3. [TriggerAuthentication](docs/02-concepts/triggerauth-guide.md)
-4. [Kafka scaler](docs/03-scalers/kafka-scaler.md)
-5. [Hands-on 실습](docs/04-tutorials/hands-on.md)
-6. [Redis](docs/03-scalers/redis-scaler.md), [Prometheus](docs/03-scalers/prometheus-scaler.md), [CloudWatch](docs/03-scalers/cloudwatch-scaler.md), [Cron](docs/03-scalers/cron-scaler.md) scaler
-7. [ScaledJob](docs/02-concepts/scaledjob-guide.md)
-8. [업그레이드](docs/01-installation/upgrade/README.md)
+| 작업 | 관련 문서 |
+| --- | --- |
+| 구성 | [KEDA 설치](docs/01-installation/install.md) · [ScaledObject](docs/02-concepts/scaledobject-guide.md) · [ScaledJob](docs/02-concepts/scaledjob-guide.md) · [TriggerAuthentication](docs/02-concepts/triggerauth-guide.md) |
+| 확장 기준 | [Kafka scaler](docs/03-scalers/kafka-scaler.md) · [Redis](docs/03-scalers/redis-scaler.md) · [Prometheus](docs/03-scalers/prometheus-scaler.md) · [CloudWatch](docs/03-scalers/cloudwatch-scaler.md) · [Cron](docs/03-scalers/cron-scaler.md) |
+| 실습과 운영 | [Kafka 실습](docs/04-tutorials/hands-on.md) · [업그레이드](docs/01-installation/upgrade/README.md) |
 
 ## 디렉터리 구조
 

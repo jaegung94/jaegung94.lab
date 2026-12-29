@@ -1,4 +1,4 @@
-[jaegung94.lab](../../../../README.md) / [기초와 개발 도구](../../README.md) / [Python](../README.md)
+[jaegung94.lab](../../../../README.md) / [Fundamentals](../../README.md) / [Python](../README.md)
 
 # Python Ops
 

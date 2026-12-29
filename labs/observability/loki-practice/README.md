@@ -1,34 +1,16 @@
-[jaegung94.lab](../../../README.md) / [모니터링과 관측성](../README.md)
+[jaegung94.lab](../../../README.md) / [Observability](../README.md)
 
 # Grafana Loki
 
-> **첫 질문**　[로그에서 오류가 난 줄만 찾으려면?](docs/04-logql/logql-basics-guide.md)
+로그를 구분할 레이블을 정하고 [LogQL](docs/04-logql/logql-basics-guide.md)로 특정 서비스의 오류를 찾습니다.
 
-EKS 환경에서 Loki 3.x 기반 로그 수집, 레이블 설계, LogQL, Promtail, Grafana 연동, 알림, 보존 정책을 학습하는 문서 저장소입니다.
+[전체 문서](docs/README.md) · [실습 자료](ops/README.md)
 
-## 먼저 볼 문서
-
-| 목적 | 문서 |
-|------|------|
-| 전체 문서 목차 보기 | [docs/README.md](docs/README.md) |
-| Loki 설치하기 | [docs/01-installation/install.md](docs/01-installation/install.md) |
-| 레이블 설계 이해하기 | [docs/02-concepts/label-guide.md](docs/02-concepts/label-guide.md) |
-| LogQL 배우기 | [docs/04-logql/logql-basics-guide.md](docs/04-logql/logql-basics-guide.md), [docs/04-logql/logql-advanced-guide.md](docs/04-logql/logql-advanced-guide.md) |
-| 로그 수집 파이프라인 구성하기 | [docs/03-collection/promtail-guide.md](docs/03-collection/promtail-guide.md) |
-| Grafana와 연동하기 | [docs/05-integrations/grafana-integration-guide.md](docs/05-integrations/grafana-integration-guide.md) |
-| 쿼리 실습하기 | [docs/07-tutorials/log-query-test.md](docs/07-tutorials/log-query-test.md) |
-| 운영 YAML 확인하기 | [ops/README.md](ops/README.md) |
-
-## 추천 학습 순서
-
-1. [Loki 설치](docs/01-installation/install.md)
-2. [레이블 설계](docs/02-concepts/label-guide.md)
-3. [LogQL 기초](docs/04-logql/logql-basics-guide.md)
-4. [LogQL 심화](docs/04-logql/logql-advanced-guide.md)
-5. [Promtail 수집 파이프라인](docs/03-collection/promtail-guide.md)
-6. [Grafana 연동](docs/05-integrations/grafana-integration-guide.md)
-7. [알림](docs/06-operations/alerting-guide.md), [보존 정책](docs/06-operations/retention-guide.md)
-8. [로그 쿼리 실습](docs/07-tutorials/log-query-test.md)
+| 작업 | 관련 문서 |
+| --- | --- |
+| 설치와 수집 | [Loki 설치](docs/01-installation/install.md) · [레이블 설계](docs/02-concepts/label-guide.md) · [Promtail 수집 파이프라인](docs/03-collection/promtail-guide.md) |
+| 조회 | [LogQL 기초](docs/04-logql/logql-basics-guide.md) · [LogQL 심화](docs/04-logql/logql-advanced-guide.md) · [로그 쿼리 실습](docs/07-tutorials/log-query-test.md) |
+| 운영 | [Grafana 연동](docs/05-integrations/grafana-integration-guide.md) · [알림](docs/06-operations/alerting-guide.md) · [보존 정책](docs/06-operations/retention-guide.md) |
 
 ## 디렉터리 구조
 
