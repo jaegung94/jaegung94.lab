@@ -1,4 +1,4 @@
-[jaegung94.lab](../../README.md) / [Infrastructure](../infrastructure/README.md)
+[jaegung94.lab](../../README.md) / [기술별 자료](../README.md#기술별-자료)
 
 # 컨테이너와 배포
 
@@ -20,3 +20,14 @@ Helm 실습에는 [my-app](helm-practice/ops/charts/my-app/)과 [production-app]
 - **[Karpenter](karpenter-practice/README.md)** · Pod를 배치할 자원이 부족할 때 [NodePool의 조건](karpenter-practice/docs/03-core/nodepool-guide.md)에 맞는 노드를 추가합니다.
 
 [Kafka 소비자 그룹](../data/kafka-practice/docs/01-core-concepts/consumer-group.md)의 파티션 수를 확인한 뒤 [확장 실습](keda-practice/docs/04-tutorials/hands-on.md)에서 소비자 수와 처리 지연을 비교합니다.
+
+<details>
+<summary>시세 API 배포 점검</summary>
+
+1. [기본 설정](../projects/claude-driven-platform/apps/crypto-price-api/helm/values.yaml)에서 서비스 포트와 앱의 `PORT`가 모두 `8080`인지 확인합니다. 메트릭은 `9090`을 사용합니다.
+2. [Service](../projects/claude-driven-platform/apps/crypto-price-api/helm/templates/service.yaml)의 `selector.app`과 [Deployment](../projects/claude-driven-platform/apps/crypto-price-api/helm/templates/deployment.yaml)의 Pod 레이블을 비교합니다.
+3. `targetPort`의 `http`, `metrics`가 컨테이너 포트 이름과 일치하는지 확인합니다.
+
+[시세 API 실행](../projects/claude-driven-platform/README.md#로컬에서-확인하기) · [상태 검사 코드 리뷰](../ai-tools/README.md#코드-리뷰-예제)
+
+</details>

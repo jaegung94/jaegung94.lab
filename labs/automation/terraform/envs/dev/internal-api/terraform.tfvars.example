@@ -1,0 +1,14 @@
+account_id = "123456789012"
+frontend = {
+  alb_name     = "dev-internal"
+  source_sg_id = "sg-0123456789abcdef0"
+  hostname     = "api.dev.example.com"
+  priority     = 120
+}
+server_ids = {
+  api-a1 = "i-00000000000000001"
+  api-a2 = "i-00000000000000002"
+  api-c1 = "i-00000000000000003"
+  api-c2 = "i-00000000000000004"
+}
+maintenance_server = null

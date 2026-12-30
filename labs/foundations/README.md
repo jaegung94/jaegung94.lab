@@ -1,21 +1,22 @@
-[jaegung94.lab](../../README.md)
+[← jaegung94.lab](../../README.md)
 
-# Fundamentals
+# <img src="../../.github/images/fundamentals.svg" width="44" alt="">Fundamentals
 
-## 시스템과 네트워크
+**[도메인 이름이 IP 주소로 바뀌는 과정](cs-basic/docs/02-network/dns.md)**<br>
+브라우저 캐시에서 DNS 서버까지 조회 순서를 따라갑니다.
 
-| 분야 | 학습 내용 |
-| --- | --- |
-| [운영체제](cs-basic/README.md) | [프로세스와 스레드의 메모리 공유 범위](cs-basic/docs/01-os/process-thread.md) |
-| [네트워크](cs-basic/docs/02-network/README.md) | [DNS 이름 해석](cs-basic/docs/02-network/dns.md)과 [소켓 연결](cs-basic/docs/02-network/socket-port.md) |
-| [Linux](linux-basic/README.md) | [프로세스 조회와 종료](linux-basic/docs/01-system/linux-process-management.md) |
+**[CPU를 가장 많이 쓰는 프로세스 찾기](linux-basic/docs/01-system/linux-process-management.md)**<br>
+Linux에서 `ps`와 `top`으로 프로세스별 사용량을 확인합니다.
 
-## 개발과 배포
+**[Python으로 중복 항목 세기](../README.md#서비스-목록)**<br>
+Python 3.11 이상에서 서비스 이름별 등장 횟수를 셉니다.
 
-| 분야 | 실습 |
-| --- | --- |
-| [Python](python-practice/README.md) | [서비스 목록에서 중복 제거와 빈도 계산](../README.md#서비스-목록) |
-| [Git](git-basic/README.md) | [변경 내용을 나눠서 스테이징하고 커밋하기](git-basic/docs/01-basics/staging-and-commit.md) |
-| [CI/CD](devops-basic/README.md) | [빌드와 배포 단계 분리](devops-basic/docs/01-cicd/jenkins-argocd-cicd.md) |
+<details>
+<summary>주제별 기초 자료와 실행 예제</summary>
 
-[Linux 점검 스크립트](linux-basic/ops/scripts/README.md) · [Python 실행 예제](python-practice/ops/examples/) · [서버 운영 자동화](../automation/README.md)
+- **시스템** · [운영체제](cs-basic/README.md) · [프로세스와 스레드](cs-basic/docs/01-os/process-thread.md) · [Linux](linux-basic/README.md) · [서버 점검 스크립트](linux-basic/ops/scripts/README.md)
+- **네트워크** · [네트워크 기초](cs-basic/docs/02-network/README.md) · [소켓과 포트](cs-basic/docs/02-network/socket-port.md)
+- **프로그래밍** · [Python 기초](python-practice/README.md) · [실행 예제](python-practice/ops/examples/) · [Git 기초](git-basic/README.md) · [변경 나눠 커밋하기](git-basic/docs/01-basics/staging-and-commit.md)
+- **배포** · [CI/CD](devops-basic/README.md) · [Jenkins와 Argo CD](devops-basic/docs/01-cicd/jenkins-argocd-cicd.md) · [서버 운영 자동화](../automation/README.md)
+
+</details>

@@ -14,6 +14,11 @@
 
 ## 구성 자동화
 
-[Terraform 모듈](terraform-practice/README.md) · [저장소 설계](terraform-test-1/README.md) · [Ansible 인벤토리](ansible-practice/README.md) · [서버 운영](ansible-test-1/README.md)
+[공통 모듈과 서비스별 모듈](../automation/terraform/README.md) · [보안 그룹과 타깃 등록](../automation/terraform/operations.md) · [Ansible 서버 작업](ansible-test-1/README.md)
 
-[변경 범위와 검증 절차](../automation/README.md)에서 네트워크 소유자와 배포 대상의 관계를 확인합니다.
+<details>
+<summary>기존 실습 자료</summary>
+
+[Terraform 기초](terraform-practice/README.md) · [저장소 구성 사례](terraform-test-1/README.md) · [Ansible 인벤토리](ansible-practice/README.md)
+
+</details>

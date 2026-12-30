@@ -1,26 +1,26 @@
-[jaegung94.lab](../../README.md)
+[← jaegung94.lab](../../README.md)
 
-# Infrastructure
+# <img src="../../.github/images/infrastructure.svg" width="44" alt="">Infrastructure
 
-**AWS × Terraform**　[아키텍처 설계](../projects/cloud-portfolio/README.md) · [아키텍처 구축](../projects/cloud-portfolio/BUILD.md)
+## AWS 아키텍처 설계
 
-| 분야 | 주요 작업 |
+| 설계 영역 | 먼저 결정할 내용 |
 | --- | --- |
-| [클라우드](../cloud/README.md) | 계정 분리, 주소 할당, 컴퓨팅 자원 점검 |
-| [컨테이너와 배포](../containers/README.md) | 이미지 빌드, 배포 정책, 자동 확장 |
-| [네트워크와 서버](../networking/README.md) | 요청 분산, 프록시 설정, 서비스 간 통신 |
-| [데이터와 메시징](../data/README.md) | 상태 복구, 캐시, 메시지 처리, 검색 |
+| [계정과 권한](../cloud/architecture-basic/docs/01-guides/03-account-strategy.md#계정-분리-기준) | 개발·운영 계정의 경계와 팀별 접근 권한 |
+| [네트워크](../projects/cloud-portfolio/README.md) | VPC 주소, 가용 영역, 서브넷, 계층 간 허용 경로 |
+| [보안과 감사](../cloud/architecture-basic/docs/01-guides/11-security-services.md) | 위협 탐지 범위, 감사 로그 보관 위치와 대응 담당자 |
+| [가용성과 재해 복구](../cloud/architecture-basic/docs/01-guides/14-backup-dr.md#복구-목표-정의) | 허용 중단 시간과 데이터 손실 범위에 맞는 복구 방식 |
+| [FinOps](finops.md) | 서비스별 비용 귀속, 공유 비용 배분, 예산과 이상 지출 알림 |
 
-## 시세 API 배포 점검
+<details>
+<summary>설계 검토 예시 · 내부 API</summary>
 
-요청이 Service를 거쳐 올바른 Pod와 포트에 도착하는지 확인합니다. 시세 조회와 메트릭 수집에는 서로 다른 포트를 씁니다.
+- **계정** · 개발용 역할로 운영 계정의 리소스를 변경할 수 없는가?
+- **네트워크** · 사내 요청이 내부 로드 밸런서를 거치며, 서버에 직접 접근하는 경로는 차단되는가?
+- **보안** · 누가 언제 접근 규칙을 바꿨는지 별도 감사 계정에서 확인할 수 있는가?
+- **복구** · 한 가용 영역을 잃어도 남은 서버가 피크 부하를 처리하는가? 복원 훈련에서 목표 시간과 데이터 복구 시점을 달성했는가?
+- **비용** · 공유 자원까지 포함한 요청 1,000건당 비용과 비용 증가를 조사할 담당자가 정해져 있는가?
 
-| 확인할 파일 | 점검 항목 |
-| --- | --- |
-| [기본 설정](../projects/claude-driven-platform/apps/crypto-price-api/helm/values.yaml) | 서비스 포트와 애플리케이션의 `PORT`가 모두 `8080`인지 확인합니다. 메트릭 포트는 `9090`입니다. |
-| [Service](../projects/claude-driven-platform/apps/crypto-price-api/helm/templates/service.yaml) | `selector.app`이 Pod의 `app` 레이블과 일치해야 합니다. |
-| [Deployment](../projects/claude-driven-platform/apps/crypto-price-api/helm/templates/deployment.yaml) | `targetPort`에 지정한 `http`와 `metrics`가 컨테이너의 포트 이름과 일치해야 합니다. |
+AWS Well-Architected의 [계정 분리](https://docs.aws.amazon.com/wellarchitected/latest/framework/sec01-bp01.html), [네트워크 경계](https://docs.aws.amazon.com/wellarchitected/latest/framework/sec05-bp02.html), [로그 수집](https://docs.aws.amazon.com/wellarchitected/latest/framework/sec04-bp01.html), [재해 복구](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/plan-for-disaster-recovery-dr.html), [비용 최적화](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html)를 이 사례에 맞게 정리했습니다.
 
-포트와 레이블이 일치해도 데이터베이스 연결이 끊기면 준비 상태 검사가 실패합니다. [상태 검사 코드 리뷰](../ai-tools/README.md#코드-리뷰-예제)에서 해당 조건을 확인합니다.
-
-[시세 API 실행 방법](../projects/claude-driven-platform/README.md#로컬에서-확인하기) · [배포 자동화](../automation/README.md)
+</details>

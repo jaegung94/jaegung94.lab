@@ -1,4 +1,4 @@
-[jaegung94.lab](../../README.md) / [Infrastructure](../infrastructure/README.md)
+[jaegung94.lab](../../README.md) / [기술별 자료](../README.md#기술별-자료)
 
 # 네트워크와 서버
 

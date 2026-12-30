@@ -4,7 +4,7 @@
 
 이 페이지의 명령은 저장소 최상단에서 실행합니다. Python 3.11 이상을 권장합니다. AWS 계정이나 컨테이너 환경은 필요하지 않습니다.
 
-[서비스 목록](#서비스-목록) · [공유 네트워크](#공유-네트워크) · [서버 자산 수집](#서버-자산-수집) · [결제 장애](#결제-장애)
+[서비스 목록](#서비스-목록) · [점검 서버 제외](#점검-서버-제외) · [서버 자산 수집](#서버-자산-수집) · [결제 장애](#결제-장애)
 
 ## 서비스 목록
 
@@ -23,21 +23,15 @@ python3 -B labs/foundations/python-practice/ops/examples/03_collections.py
 
 [Python 자료구조](foundations/python-practice/docs/02-language/05_collections.md)
 
-## 공유 네트워크
+## 점검 서버 제외
 
-결제와 정산 서비스는 개발 환경의 VPC를 공유합니다. 먼저 [계정 카탈로그](cloud/terraform-test-1/catalog/accounts.json)에서 두 서비스가 참조하는 대상과 네트워크 소유자를 확인합니다.
+서버 세 대 중 한 대를 타깃 목록에서 뺍니다. 남은 서버가 두 가용 영역에 걸쳐 있을 때만 통과합니다. Terraform 1.11 이상으로 [선택 규칙](automation/terraform/modules/target-selection/tests/selection.tftest.hcl)을 확인합니다.
 
 ```sh
-python3 -B labs/cloud/terraform-test-1/scripts/catalog.py
+terraform -chdir=labs/automation/terraform/modules/target-selection test
 ```
 
-현재 예제에서 검증을 통과하면 아래 결과가 표시됩니다.
-
-```text
-Verified 2 domains, 3 services, 6 targets and 6 AWS accounts
-```
-
-카탈로그 검사는 구성 간 참조 관계를 확인합니다. 실제 변경에 따라 어떤 서비스가 검증 대상에 포함되는지는 [별도 테스트](automation/README.md#인프라-변경과-배포)에서 확인합니다. 이 테스트에는 Git이 필요합니다.
+예상 결과는 `6 passed, 0 failed`입니다. [공통 모듈과 서비스별 모듈](automation/terraform/README.md)에서 이 규칙을 보안 그룹 연결과 어떻게 분리했는지 확인할 수 있습니다.
 
 ## 서버 자산 수집
 
@@ -66,6 +60,10 @@ python3 -B -m unittest discover -s labs/observability/monitoring-test-1/demo -v
 3. **트레이스** · 같은 ID의 `GET /checkout`에서 하위 작업 `payment.authorize`가 시간 초과로 끝납니다.
 
 [데모 서버 코드](observability/monitoring-test-1/demo/server.py) · [Docker Compose로 알림과 복구 확인](observability/monitoring-test-1/README.md#첫-장애를-재현하기)
+
+## 기술별 자료
+
+[클라우드](cloud/README.md) · [컨테이너와 배포](containers/README.md) · [네트워크와 서버](networking/README.md) · [데이터와 메시징](data/README.md) · [CI/CD](foundations/devops-basic/README.md)
 
 ## 외부 환경에서 실행할 때
 
