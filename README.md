@@ -26,7 +26,7 @@
   <tr>
     <td width="450" align="center">
       <a href="labs/projects/README.md"><img src=".github/images/projects.svg" width="36" align="middle" alt=""><strong>Projects</strong></a><br>
-      주문 API · 시세 알림 · 입금 감지
+      가상 실습 · 클라우드 이전과 OS·Nginx·커널 업그레이드
     </td>
     <td width="450" align="center">
       <a href="labs/foundations/README.md"><img src=".github/images/fundamentals.svg" width="36" align="middle" alt=""><strong>Fundamentals</strong></a><br>
