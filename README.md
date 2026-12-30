@@ -1,6 +1,6 @@
 ![jaegung94.lab · 서버와 실험 장비를 갖춘 고양이 연구실](.github/images/lab-cat.png)
 
-인프라 운영에 필요한 설계 문서와 실습 코드, 검증 절차를 정리합니다.
+**AWS × Terraform**　[아키텍처 설계](labs/projects/cloud-portfolio/README.md) · [아키텍처 구축](labs/projects/cloud-portfolio/BUILD.md)
 
 [<img src=".github/images/infrastructure.svg" align="left" width="56" alt="">**Infrastructure**](labs/infrastructure/README.md)<br>
 클라우드 설계와 서비스 배포

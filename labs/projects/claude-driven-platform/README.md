@@ -50,7 +50,7 @@ curl -s http://localhost:8000/api/v1/alerts
 
 [원본 개발 기록](docs/history.md)은 로컬 검증 과정과 수정 이력을 담고 있습니다. 실제 AWS 배포와 ECR 게시에는 별도 검증이 필요합니다. [GitHub Actions 예제](.github/workflows/)는 원본 프로젝트 루트를 기준으로 작성했습니다. 이 모음에서는 하위 폴더에 있으며, 배포 전에 계정·역할·`github_repo`를 대상 환경에 맞게 지정해야 합니다.
 
-[원본 작업 가이드](assistant-guide.md) · [다섯 서비스의 VPC 설계와 비교하기](../cloud-portfolio/README.md) · [수집 노드 점검하기](../crypto-domain/README.md)
+[원본 작업 가이드](assistant-guide.md) · [AWS 네트워크 설계](../cloud-portfolio/README.md) · [수집 노드 점검하기](../crypto-domain/README.md)
 
 ## License
 

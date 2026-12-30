@@ -2,7 +2,7 @@
 
 # Infrastructure
 
-서비스를 배포할 환경을 설계하고, 외부 요청이 애플리케이션과 저장소까지 도달하는 경로를 확인합니다.
+**AWS × Terraform**　[아키텍처 설계](../projects/cloud-portfolio/README.md) · [아키텍처 구축](../projects/cloud-portfolio/BUILD.md)
 
 | 분야 | 주요 작업 |
 | --- | --- |

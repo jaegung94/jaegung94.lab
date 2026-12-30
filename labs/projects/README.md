@@ -2,11 +2,11 @@
 
 # Projects
 
-## [AWS 네트워크와 Private EKS](cloud-portfolio/README.md)
+## AWS × Terraform
 
-서비스와 환경별로 VPC를 분리하고 서브넷을 할당하는 설계입니다. 운영 환경에 배포하기 전, 모듈의 계산 결과를 주소 설계표와 비교합니다.
+[아키텍처 설계](cloud-portfolio/README.md) · [아키텍처 구축](cloud-portfolio/BUILD.md)
 
-[전체 구성도](cloud-portfolio/terraform/diagrams/aws-infrastructure-diagram.md) · [서브넷 설계표](cloud-portfolio/docs/service-network-architecture.md#commerce-prod-example) · [Terraform 모듈](cloud-portfolio/terraform/modules/service-vpc/main.tf) · [PDF](cloud-portfolio/enterprise-cloud-portfolio.pdf)
+쇼핑몰 개발 환경의 VPC부터 DB 서브넷 그룹까지 10단계로 구축합니다.
 
 ## [시세 API와 알림 서비스](claude-driven-platform/README.md)
 
