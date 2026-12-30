@@ -2,8 +2,6 @@
 
 # AWS 아키텍처
 
-**AWS × Terraform**　[아키텍처 설계](../../projects/cloud-portfolio/README.md) · [아키텍처 구축](../../projects/cloud-portfolio/BUILD.md)
-
 ## 주제별 참고 자료
 
 | 작업 | 관련 문서 |

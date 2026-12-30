@@ -7,7 +7,7 @@
 | 설계 영역 | 먼저 결정할 내용 |
 | --- | --- |
 | [계정과 권한](../cloud/architecture-basic/docs/01-guides/03-account-strategy.md#계정-분리-기준) | 개발·운영 계정의 경계와 팀별 접근 권한 |
-| [네트워크](../projects/cloud-portfolio/README.md) | VPC 주소, 가용 영역, 서브넷, 계층 간 허용 경로 |
+| 네트워크 | VPC 주소, 가용 영역, 서브넷, 계층 간 허용 경로 |
 | [보안과 감사](../cloud/architecture-basic/docs/01-guides/11-security-services.md) | 위협 탐지 범위, 감사 로그 보관 위치와 대응 담당자 |
 | [가용성과 재해 복구](../cloud/architecture-basic/docs/01-guides/14-backup-dr.md#복구-목표-정의) | 허용 중단 시간과 데이터 손실 범위에 맞는 복구 방식 |
 | [FinOps](finops.md) | 서비스별 비용 귀속, 공유 비용 배분, 예산과 이상 지출 알림 |

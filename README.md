@@ -1,6 +1,4 @@
-![jaegung94.lab · 서버와 실험 장비를 갖춘 고양이 연구실](.github/images/lab-cat.png)
-
-**AWS VPC 실습**　[아키텍처 설계](labs/projects/cloud-portfolio/README.md) · [아키텍처 구축](labs/projects/cloud-portfolio/BUILD.md)
+![jaegung94.lab · 지하 암반 속 데이터센터의 유리벽 너머로 초록빛 서버 랙이 늘어선 모습](.github/images/underground-datacenter-banner.png)
 
 <table>
   <tr>
@@ -26,7 +24,7 @@
   <tr>
     <td width="450" align="center">
       <a href="labs/projects/README.md"><img src=".github/images/projects.svg" width="36" align="middle" alt=""><strong>Projects</strong></a><br>
-      가상 실습 · 클라우드 이전과 OS·Nginx·커널 업그레이드
+      가상 실습 · 클라우드 이관과 OS·Nginx·커널 업그레이드
     </td>
     <td width="450" align="center">
       <a href="labs/foundations/README.md"><img src=".github/images/fundamentals.svg" width="36" align="middle" alt=""><strong>Fundamentals</strong></a><br>

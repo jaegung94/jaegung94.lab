@@ -8,10 +8,6 @@
 | [AWS 네트워크](aws-basic/README.md) | [VPC 주소 범위와 서브넷 크기 계산](aws-basic/docs/network/vpc-subnet-design.md) |
 | [GPU 서버](nvidia-basic/README.md) | [GPU 사용률과 메모리 점유율 점검](nvidia-basic/docs/02-nvidia-smi/nvidia-smi-basics.md) |
 
-## AWS × Terraform
-
-[아키텍처 설계](../projects/cloud-portfolio/README.md) · [아키텍처 구축](../projects/cloud-portfolio/BUILD.md)
-
 ## 구성 자동화
 
 [공통 모듈과 서비스별 모듈](../automation/terraform/README.md) · [보안 그룹과 타깃 등록](../automation/terraform/operations.md) · [Ansible 서버 작업](ansible-test-1/README.md)

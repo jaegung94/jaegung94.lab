@@ -51,23 +51,9 @@
 
 [Ansible 서버 자산 수집과 패치 관리](labs/cloud/ansible-test-1/README.md)는 `ansible-test-1-main.zip`에 기록된 커밋 `1734cc742d74affc0130dabb5a08774bdb8d8adc`를 기준으로 합니다. 수집 플레이북과 보고서 템플릿은 원본을 사용하고, 안내서에 실습 경로와 관련 문서 링크를 추가했습니다.
 
-## 프로젝트 자료
-
-추가로 받은 ZIP 세 개의 커밋은 압축 파일에 기록된 값을 기준으로 합니다.
-
-| 원본 ZIP | 커밋 | 통합 위치 |
-| --- | --- | --- |
-| `cloud-porfolio-1-main.zip` | `fcf66d8e38c931cb275b7d4420428580b3df1b9c` | [AWS × Terraform](labs/projects/cloud-portfolio/README.md) |
-| `claude-driven-platform-main.zip` | `70c34120370be47a0a94ea9db28ca81fb57a1a1d` | [시세 API와 알림 서비스](labs/projects/claude-driven-platform/README.md) |
-| `crypto-domain-main.zip` | `99a1603850a9800546c9da5db7d5dbac7d4e6493` | [블록체인 노드 운영](labs/projects/crypto-domain/README.md) |
-
-- 클라우드 포트폴리오의 기존 문서·PDF·코드를 쇼핑몰 개발 환경 실습으로 교체했습니다. 원본 ZIP은 이전 버전의 출처입니다. 새 설계의 근거는 [아키텍처 설계](labs/projects/cloud-portfolio/README.md)에, 실습과 검증은 [아키텍처 구축](labs/projects/cloud-portfolio/BUILD.md)에 정리했습니다.
-- 시세 플랫폼의 진행표와 반복된 설계 목록은 프로젝트 안내와 [설계 결정](labs/projects/claude-driven-platform/docs/decisions/INDEX.md)으로 합쳤습니다. 원본 README의 MIT 표기는 해당 프로젝트에 적용됩니다. 로컬 DB 암호는 환경에서 읽고 알림 평가 주기는 코드의 변수명에 맞췄습니다. 배포 대상 저장소는 예시 값으로 바꿨습니다.
-- 블록체인 기초·노드·모니터링·배포·보안의 번호별 요약과 면접 질문은 상세 가이드로 연결했습니다. 스테이블코인 노트의 체인 간 이동과 잔고 대조는 [운영 사례](labs/projects/crypto-domain/docs/tokens-and-defi/cross-chain-operations.md)에 모았습니다. Compose와 경보 설정은 [한 폴더](labs/projects/crypto-domain/examples/monitoring/)에서 관리하며 기본 수신기는 로컬 확인용입니다.
-- Terraform 루트별 잠금 파일, 모듈의 공급자 요구사항, 독립 Helm 차트의 템플릿은 각각의 실행 경로에 둡니다.
-
 ## 통합 기준
 
+- Terraform 루트별 잠금 파일, 모듈의 공급자 요구사항, 독립 Helm 차트의 템플릿은 각각의 실행 경로에 둡니다.
 - [공용 자료](shared/README.md)는 원본 파일의 SHA-256이 같고 한 경로로 옮겨도 같은 역할을 하는 경우에만 합쳤습니다. 상대 경로에 의존하는 구성과 독립 실행에 필요한 파일은 각각 보존했습니다.
 - `terraform-aws-eks`는 [EKS 모듈](labs/cloud/terraform-practice/ops/modules/eks/README.md)과 겹칩니다. 다른 네트워크 대역은 [패치와 비교표](labs/cloud/terraform-practice/ops/modules/eks/variants/README.md)에 남겼습니다.
 - 개인 작업 메모를 제외하고 연락처와 인증값 예시를 정리했습니다. 도구별 지침은 `assistant-guide.md`, 도구 설정 샘플은 `tool-examples/`에 참고용으로 옮겼습니다. 원본 문서가 설명하는 도구의 기본 경로는 예시로 읽어 주세요.

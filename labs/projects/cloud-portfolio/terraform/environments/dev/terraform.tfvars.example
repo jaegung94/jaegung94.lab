@@ -1,5 +1,0 @@
-account_id               = "123456789012" # 실습 계정 ID로 교체
-step                     = 1
-azs                      = ["ap-northeast-2a", "ap-northeast-2c"]
-client_cidr              = "203.0.113.10/32" # 문서용 주소
-flow_log_destination_arn = "arn:aws:s3:::replace-with-dev-flow-log-bucket"
