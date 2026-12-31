@@ -1,4 +1,4 @@
-![jaegung94.lab - 스토리지와 데이터 흐름](.github/images/jaegung94-storage.gif)
+![jaegung94.lab - 스토리지와 데이터 흐름](.github/images/jaegung94-silver.gif)
 
 | 분야 | 설명 |
 | --- | --- |
