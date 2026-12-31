@@ -1,6 +1,6 @@
 [← jaegung94.lab](../README.md)
 
-# <img src="../.github/images/fundamentals.svg" width="44" alt="">Fundamentals
+# Fundamentals
 
 | 분야 | 설명 |
 | --- | --- |

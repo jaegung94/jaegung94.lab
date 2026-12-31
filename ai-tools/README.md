@@ -1,6 +1,6 @@
 [← jaegung94.lab](../README.md)
 
-# <img src="../.github/images/ai-tools.svg" width="44" alt="">AI Tools
+# AI Tools
 
 **결제 요청이 모두 실패했는데 왜 알림이 오지 않았을까?** [결제 API 실습](../observability/monitoring-test-1/README.md)의 응답, 서버 코드, 경보 규칙을 차례로 확인합니다. 각 실습에는 그대로 쓸 수 있는 질문과 답을 검증할 원본 파일이 있습니다.
 

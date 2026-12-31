@@ -1,6 +1,6 @@
 [← jaegung94.lab](../README.md)
 
-# <img src="../.github/images/observability.svg" width="44" alt="">Observability
+# Observability
 
 **[결제 API의 503 오류 재현하기](../fundamentals/local.md#결제-장애)**<br>
 Python으로 정상 요청과 실패 요청을 한 건씩 보내 봅니다.

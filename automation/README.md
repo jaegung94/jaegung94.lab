@@ -1,6 +1,6 @@
 [← jaegung94.lab](../README.md)
 
-# <img src="../.github/images/automation.svg" width="44" alt="">Automation
+# Automation
 
 [Terraform 기초](terraform-practice/README.md) · [저장소 구성 사례](terraform-test-1/README.md) · [Ansible 인벤토리](ansible-practice/README.md) · [운영 문서 양식](shared/README.md)
 

@@ -1,6 +1,6 @@
 [← jaegung94.lab](../README.md)
 
-# <img src="../.github/images/infrastructure.svg" width="44" alt="">Infrastructure
+# Infrastructure
 
 [클라우드](cloud/README.md) · [컨테이너와 배포](containers/README.md) · [네트워크와 서버](networking/README.md) · [데이터와 메시징](data/README.md)
 

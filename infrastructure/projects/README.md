@@ -1,6 +1,6 @@
 [jaegung94.lab](../../README.md) / [Infrastructure](../README.md)
 
-# <img src="../../.github/images/projects.svg" width="44" alt="">Projects
+# Projects
 
 **인프라 변경을 계획하고 복구 여부를 판단하는 가상 실습입니다.** 각 문서의 장비 구성과 장애 징후는 연습용 가정입니다. 실제 작업 이력이나 측정 성과를 나타내지 않습니다.
 
