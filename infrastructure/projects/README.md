@@ -1,4 +1,4 @@
-[← 운영 아키텍처](../operations.md)
+[← 인프라 운영](../operations.md)
 
 # 이관과 업그레이드
 

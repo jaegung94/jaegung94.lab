@@ -1,6 +1,6 @@
 [← Infrastructure](README.md)
 
-# SLA · SLO
+# 서비스 수준 관리
 
 잔액 조회 API의 월간 요청 성공률을 기준으로 한 예시입니다.
 

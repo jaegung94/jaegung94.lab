@@ -5,7 +5,7 @@
 
 | 분야 | 설명 |
 | --- | --- |
-| **[Infrastructure](infrastructure/README.md)** | 아키텍처 설계 · 엔터프라이즈 구축 · 서비스 운영 · SLA와 SLO |
+| **[Infrastructure](infrastructure/README.md)** | 아키텍처 설계 · 엔터프라이즈 아키텍처 구축 · 인프라 운영 · 서비스 수준 관리 |
 | **[Automation](automation/README.md)** | Terraform 인프라 관리 · Ansible 서버 자동화 |
 | **[Observability](observability/README.md)** | 메트릭 · 로그 · 트레이스 · 장애 분석 |
 | **[AI Tools](ai-tools/README.md)** | ChatGPT · Claude · Gemini · 오픈소스 모델 |

@@ -1,6 +1,6 @@
 [← Infrastructure](README.md)
 
-# 운영 아키텍처
+# 인프라 운영
 
 | 영역 | 운영 기준 |
 | --- | --- |
@@ -10,4 +10,4 @@
 | [장애 복구](cloud/architecture-basic/docs/01-guides/14-backup-dr.md) | 복구까지 허용할 시간과 복원할 데이터 시점 |
 | [이관과 업그레이드](projects/README.md) | 작업 순서, 서비스 점검 항목, 원상 복구 조건 |
 
-[서비스 수준 목표](service-levels.md) · [로그와 트레이스](../observability/README.md) · [서버 작업 자동화](../automation/README.md)
+[서비스 수준 관리](service-levels.md) · [로그와 트레이스](../observability/README.md) · [서버 작업 자동화](../automation/README.md)
