@@ -1,4 +1,4 @@
-![jaegung94.lab - 서버와 데이터 흐름](.gthub/mages/jaegung94-lab.gf)
+![jaegung94.lab - 서버와 데이터 흐름](.github/images/jaegung94-lab.gif)
 
 | 분야 | 설명 |
 | --- | --- |
