@@ -1,4 +1,7 @@
-![jaegung94.lab · 지하 암반 속 데이터센터의 유리벽 너머로 초록빛 서버 랙이 늘어선 모습](.github/images/underground-datacenter-banner.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/lab-mono.png">
+  <img src=".github/images/lab-green.png" alt="jaegung94.lab · 숫자 94가 새겨진 네트워크 장비" width="100%">
+</picture>
 
 | 분야 | 설명 |
 | --- | --- |
