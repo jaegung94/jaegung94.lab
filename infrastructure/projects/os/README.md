@@ -1,4 +1,4 @@
-[← Projects](../README.md)
+[← 이관과 업그레이드](../README.md)
 
 # 다수 서버의 Linux OS 업그레이드
 

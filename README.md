@@ -5,8 +5,8 @@
 
 | 분야 | 설명 |
 | --- | --- |
-| **[Infrastructure](infrastructure/README.md)** | AWS에서 서버와 네트워크를 설계하고, 서비스 중단을 줄이면서 시스템을 이전하거나 업그레이드하는 방법을 다룹니다. |
-| **[Automation](automation/README.md)** | Terraform으로 인프라 구성을 코드로 관리하고, Ansible로 여러 서버의 버전 점검과 패치 작업을 자동화합니다. |
-| **[Observability](observability/README.md)** | 결제 API의 오류율로 이상 징후를 확인하고, 로그와 트레이스를 따라가며 요청이 어느 단계에서 실패했는지 찾습니다. |
-| **[AI Tools](ai-tools/README.md)** | ChatGPT, Claude, Gemini로 장애 원인을 분석하고 코드를 검토합니다. 오픈소스 모델 상위 5개와 모델별 답변을 비교하는 방법도 소개합니다. |
-| **[Fundamentals](fundamentals/README.md)** | 운영체제(OS)가 프로그램을 실행하는 방식과 컴퓨터가 네트워크(Network)를 통해 데이터를 주고받는 원리를 배웁니다. |
+| **[Infrastructure](infrastructure/README.md)** | 아키텍처 설계 · 엔터프라이즈 구축 · 서비스 운영 · SLA와 SLO |
+| **[Automation](automation/README.md)** | Terraform 인프라 관리 · Ansible 서버 자동화 |
+| **[Observability](observability/README.md)** | 메트릭 · 로그 · 트레이스 · 장애 분석 |
+| **[AI Tools](ai-tools/README.md)** | ChatGPT · Claude · Gemini · 오픈소스 모델 |
+| **[Fundamentals](fundamentals/README.md)** | 운영체제 · 네트워크 · 데이터베이스 · 분산 시스템 · 시스템 설계 · 보안 |

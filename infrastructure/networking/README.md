@@ -4,7 +4,7 @@
 
 ## 요청 처리
 
-| 구성 요소 | 실습 |
+| 구성 요소 | 설명 |
 | --- | --- |
 | [NGINX](nginx-practice/README.md) | [리버스 프록시의 요청 경로 변환](nginx-practice/docs/03-proxy-routing/10_proxy.md) |
 | [HAProxy](haproxy-practice/README.md) | [백엔드 상태 검사와 트래픽 제외 조건 설정](haproxy-practice/docs/04-load-balancing/09_health_checks.md) |
