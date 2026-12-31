@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/images/lab-mono.png">
-  <img src=".github/images/lab-green.png" alt="jaegung94.lab · 숫자 94가 새겨진 네트워크 장비" width="100%">
-</picture>
+![jaegung94.lab - 서버와 데이터 흐름](.gthub/mages/jaegung94-lab.gf)
 
 | 분야 | 설명 |
 | --- | --- |
