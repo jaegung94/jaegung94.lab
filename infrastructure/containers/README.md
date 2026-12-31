@@ -20,3 +20,5 @@ Helm 실습에는 [my-app](helm-practice/ops/charts/my-app/)과 [production-app]
 - **[Karpenter](karpenter-practice/README.md)** · Pod를 배치할 자원이 부족할 때 [NodePool의 조건](karpenter-practice/docs/03-core/nodepool-guide.md)에 맞는 노드를 추가합니다.
 
 [Kafka 소비자 그룹](../data/kafka-practice/docs/01-core-concepts/consumer-group.md)의 파티션 수를 확인한 뒤 [확장 실습](keda-practice/docs/04-tutorials/hands-on.md)에서 소비자 수와 처리 지연을 비교합니다.
+
+[Helm 차트와 Kubernetes 예제의 출처 및 라이선스 고지](THIRD_PARTY_NOTICES.md)

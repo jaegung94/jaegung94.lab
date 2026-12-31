@@ -1,6 +1,6 @@
 # 출처와 변경 사항
 
-[외부 자료의 출처·라이선스·변경 고지](THIRD_PARTY_NOTICES.md)
+[외부 자료의 출처·라이선스·변경 고지](infrastructure/containers/THIRD_PARTY_NOTICES.md)
 
 [전체 목차](README.md) · 2026-12-28 KST 기준 [jaegung94의 공개 저장소](https://github.com/jaegung94?tab=repositories)
 

@@ -2,23 +2,11 @@
 
 # <img src="../.github/images/fundamentals.svg" width="44" alt="">Fundamentals
 
-[로컬 실습](local.md)에서 AWS 계정 없이 Python 예제와 서버 점검, 결제 장애 재현을 따라 할 수 있습니다.
-
-**[도메인 이름이 IP 주소로 바뀌는 과정](cs-basic/docs/02-network/dns.md)**<br>
-브라우저 캐시에서 DNS 서버까지 조회 순서를 따라갑니다.
-
-**[CPU를 가장 많이 쓰는 프로세스 찾기](linux-basic/docs/01-system/linux-process-management.md)**<br>
-Linux에서 `ps`와 `top`으로 프로세스별 사용량을 확인합니다.
-
-**[Python으로 중복 항목 세기](local.md#서비스-목록)**<br>
-Python 3.11 이상에서 서비스 이름별 등장 횟수를 셉니다.
-
-<details>
-<summary>주제별 기초 자료와 실행 예제</summary>
-
-- **시스템** · [운영체제](cs-basic/README.md) · [프로세스와 스레드](cs-basic/docs/01-os/process-thread.md) · [Linux](linux-basic/README.md) · [서버 점검 스크립트](linux-basic/ops/scripts/README.md)
-- **네트워크** · [네트워크 기초](cs-basic/docs/02-network/README.md) · [소켓과 포트](cs-basic/docs/02-network/socket-port.md)
-- **프로그래밍** · [Python 기초](python-practice/README.md) · [실행 예제](python-practice/ops/examples/) · [Git 기초](git-basic/README.md) · [변경 나눠 커밋하기](git-basic/docs/01-basics/staging-and-commit.md)
-- **배포** · [CI/CD](devops-basic/README.md) · [Jenkins와 Argo CD](devops-basic/docs/01-cicd/jenkins-argocd-cicd.md) · [서버 운영 자동화](../automation/README.md)
-
-</details>
+| 분야 | 설명 |
+| --- | --- |
+| **[운영체제(OS)](cs-basic/docs/01-os/README.md)** | 여러 프로그램을 동시에 실행할 때 운영체제가 각 프로세스에 CPU 시간과 메모리를 어떻게 나누어 주는지 살펴봅니다. |
+| **[네트워크(Network)](cs-basic/docs/02-network/README.md)** | 브라우저가 DNS로 서버의 IP 주소를 찾고, 서버와 연결을 맺어 HTTP 요청과 응답을 주고받는 과정을 따라갑니다. |
+| **[데이터베이스](cs-basic/docs/03-database/README.md)** | 인덱스로 데이터를 빠르게 찾는 원리와 여러 변경을 하나의 작업으로 묶는 트랜잭션의 역할을 알아봅니다. |
+| **[분산 시스템](cs-basic/docs/04-distributed-systems/README.md)** | 같은 데이터를 여러 서버에 복제해도 서버 간 통신이 끊기면 왜 서로 다른 값을 읽을 수 있는지 살펴봅니다. |
+| **[시스템 설계](cs-basic/docs/05-system-design/README.md)** | 요청이 늘어날 때 서버 한 대의 성능을 높이는 방법과 여러 대로 부하를 나누는 방법을 비교합니다. |
+| **[보안](cs-basic/docs/06-security/README.md)** | 사용자의 신원을 확인하는 인증과 사용자가 어떤 자원에 접근할 수 있는지 판단하는 인가를 구분합니다. |
