@@ -1,10 +1,17 @@
-[← Automation](../README.md) · [모듈 설계](README.md)
+[← Automation](../README.md) · [서비스 모듈 설계](services/README.md) · [변경 관리와 배포](changes.md)
 
-# 내부 API 서버 작업
+# 서버 점검과 복귀
 
-**SG는 서버에 계속 연결하고, 점검할 때는 ALB 타깃 등록만 바꿉니다.** 예시는 서울 리전의 개발 환경에서 독립 EC2 네 대를 사용합니다.
+서울 리전의 [내부 API 개발 환경](envs/dev/internal-api/README.md)에서 EC2 네 대 중 한 대를 점검합니다. 보안 그룹(SG)은 네 대 모두 유지하고, 로드 밸런서(ALB)에서 점검할 서버만 제외합니다.
 
-## AWS 계정 없이 먼저 확인
+| 단계 | 정상 기준 |
+| --- | --- |
+| [최초 구성](#보안-그룹-적용) | 네 대 모두 기존 보안 그룹을 유지하고 새 그룹을 추가 |
+| [점검 시작](#타깃-등록-해제와-재등록) | 기존 요청이 끝나고 나머지 세 대가 두 가용 영역에서 요청 처리 |
+| 서비스 복귀 | 네 대 모두 정상 등록되고 실제 API 요청 성공 |
+
+<details>
+<summary>AWS 계정 없이 먼저 확인</summary>
 
 저장소 최상단에서 Terraform 1.11 이상 2.0 미만과 Python 3으로 실행합니다.
 
@@ -19,6 +26,8 @@ terraform test
 ```
 
 앞의 두 테스트는 외부 연결 없이 실행됩니다. 마지막 테스트는 AWS 공급자를 내려받은 뒤 가짜 AWS 응답으로 SG와 타깃 그룹을 검증합니다. [PR 검사](../../.github/workflows/internal-api.yml)에서도 같은 테스트를 실행합니다.
+
+</details>
 
 ## 보안 그룹 적용
 
@@ -69,6 +78,8 @@ aws ec2 describe-network-interfaces --filters "Name=group-id,Values=$sg" \
 | --- | --- | --- |
 | 점검 시작 | `maintenance_server = "api-a1"` | 해당 서버의 타깃 등록 1건 삭제 |
 | 서비스 복귀 | `maintenance_server = null` | 같은 서버의 타깃 등록 1건 생성 |
+
+점검 시작 계획의 `1 to destroy`는 **타깃 등록 한 건**을 뜻해야 합니다. 삭제 대상이 `aws_lb_target_group_attachment`인지 확인하고, EC2 인스턴스나 보안 그룹까지 변경되면 작업을 중단합니다.
 
 **먼저 현재 상태를 확인합니다.** 등록 목록과 실제 타깃을 비교하고 남은 두 AZ에 정상 서버와 충분한 처리 용량이 있는지 확인합니다. Terraform은 설정상 AZ 수만 검사합니다.
 
