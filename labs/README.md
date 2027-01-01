@@ -1,0 +1,34 @@
+[Lab 홈](../README.md)
+
+# 실습실
+
+여기서는 직접 조건을 바꾸고 결과를 비교한다. 처음 읽는다면 관심 있는 문제에서 **먼저 결정을 적은 뒤** 풀이를 연다. 아래의 입력과 사건은 모두 가상이다. 계정에 접속하거나 운영 환경을 변경할 필요가 없다.
+
+## 기록을 읽고 운영 결정 내리기
+
+| 실습 | 입력 | 연습할 결정 | 막힐 때 읽을 방법론 |
+| --- | --- | --- | --- |
+| [01 · 점검 승인](01-maintenance/README.md) | [호스트 배치](01-maintenance/hosts.csv) | 한 호스트를 비운 뒤 전원 계통까지 잃어도 되는가 | [장애 범위와 복구](../01-traditional-infra/METHODS.md) |
+| [02 · 카나리 확대](02-canary/README.md) | [버전별 요청](02-canary/requests.csv) | 전체 성공률이 좋아졌는데 확대를 멈춰야 할까 | [변경과 배포](../02-devops-platform/METHODS.md) |
+| [03 · 학습 병목](03-training/README.md) | [스텝 시간표](03-training/overlap.csv) | 통신 속도를 높이면 어느 구간이 실제로 줄어드는가 | [GPU 용량과 작업 시간](../03-ai-infrastructure/METHODS.md) |
+| [04 · 운영 봇 검토](04-ops-review/README.md) | [사건 시각과 권한](04-ops-review/events.csv) | 최신 문장을 게시할 수 있는 근거가 남아 있는가 | [AI를 활용한 운영](../03-ai-infrastructure/15-ai-for-operations/README.md) |
+
+CSV는 GitHub에서 표로 읽거나 스프레드시트로 열 수 있다. 앞의 세 실습은 기본 문제와 조건을 바꾼 추가 문제로 구성된다. CSV는 추가 문제의 입력이다. 네 번째 실습은 행이 도착한 순서대로 판단한다.
+
+## 코드로 변경 조건 검증하기
+
+[Terraform 실습 안내](terraform/README.md)에서 실행 범위와 출력 해석을 먼저 읽는다. 처음에는 [서브넷 주소 계산](terraform/modules/subnet-plan/README.md)만 보고, 이후 [AWS 경로와 읽기 정책](terraform/modules/aws-private-paths/README.md), [여러 영역을 조합한 예제](terraform/examples/private-egress/README.md)로 넘어간다. AWS 모의 시험에는 공급자 스키마가 필요하다.
+
+## 운영팀의 변경 심사 맡기
+
+[세 번째 서브넷 추가 요청](terraform/change-management/README.md)을 맡아 PR의 입력과 운영 계획을 대조한다. [변경 기록 양식](terraform/change-management/CHANGE.md)에 코드 검토자와 실행 승인자를 구분해 적고, 긴급 변경과 부분 실패가 발생한 시점에 다음 행동을 결정한다.
+
+## 결과를 남길 때
+
+| 기록할 내용 | 점검 실습에서의 예 |
+| --- | --- |
+| 판단이 유효한 조건 | 피크 요청량, 점검 중인 호스트, 추가로 잃을 수 있는 장비 |
+| 판단에 쓴 증거 | 살아남는 호스트별 처리량과 서로 통신할 수 있는 투표 멤버 수 |
+| 조건을 바꾼 결과 | 단일 호스트 장애를 공용 전원 장애로 바꿨을 때 달라진 값 |
+| 중단 또는 복귀 기준 | 처리량·정족수 중 하나라도 미달하면 중단하고 기존 배치의 동기화 상태 재확인 |
+| 아직 알 수 없는 것 | 상위 전원과 공유 저장소까지 독립적인지는 별도 자료 필요 |

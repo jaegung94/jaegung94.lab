@@ -1,0 +1,73 @@
+{
+  "resource_changes": [
+    {
+      "address": "module.paths.aws_subnet.private[\"amber\"]",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "ap-northeast-2b",
+          "cidr_block": "10.42.30.0/24",
+          "map_public_ip_on_launch": false
+        },
+        "after_unknown": {
+          "id": true
+        }
+      }
+    },
+    {
+      "address": "module.paths.aws_route_table.private[\"amber\"]",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {},
+        "after_unknown": {
+          "id": true
+        }
+      }
+    },
+    {
+      "address": "module.paths.aws_route_table_association.private[\"amber\"]",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {},
+        "after_unknown": {
+          "id": true,
+          "subnet_id": true,
+          "route_table_id": true
+        }
+      }
+    },
+    {
+      "address": "module.paths.aws_vpc_endpoint.artifacts",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "route_table_ids": [
+            "rtb-blue",
+            "rtb-green"
+          ],
+          "vpc_endpoint_type": "Gateway",
+          "service_name": "com.amazonaws.ap-northeast-2.s3"
+        },
+        "after": {
+          "route_table_ids": null,
+          "vpc_endpoint_type": "Gateway",
+          "service_name": "com.amazonaws.ap-northeast-2.s3"
+        },
+        "after_unknown": {
+          "route_table_ids": true
+        }
+      }
+    }
+  ]
+}

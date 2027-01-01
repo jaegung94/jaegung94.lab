@@ -1,0 +1,9 @@
+second,event,revision,complete,allowed
+0,window_end,7,no,yes
+10,evidence_complete,7,yes,yes
+78,first_draft,7,yes,yes
+90,late_draft,7,yes,yes
+153,evidence_corrected,8,yes,yes
+156,old_draft,7,yes,yes
+161,access_revoked,8,yes,no
+165,current_draft,8,yes,no

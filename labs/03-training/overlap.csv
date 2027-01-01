@@ -1,0 +1,3 @@
+rank,ready_ms,compute_end_ms,exchange_duration_ms
+A,90,170,40
+B,115,155,40

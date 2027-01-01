@@ -1,0 +1,5 @@
+host,power,web_vms,voter,maintenance
+H1,P1,2,none,yes
+H2,P2,2,B,no
+H3,P2,2,C,no
+H4,P3,2,A,no
