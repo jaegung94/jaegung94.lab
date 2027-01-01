@@ -2,65 +2,57 @@
 
 # 운영 환경 구성
 
-**서비스와 환경을 기준으로 Terraform 실행 폴더를 나눕니다.** 결제와 정산은 같은 운영 계정과 VPC를 쓰지만, 각 서비스의 변경 계획과 상태 파일은 따로 관리합니다.
+개발 계정에 분명히 만들어 둔 보안 그룹과 타깃 그룹이 있는데, Terraform이 전부 새로 만들겠다고 합니다. 이럴 때 가장 먼저 볼 곳은 상태 파일의 경로입니다. S3 키에서 폴더 이름 하나만 달라져도 Terraform은 지금 코드와 기존 리소스의 연결을 찾지 못할 수 있습니다. 그래서 환경을 준비할 때는 **어느 계정에 접속하는지, 어떤 상태를 읽는지, 누가 적용할 수 있는지**를 따로 확인합니다.
 
 ## 계정과 네트워크
 
-[계정 목록](../../terraform-test-1/catalog/accounts.json)을 바탕으로 [결제 팀의 저장소](../../terraform-test-1/service-template/README.md)를 생성하면 `services/` 아래에 서비스별로 실행 폴더가 세 개씩 생깁니다.
+이 저장소에서 직접 따라갈 수 있는 실행 폴더는 [서울 리전의 내부 API 개발 환경](dev/internal-api/README.md)입니다. 기존 ALB와 EC2를 조회하고 그 위에 API에 필요한 연결을 만듭니다. 운영 환경을 추가한다면 개발과 운영 계정을 분리하고 각각의 실행 폴더에서 같은 서비스 모듈을 호출하는 방식을 권합니다. 개발 작업에 쓰는 역할이 운영 리소스를 바꿀 수 없도록 권한 경계도 함께 세워야 합니다.
 
-| 환경 | AWS 계정 이름 | 결제 | 정산 |
-| --- | --- | --- | --- |
-| 개발 | `payments-dev` | `01_PAYMENTS/dev` | `03_SETTLEMENT/dev` |
-| 검증 | `payments-stg` | `01_PAYMENTS/stg` | `03_SETTLEMENT/stg` |
-| 운영 | `payments-prod` | `01_PAYMENTS/prod` | `03_SETTLEMENT/prod` |
+[환경 입력 예시](dev/internal-api/terraform.tfvars.example)에는 계정 ID, ALB 이름, 전용 보안 그룹, 호스트 이름, 리스너 우선순위와 서버 ID가 들어갑니다. 서버가 어느 가용 영역에 있는지까지 사람이 옮겨 적지는 않습니다. 서버를 교체한 뒤 예전 위치가 남아 있으면 점검 대상을 잘못 골라도 두 영역에 서버가 남는다고 판단할 수 있기 때문입니다.
 
-각 환경에서 결제가 VPC와 서브넷을 먼저 만듭니다. 정산은 [같은 환경의 네트워크를 조회](../../terraform-test-1/stacks/workload/shared-infrastructure.tf)해서 사용합니다. 공유 네트워크를 바꾸면 두 서비스 모두 영향을 받습니다.
+[조회 코드](dev/internal-api/main.tf)는 다음 순서로 실제 배치를 확인합니다.
 
-<details>
-<summary>운영 환경에서 변경할 파일</summary>
+1. AWS 공급자의 `allowed_account_ids`로 실행 계정을 제한합니다.
+2. ALB가 내부용이고 지정한 보안 그룹이 연결돼 있는지, 443 리스너가 HTTPS인지 검사합니다.
+3. 같은 VPC에서 `Service=internal-api`, `Environment=dev`인 독립 EC2를 찾습니다. Auto Scaling 그룹에 속한 인스턴스가 섞여 있으면 실행을 중단합니다.
+4. 조회한 기본 네트워크 인터페이스 ID와 가용 영역을 서버 이름에 연결해 서비스 모듈에 넘깁니다.
 
-예를 들어 정산 서비스의 운영 설정은 `services/03_SETTLEMENT/prod/`에서 관리합니다.
-
-| 파일 | 용도 |
-| --- | --- |
-| `account.json` | 계정, 리전, 네트워크 소유자 확인. 배정 변경은 [계정 목록](../../terraform-test-1/catalog/accounts.json)에서 검토 |
-| `workload.json` | [서버 사양과 서비스별 옵션](../../terraform-test-1/stacks/workload/README.md) 변경 |
-| `main.tf` | [공통 모듈 버전](../../terraform-test-1/service-template/root.tf.tmpl) 지정과 S3 상태 경로 확인 |
-
-</details>
+이 검사만으로 ALB가 해당 가용 영역에서 트래픽을 받도록 설정됐는지까지 알 수는 없습니다. 처음 연결할 때는 ALB에 활성화된 영역과 서버 배치를 대조합니다.
 
 ## 상태와 권한
 
-| 구분 | 운영 기준 |
-| --- | --- |
-| 배포 대상 | [환경 설정](../../terraform-test-1/service-template/root.tf.tmpl)의 `allowed_account_ids`로 AWS 공급자가 사용할 계정을 제한합니다. |
-| 상태 분리 | 계정·리전별 S3 버킷에서 서비스와 환경마다 다른 키를 사용합니다. |
-| 동시 작업 | [S3 백엔드](https://developer.hashicorp.com/terraform/language/backend/s3)에 `use_lockfile = true`를 설정하고 버킷 버전 관리를 켭니다. |
-| 실행 권한 | [실행 역할](../../terraform-test-1/platform/state/README.md)마다 담당 서비스의 상태 파일과 잠금 파일에 필요한 권한만 부여합니다. |
+Terraform은 상태에 `api-a1`의 타깃 등록처럼 코드에서 관리하는 주소와 실제 AWS 객체의 관계를 기록합니다. 팀원이 각자 다른 상태로 같은 서버를 관리하면 누가 만든 연결인지 판단하기 어려워집니다. 이 예제에서는 함께 바꾸는 내부 API 리소스를 하나의 상태에 두고, 별도로 관리하는 네트워크는 조회해서 사용합니다.
 
-운영 계정의 S3 버킷에는 다음 두 키를 사용합니다.
+[백엔드 설정](dev/internal-api/versions.tf)에서 개발용 상태의 키는 다음과 같습니다.
 
 ```text
-services/01_PAYMENTS/prod/terraform.tfstate
-services/03_SETTLEMENT/prod/terraform.tfstate
+dev/ap-northeast-2/internal-api/terraform.tfstate
 ```
 
-<details>
-<summary>AWS에 접속하지 않고 결제와 정산의 운영 설정 비교</summary>
+같은 계정 안에서도 버킷이나 키가 다르면 다른 상태를 읽습니다. [백엔드 입력](dev/internal-api/backend.hcl.example)의 버킷, KMS 키, 허용 계정을 먼저 대조하세요. AWS 공급자에서 검사하는 계정은 리소스 작업에 쓰이고, 백엔드의 계정 검사는 S3에 접근하는 자격 증명에 적용됩니다. 두 설정은 독립적입니다.
 
-저장소 최상단에서 [계정 매핑 도구](../../terraform-test-1/scripts/new-service.py)로 두 서비스를 조회합니다.
+[S3 상태 잠금](https://developer.hashicorp.com/terraform/language/backend/s3)은 같은 상태를 동시에 쓰는 일을 막습니다. 서로 다른 키를 사용하면 잠금도 따로 걸리므로 잘못된 경로까지 잡아 주지는 못합니다. 상태 버킷에는 버전 관리를 켜고, 잠금이 남아 있다면 진행 중인 작업부터 확인합니다.
 
-```sh
-python3 -B automation/terraform-test-1/scripts/new-service.py account-map 01_PAYMENTS prod
-python3 -B automation/terraform-test-1/scripts/new-service.py account-map 03_SETTLEMENT prod
-```
+## 누가 어디까지 실행할까
 
-두 결과 모두 `target`은 `payments-prod`, `network_owner`는 `01_PAYMENTS`입니다. `service_code`는 각각 `payments`와 `settlement`입니다.
+팀에서 역할을 나눈다면 각 단계에 필요한 작업을 기준으로 권한을 정할 수 있습니다. 아래는 권한을 설계할 때의 예시입니다. 이 실행 폴더가 IAM 역할을 생성하지는 않습니다.
 
-</details>
+| 단계 | 필요한 접근 범위 |
+| --- | --- |
+| 코드 검사 | 이 저장소의 선택 로직과 모의 테스트는 실제 AWS 자격 증명 없이 실행 |
+| 변경 계획 | 해당 환경의 리소스 조회, 상태 읽기와 복호화, 잠금 파일 생성·조회·삭제 |
+| 승인 후 적용 | 계획에 필요한 권한에 상태 쓰기와 암호화, 해당 서비스의 리소스 변경 권한 추가 |
+
+계획을 만드는 역할에도 잠금 파일을 쓸 권한이 필요한 점이 헷갈리기 쉽습니다. 잠금 파일은 작업이 끝나면 지워야 하지만, 그렇다고 상태 본문을 삭제할 권한까지 줄 이유는 없습니다.
 
 ## 내부 API 예제
 
-이 폴더의 [내부 API](dev/internal-api/README.md)는 개발 환경 전용입니다. [계정과 태그](dev/internal-api/main.tf), [S3 키](dev/internal-api/versions.tf)가 개발용으로 지정돼 있습니다. 새 환경을 추가할 때는 서비스 모듈을 재사용하고 해당 환경의 계정, 실행 역할, 서버 목록과 상태 경로를 별도로 지정합니다.
+[개발 환경 폴더](dev/internal-api/)에서 임시 자격 증명으로 다음 값을 확인합니다.
 
-[팀별 저장소 구성](../../terraform-test-1/README.md#결제-승인과-정산을-따라가기) · [변경 관리와 배포](../changes.md)
+```sh
+aws sts get-caller-identity --query '[Account,Arn]'
+```
+
+결과를 작업 대상 계정과 역할에 대조합니다. 이미 배포한 환경이라면 올바른 백엔드로 초기화한 뒤 `terraform state list`에서 기존 타깃 그룹과 보안 그룹 주소를 확인합니다. 평소 보이던 주소가 전부 사라졌다면 적용을 보류하고 마지막 배포가 사용한 버킷과 키를 찾아 비교합니다.
+
+처음 구성하는 환경이라면 [최초 연결 절차](../operations.md#보안-그룹-적용)로, 기존 환경을 수정한다면 [변경 관리와 배포](../changes.md)로 이어집니다.

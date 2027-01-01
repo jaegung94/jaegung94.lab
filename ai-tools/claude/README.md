@@ -37,7 +37,7 @@
 
 </details>
 
-저장소 루트에서 다음 명령으로 [두 테스트](../../fundamentals/local.md#결제-장애)를 실행합니다. HTTP 503은 테스트의 기대값이므로 정상 실행 시 마지막 줄에 `OK`가 표시됩니다.
+저장소 루트에서 다음 명령으로 [두 테스트](../../fundamentals/09-observability/README.md#결제-장애)를 실행합니다. HTTP 503은 테스트의 기대값이므로 정상 실행 시 마지막 줄에 `OK`가 표시됩니다.
 
 ```sh
 python3 -B -m unittest discover -s observability/monitoring-test-1/demo -v

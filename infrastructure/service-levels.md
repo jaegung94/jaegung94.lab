@@ -14,4 +14,4 @@
 
 목표가 99.95%라면 100만 건 중 500건까지 실패를 허용합니다. 700건이 실패한 달에는 **SLA는 충족했지만 SLO는 달성하지 못했습니다.** 오류 예산을 200건 초과했습니다.
 
-[SRE 방법론](https://jaegung94.github.io/posts/sre-methodology/) · [가용성 계산](../fundamentals/cs-basic/docs/05-system-design/reliability.md#가용성-계산) · [Grafana 대시보드와 알림](../observability/grafana-practice/docs/04-alerting-slo/slo-guide.md) · [Google SRE의 서비스 수준 목표](https://sre.google/sre-book/service-level-objectives/)
+[SRE 방법론](https://jaegung94.github.io/posts/sre-methodology/) · [가용성 계산](../fundamentals/10-system-design/concepts/reliability.md#가용성-계산) · [Grafana 대시보드와 알림](../observability/grafana-practice/docs/04-alerting-slo/slo-guide.md) · [Google SRE의 서비스 수준 목표](https://sre.google/sre-book/service-level-objectives/)
