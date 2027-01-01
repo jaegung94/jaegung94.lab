@@ -4,6 +4,8 @@
 /labs/terraform/modules/subnet-plan/                 @example-org/network
 /labs/terraform/modules/aws-private-paths/           @example-org/network @example-org/security
 /labs/terraform/examples/private-egress/             @example-org/network
+/labs/terraform/delivery/                            @example-org/platform @example-org/security
+/labs/terraform/delivery/zones.json                   @example-org/network
 /labs/terraform/change-management/inputs/            @example-org/network
 /labs/terraform/change-management/CODEOWNERS.example @example-org/platform @example-org/security
 /.github/workflows/                                 @example-org/platform @example-org/security

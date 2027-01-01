@@ -1,0 +1,20 @@
+name: AWS 배포 리허설 (모의 데이터)
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 입력과 승인 및 복구 조건 확인
+        run: python3 -B labs/terraform/delivery/rehearse.py >> "$GITHUB_STEP_SUMMARY"
+      - name: 모의 배포 회귀 검사
+        run: python3 -B -m unittest discover -s labs/terraform/delivery -v

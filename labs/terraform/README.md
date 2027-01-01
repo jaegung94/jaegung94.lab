@@ -16,6 +16,12 @@
 
 [운영 PR 심사 실습](change-management/README.md)에서 위 모듈을 이용하는 서비스팀의 변경 요청을 받는다. [현재 입력](change-management/inputs/current.tfvars.json.example)과 [첫 제안](change-management/inputs/proposal.tfvars.json.example)을 대조한 뒤 코드 검토와 운영 승인을 각각 판단한다. 계획에 없는 긴급 변경과 적용 도중의 장애가 이어진다. 계정과 CLI 없이도 [변경 기록 양식](change-management/CHANGE.md)을 채울 수 있다.
 
+## 변경을 승인 한 번으로 실행하기
+
+[AWS 배포 리허설](delivery/README.md)에서 첫 제안과 수정안을 비교하고 당직자 승인 뒤 계획이 달라진 상황을 재현한다. Mac에서는 [rehearse.command](delivery/rehearse.command)를 더블 클릭한다. AWS에 연결하지 않는다.
+
+전용 실습 계정을 사용하는 팀은 [플랫폼팀 최초 설정](delivery/SETUP.md)과 [당직자 런북](delivery/RUNBOOK.md)을 나눠 본다. 별도 배포 템플릿은 같은 두 모듈을 사용해 허용된 증설만 진행한다. 아래 모의 시험과 실행 경로가 분리돼 있다.
+
 ## 먼저 종이에 그려 보기
 
 ```text

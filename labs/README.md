@@ -23,6 +23,10 @@ CSV는 GitHub에서 표로 읽거나 스프레드시트로 열 수 있다. 앞�
 
 [세 번째 서브넷 추가 요청](terraform/change-management/README.md)을 맡아 PR의 입력과 운영 계획을 대조한다. [변경 기록 양식](terraform/change-management/CHANGE.md)에 코드 검토자와 실행 승인자를 구분해 적고, 긴급 변경과 부분 실패가 발생한 시점에 다음 행동을 결정한다.
 
+## 배포 자동화 연습하기
+
+[AWS 배포 리허설](terraform/delivery/README.md)을 실행해 바뀐 계획이나 만료된 승인이 차단되는지 본다. [당직자 런북](terraform/delivery/RUNBOOK.md)에서 승인 후의 자동 확인과 일부 실패 시 인계 절차를 연습한다. 실제 배포는 전용 환경을 별도로 구성해야 한다.
+
 ## 결과를 남길 때
 
 | 기록할 내용 | 점검 실습에서의 예 |

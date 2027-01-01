@@ -26,6 +26,8 @@
 
 [운영 PR 심사 실습](labs/terraform/change-management/README.md)에서는 세 번째 서브넷 추가 요청을 받아 코드 변경과 실행 계획을 대조합니다. 승인 뒤 긴급 변경이 끼어들거나 일부 작업만 성공했을 때 누구에게 판단을 넘길지도 정합니다.
 
+[AWS 배포 리허설](labs/terraform/delivery/README.md)에서는 계정 없이 승인과 중단 조건을 시험합니다. 별도 실습 계정에서 쓰는 [당직자 런북](labs/terraform/delivery/RUNBOOK.md)은 승인 한 번으로 계획 대조부터 AWS 경로 확인까지 이어지는 과정을 다룹니다.
+
 ## 운영 상황에서 시작하기
 
 - **물리 서버 한 대를 비워야 할 때** [가상 머신 배치](01-traditional-infra/06-virtualization/README.md) → [전원·네트워크 점검](01-traditional-infra/12-operations/README.md) → [순차 변경 자동화](02-devops-platform/04-configuration-management/README.md)

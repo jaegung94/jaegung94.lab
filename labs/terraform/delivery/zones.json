@@ -1,0 +1,4 @@
+{
+  "blue":  { "az": "ap-northeast-2a", "slot": 10, "steady_ips": 180, "surge_ips": 40, "reserve_ips": 20 },
+  "green": { "az": "ap-northeast-2c", "slot": 20, "steady_ips": 200, "surge_ips": 31, "reserve_ips": 20 }
+}
