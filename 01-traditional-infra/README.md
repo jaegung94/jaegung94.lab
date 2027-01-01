@@ -2,13 +2,15 @@
 
 # Traditional Infra
 
-한 대의 서버가 요청을 처리하는 과정부터 여러 대가 같은 데이터를 지키는 방식까지 살펴본다. 장애를 조사할 때는 증상이 보이는 계층에서 시작해 바로 아래의 자원을 확인해 보자.
+새벽에 서버 한 대를 꺼도 될까? 평소에 서로 대신 일하던 두 서버가 같은 스위치에 물려 있다면, 그 스위치를 내리는 날에는 둘 다 멈춘다. 이 분야에서는 요청 한 건이 어느 장비를 지나 어디에 기록되는지 따라간다. 각 글의 상황과 수치는 설명을 위한 가상 예시다.
 
-출발점은 **물리 서버와 랙**이다. CPU 소켓과 메모리 채널, NIC와 스위치, 디스크와 컨트롤러, 전원 계통을 그린 다음 그 위에서 실행되는 운영체제와 서비스를 겹쳐 본다. 서로 다른 VM이나 IP 주소가 같은 물리 장치에 모이는 곳이 점검 범위를 결정한다.
+먼저 장비를 쌓아 두는 선반인 랙을 그린다. 전원과 케이블, 디스크를 그린 뒤 그 위에 운영체제와 가상 머신(VM)을 올려 보자. 서로 다른 주소로 접속하던 서비스가 같은 장비를 쓰는 곳이 보인다.
 
 ## 물리 환경의 운영 방법론
 
-[서버 한 대를 안전하게 비우는 방법](METHODS.md)에서 시작한다. 요청·기록·관리 경로가 함께 지나는 물리 장치를 찾고 장애가 겹칠 때 남는 용량과 투표 수를 계산한다. 장치가 느려지는 원인을 좁힌 다음에는 복귀와 데이터 대사에 필요한 시간을 점검 창에서 먼저 뺀다.
+[서버 한 대를 안전하게 비우는 방법](METHODS.md)에서 장비 하나를 지워 보고도 일이 계속되는지 확인한다. 남은 서버가 요청을 모두 처리할 수 있어도 데이터 변경에 필요한 표가 부족할 수 있다.
+
+[세 분야의 조직과 운영 문화](../TEAMS.md)에서는 DBA(데이터베이스 관리자)와 네트워크·서버 엔지니어가 같은 검색 장애를 두고 어떤 기록을 맞춰 보는지 따라간다.
 
 ## 서버가 일을 처리하는 과정
 
@@ -39,9 +41,9 @@
 
 ## 장비 증상에서 다음 조사로
 
-- **한 랙에서만 응답이 늦다.** [소켓별 메모리와 열 상태](01-computer-architecture/README.md), [스위치와 전송 경로](04-network/README.md), [가상 머신 배치](06-virtualization/README.md)를 같은 장비 목록에 대조한다. GPU 서버라면 [가속기와 NIC 연결](../03-ai-infrastructure/03-gpu-server/README.md)까지 본다.
-- **디스크 교체 뒤에도 쓰기가 밀린다.** [저장 장치의 완료 조건](05-storage/README.md)과 [DB의 WAL 대기](08-database/README.md)를 구분한 뒤 [복제본 전환](10-high-availability/README.md)과 [과거 시점 복구](11-backup-dr/README.md) 중 어떤 목적이 필요한지 판단한다.
-- **점검 순서를 자동화하려 한다.** [서비스 복귀 기준](12-operations/README.md)을 먼저 정하고 [Ansible 변경 절차](../02-devops-platform/04-configuration-management/README.md)에 다음 장비로 넘어가지 않을 조건을 옮긴다.
+- **한 랙만 느리다** → [열 상태](01-computer-architecture/README.md) · [스위치](04-network/README.md) · [VM 배치](06-virtualization/README.md) · [GPU 서버의 카드 연결](../03-ai-infrastructure/03-gpu-server/README.md)
+- **쓰기가 밀린다** → [장치 응답](05-storage/README.md)과 [DB 기록 대기](08-database/README.md)를 구분한다. [서버 전환](10-high-availability/README.md)과 [과거로 복원](11-backup-dr/README.md)의 목적도 다르다.
+- **점검을 자동화한다** → [복귀 기준](12-operations/README.md)을 [Ansible 중단 조건](../02-devops-platform/04-configuration-management/README.md)으로 옮긴다.
 
 ## 운영 연습
 

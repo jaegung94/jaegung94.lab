@@ -12,6 +12,7 @@
 | [02 · DevOps & Platform](02-devops-platform/README.md) | 여러 팀이 서비스를 자주 배포하면서도 변경의 영향을 어떻게 제한할까? |
 | [03 · AI Infrastructure](03-ai-infrastructure/README.md) | GPU를 여러 작업에 나눠 쓰며 학습 처리량과 추론 응답 시간을 어떻게 관리할까? |
 
+- [같은 장애로 보는 세 분야의 조직 구조와 운영 문화](TEAMS.md) · 사진 검색 결과가 틀렸을 때 누가 배포를 멈추고, 무엇을 확인한 뒤 다시 열까?
 - [물리 서버 점검과 복구](01-traditional-infra/METHODS.md) · 용량과 정족수, 성능 진단, 복원 시점
 - [배포 범위와 중단 기준](02-devops-platform/METHODS.md) · 카나리 비교, 용량 여유, 데이터 호환
 - [Terraform 모듈 설계](02-devops-platform/03-infrastructure-as-code/MODULES.md) · 소유권, 입력과 출력, 변경 검증
