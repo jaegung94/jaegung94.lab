@@ -91,4 +91,4 @@ NIST SP 800-40 Rev. 4는 패치 관리 과정을 식별, 우선순위 결정, �
 
 ---
 
-[EC2 태그로 대상 고르기](../terraform-test-1/docs/ansible-inventory.md) · [서버 모니터링 용량 설계](../../observability/monitoring-test-1/docs/fleet-architecture.md) · [실습 출처](../../SOURCES.md#추가로-통합한-실습)
+[EC2 태그로 대상 고르기](../terraform-test-1/docs/ansible-inventory.md) · [서버 모니터링 용량 설계](../../observability/monitoring-test-1/docs/fleet-architecture.md)
