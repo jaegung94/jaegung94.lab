@@ -29,7 +29,6 @@ id_ed25519
 vault.yml
 vault.yaml
 secret.yaml
-!infrastructure/containers/helm-practice/ops/charts/production-app/templates/secret.yaml
 secret.yml
 secrets.yaml
 secrets.yml
