@@ -28,3 +28,27 @@ bash ops/scripts/efs-pod-map.sh
 ```
 
 스크립트는 기본적으로 조회 전용입니다. 실제 리소스를 생성하는 실습은 `ops/manifests/`와 `ops/labs/`에서 별도로 관리합니다.
+
+<details>
+<summary>관련 파일과 참고 자료</summary>
+
+- [Cluster Baseline Checklist](checklists/cluster-baseline.md)
+- [Pre Deploy Checklist](checklists/pre-deploy.md)
+- [Security Baseline Checklist](checklists/security-baseline.md)
+- [kubectl Plugin Notes](configs/kubectl/plugins.md)
+- [DNS Debug Lab](labs/dns/dns-debug.md)
+- [NetworkPolicy Deny/Allow Lab](labs/network-policy/deny-allow-lab.md)
+- [Deployment Rollout Lab](labs/rollout/deployment-rollout.md)
+- [Taint and Toleration Lab](labs/scheduling/taint-toleration-lab.md)
+- [PVC Lab](labs/storage/pvc-lab.md)
+- [CrashLoopBackOff Runbook](runbooks/crashloopbackoff.md)
+- [DNS Failure Runbook](runbooks/dns-failure.md)
+- [ImagePullBackOff Runbook](runbooks/imagepullbackoff.md)
+- [Node NotReady Runbook](runbooks/node-notready.md)
+- [Pod OOMKilled Runbook](runbooks/pod-oomkilled.md)
+- [Pod Pending Runbook](runbooks/pod-pending.md)
+- [PVC Pending Runbook](runbooks/pvc-pending.md)
+- [Rollout Failed Runbook](runbooks/rollout-failed.md)
+- [Service No Endpoints Runbook](runbooks/service-no-endpoints.md)
+
+</details>

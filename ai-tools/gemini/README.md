@@ -11,11 +11,10 @@
 | 2023-12-06 | [Gemini 1.0](https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/)을 Ultra, Pro, Nano 세 가지로 발표했습니다. 텍스트, 코드, 이미지 등 여러 형태의 입력을 함께 다루도록 설계했습니다. |
 | 2024-02-08 | [Bard의 이름이 Gemini로 바뀌고](https://blog.google/products-and-platforms/products/gemini/bard-gemini-advanced-app/) Gemini Advanced가 등장했습니다. |
 | 2024-05-30 | [Gemini 1.5 Pro와 Flash](https://developers.googleblog.com/en/gemini-15-pro-and-15-flash-now-available/)의 정식 버전을 발표했습니다. |
-| 2026-11-18 | Google이 소프트웨어 개발과 과학 등의 복잡한 작업을 위한 [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)을 소개했습니다. |
 
 ## 경보 규칙 대조하기
 
-[Prometheus 경보 규칙](../../observability/monitoring-test-1/monitoring/prometheus/rules.yml#L1-L25)과 [규칙 테스트](../../observability/monitoring-test-1/monitoring/prometheus/rules.test.yml#L18-L70)를 파일명과 함께 제공합니다. 데모를 실행했다면 같은 시간대의 Grafana 오류율 그래프도 첨부해 봅니다.
+[Prometheus 경보 규칙](../../observability/08-lab/monitoring/prometheus/rules.yml#L1-L25)과 [규칙 테스트](../../observability/08-lab/monitoring/prometheus/rules.test.yml#L18-L70)를 파일명과 함께 제공합니다. 데모를 실행했다면 같은 시간대의 Grafana 오류율 그래프도 첨부해 봅니다.
 
 ```text
 CheckoutErrorBudgetBurn 규칙과 테스트를 비교해 줘.
@@ -34,8 +33,8 @@ CheckoutErrorBudgetBurn 규칙과 테스트를 비교해 줘.
 | 두 인스턴스 합산 10% 오류 | 1분 30초에는 경보 없음, 3분에 서비스 경보 1개, 6분 10초에는 해제 | 두 구간의 오류율과 요청 수 조건이 2분간 유지된 뒤 회복 |
 | 분당 6건 전부 실패 | 6분 동안 `firing` 기록 없음 | 1분 추정 요청 수가 30건 미만 |
 
-오류율 기준은 두 구간 모두 **1.44% 초과**입니다. 경보가 발생한 시각과 수신기에 실제 메시지가 도착한 시각은 다를 수 있습니다. [알림 경로 실습](../../observability/monitoring-test-1/README.md#첫-장애를-재현하기)에서 두 시각을 대조합니다.
+오류율 기준은 두 구간 모두 **1.44% 초과**입니다. 경보가 발생한 시각과 수신기에 실제 메시지가 도착한 시각은 다를 수 있습니다. [알림 경로 실습](../../observability/08-lab/README.md#첫-장애를-재현하기)에서 두 시각을 대조합니다.
 
 </details>
 
-[다음 실습 · 같은 질문으로 공개 모델 비교하기 →](../open-source/README.md)
+[다음 실습 · 같은 질문으로 공개 모델 비교하기 →](../evaluation/comparison/README.md)

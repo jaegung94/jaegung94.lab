@@ -2,11 +2,28 @@
 
 # Observability
 
-| 주제 | 자료 |
-| --- | --- |
-| **메트릭** | [Prometheus](prometheus-practice/README.md) · [PromQL](prometheus-practice/docs/04-query-rules/promql-guide.md) · [Mimir](mimir-practice/README.md) · [VictoriaMetrics](victoriametrics-practice/README.md) |
-| **로그** | [Loki](loki-practice/README.md) · [LogQL](loki-practice/docs/04-logql/logql-basics-guide.md) · [Grafana Explore](grafana-practice/docs/02-datasources-explore/explore-guide.md) |
-| **트레이스** | [OpenTelemetry](opentelemetry-practice/README.md) · [트레이스와 스팬](opentelemetry-practice/docs/03-signals/tracing-guide.md) |
-| **수집과 저장** | [Grafana Alloy](alloy-practice/README.md) · [Pod 자동 발견](alloy-practice/docs/02-architecture-config/kubernetes-discovery-guide.md) · [Remote Write](mimir-practice/docs/03-ingestion/remote-write-guide.md) · [vmagent](victoriametrics-practice/docs/03-ingestion-storage/vmagent-guide.md) · [용량 산정](monitoring-test-1/docs/fleet-architecture.md) |
-| **대시보드와 알림** | [Grafana](grafana-practice/README.md) · [대시보드](grafana-practice/docs/03-dashboards/dashboard-guide.md) · [알림 기준](monitoring-test-1/README.md#알림이-울리는-기준) · [규칙 테스트](monitoring-test-1/monitoring/prometheus/rules.test.yml) |
-| **장애 분석** | [결제 API](monitoring-test-1/README.md) · [503 오류 재현](../fundamentals/09-observability/README.md#결제-장애) · [호출 추적](monitoring-test-1/README.md#첫-장애를-재현하기) · [장애 보고서](../automation/shared/templates/incident-report.md) |
+결제가 안 된다는 문의가 들어왔는데 대시보드의 오류 건수는 0입니다. 정말 실패한 요청이 없었을까요? 결제 서버가 응답하기 전에 게이트웨이에서 끊겼거나, 메트릭 수집이 멈췄거나, 조회 조건에서 새 버전만 빠졌을 수도 있습니다. 여기서는 결제 요청 한 건이 어떤 기록을 남기는지부터, 그 기록을 믿어도 되는지 확인하는 방법까지 따라갑니다.
+
+## 처음 구축할 때
+
+| 순서 | 주제 | 결정할 내용 |
+| --- | --- | --- |
+| 01 | [아키텍처 설계](01-architecture/README.md) | 수집·저장·조회·알림 경로와 장애 시 남겨야 할 기능 |
+| 02 | [계측과 수집](02-collection/README.md) | 수집 대상, 공통 속성, 배포 전 누락 검사 |
+| 03 | [메트릭과 용량](03-metrics/README.md) | 요청량과 오류율 계산, 저장소 선택, 시계열 증가 대응 |
+| 04 | [로그 설계](04-logs/README.md) | 검색에 쓸 필드, 민감 정보 제외, 로그 유실 확인 |
+| 05 | [분산 추적](05-traces/README.md) | 서비스 간 소요 시간과 트레이스 누락 원인 |
+
+## 운영할 때
+
+| 순서 | 주제 | 확인할 내용 |
+| --- | --- | --- |
+| 06 | [대시보드와 SLO 알림](06-alerting/README.md) | 당직자를 깨울 조건과 전달 경로 |
+| 07 | [장애 대응과 복구](07-operations/README.md) | 고객 영향 확인, 완화, 복구 판정, 인수인계 |
+| 08 | [결제 장애 실습](08-lab/README.md) | 정상 부하부터 503 발생, 알림 수신, 실패한 호출과 복구까지 |
+
+처음이라면 [로컬 결제 실습](08-lab/README.md#첫-장애를-재현하기)에서 한 건을 따라가세요. 운영 환경을 준비하고 있다면 [EC2 2,000대 설계 예산](01-architecture/capacity.md)에 실제 수집량을 대입해 봅니다. 지금 장애가 발생했다면 [첫 5분에 확인할 항목](07-operations/README.md#첫-5분)부터 시작합니다.
+
+## 적용 범위와 연결 자료
+
+[계측 원리와 통계 해석](../fundamentals/09-observability/README.md)에서 집계의 전제를 확인할 수 있습니다. 이 분야의 실행 예시는 [Compose 구성](08-lab/compose.yaml)에 선언된 이미지 태그를 기준으로 합니다. Prometheus 3.16.0, Loki 3.7.10, Tempo 2.10.10은 파일에 적힌 태그이며 실제 이미지의 제공 여부나 상호 호환성을 확인한 결과는 아닙니다. AWS 구성 예산과 로컬 실습 결과는 분리해서 해석하세요.

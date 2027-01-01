@@ -5,19 +5,21 @@
 | 속성 | 설명 | 예시 |
 |------|------|------|
 | **A**tomicity | 트랜잭션은 전부 성공하거나 전부 실패 | 계좌이체: 출금+입금이 동시에 성공/실패 |
-| **C**onsistency | 트랜잭션 후 데이터가 항상 일관된 상태 | 잔액이 음수가 될 수 없음 |
-| **I**solation | 동시 트랜잭션이 서로 영향 없음 | 다른 트랜잭션의 중간 상태 안 보임 |
-| **D**urability | 커밋된 트랜잭션은 영구 저장 | 서버 재시작해도 데이터 유지 |
+| **C**onsistency | 정의한 제약을 만족하는 상태로 전이 | 잔액 하한 제약을 선언하면 위반한 갱신을 거부 |
+| **I**solation | 격리 수준이 허용하는 범위로 동시 실행의 가시성을 제어 | 다른 트랜잭션의 중간 상태 안 보임 |
+| **D**urability | 내구성 설정에 따라 커밋 기록을 보존 | 서버 재시작해도 데이터 유지 |
 
 ---
 
 ## 트랜잭션 격리 수준
 
+아래 표는 전통적인 세 가지 읽기 이상 현상을 기준으로 한 개념 비교입니다. [PostgreSQL 16](https://www.postgresql.org/docs/16/transaction-iso.html)에서는 READ UNCOMMITTED가 READ COMMITTED로 동작하고 REPEATABLE READ에서도 팬텀 읽기가 발생하지 않습니다. [MySQL 8.4 InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)는 일관된 일반 읽기와 잠금 읽기를 구분합니다.
+
 | 격리 수준 | Dirty Read | Non-Repeatable Read | Phantom Read |
 |---------|-----------|--------------------|-----------|
 | READ UNCOMMITTED | 가능 | 가능 | 가능 |
 | READ COMMITTED | 불가 | 가능 | 가능 |
-| REPEATABLE READ | 불가 | 불가 | 가능 (InnoDB는 불가) |
+| REPEATABLE READ | 불가 | 불가 | 표준상 가능 |
 | SERIALIZABLE | 불가 | 불가 | 불가 |
 
 - **Dirty Read**: 커밋 안 된 데이터 읽기
@@ -37,7 +39,7 @@ CREATE INDEX idx_user_email ON users(email);
 CREATE INDEX idx_order_date ON orders(user_id, created_at);  -- 복합 인덱스
 ```
 
-### 인덱스가 사용되는 경우
+### 인덱스 사용을 검토할 조건
 ```sql
 WHERE email = 'foo@example.com'      -- 동등 비교
 WHERE created_at > '2024-01-01'      -- 범위 검색
@@ -45,7 +47,7 @@ ORDER BY last_name                    -- 정렬
 JOIN users ON orders.user_id = users.id  -- 조인
 ```
 
-### 인덱스가 사용 안 되는 경우
+### 일반 B-tree로 범위를 좁히기 어려운 조건
 ```sql
 WHERE YEAR(created_at) = 2024        -- 함수 적용
 WHERE email LIKE '%gmail.com'        -- 앞에 % 와일드카드
@@ -53,13 +55,15 @@ WHERE status != 'active'             -- 부정 연산 (데이터에 따라 다�
 ```
 
 ### 복합 인덱스 주의사항
+
+[PostgreSQL 16 B-tree](https://www.postgresql.org/docs/16/indexes-multicolumn.html)의 탐색 범위를 설명한 예시입니다. 실제 계획은 통계량과 비용에 따라 달라집니다. [MySQL 8.4의 복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html)는 해당 엔진의 지침을 확인합니다.
 ```sql
 -- 인덱스: (a, b, c)
-WHERE a = 1                    -- O 사용
-WHERE a = 1 AND b = 2          -- O 사용
-WHERE a = 1 AND b = 2 AND c = 3  -- O 사용
-WHERE b = 2                    -- X 미사용 (앞 컬럼 없음)
-WHERE a = 1 AND c = 3          -- a만 사용 (b 건너뜀)
+WHERE a = 1                    -- 선두 조건으로 탐색 가능
+WHERE a = 1 AND b = 2          -- 선두 조건으로 탐색 가능
+WHERE a = 1 AND b = 2 AND c = 3  -- 선두 조건으로 탐색 가능
+WHERE b = 2                    -- 선두 조건이 없어 넓은 스캔이 필요할 수 있음
+WHERE a = 1 AND c = 3          -- a로 범위를 좁히고 c로 후보를 걸러낼 수 있음
 ```
 
 ---

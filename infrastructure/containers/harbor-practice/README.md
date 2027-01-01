@@ -59,3 +59,10 @@ harbor-practice/
 | 스토리지 | S3 (IRSA 인증) + EBS gp3 (PVC) |
 | 리전 | `ap-northeast-2` |
 | 도메인 | `harbor.example.com` |
+
+<details>
+<summary>관련 파일과 참고 자료</summary>
+
+- [harbor-practice — 프로젝트 가이드](assistant-guide.md)
+
+</details>

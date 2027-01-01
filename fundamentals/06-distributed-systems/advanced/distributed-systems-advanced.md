@@ -2,10 +2,12 @@
 
 ## Raft 합의 알고리즘 내부
 
+[Raft 논문](https://raft.github.io/raft.pdf)의 고정 구성 예시입니다. 수치는 실제 배포 설정과 구분합니다.
+
 ### Leader Election
 ```
 모든 노드는 Follower로 시작.
-Election Timeout (150~300ms 랜덤) 동안 heartbeat 없으면:
+Election Timeout (Raft 논문의 예시 150~300ms, 환경별 조정) 동안 heartbeat 없으면:
   1. Follower → Candidate
   2. 자신의 term 증가
   3. 자신에게 투표 후 RequestVote RPC 브로드캐스트

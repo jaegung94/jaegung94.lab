@@ -10,11 +10,11 @@
 
 ## 구성 자동화
 
-[공통 모듈과 서비스별 모듈](../../automation/terraform/README.md) · [보안 그룹과 타깃 등록](../../automation/terraform/operations.md) · [Ansible 서버 작업](../../automation/ansible-test-1/README.md)
+[공통 모듈과 서비스별 모듈](../../automation/terraform/README.md) · [보안 그룹과 타깃 등록](../../automation/terraform/operations.md) · [Ansible 서버 작업](../../automation/ansible/fleet/README.md)
 
 <details>
 <summary>Terraform과 Ansible 예제</summary>
 
-[Terraform 기초](../../automation/terraform-practice/README.md) · [저장소 구성 사례](../../automation/terraform-test-1/README.md) · [Ansible 인벤토리](../../automation/ansible-practice/README.md)
+[Terraform 기초](../../automation/platform/aws/README.md) · [저장소 구성 사례](../../automation/platform/teams/README.md) · [Ansible 인벤토리](../../automation/ansible/inventory/README.md)
 
 </details>

@@ -12,9 +12,9 @@ RDS, Aurora, ElastiCache 같은 AWS 관리형 데이터베이스 운영 문서�
 
 | 문서 | 설명 |
 |------|------|
-| `elasticache-redis-cluster.md` | Redis 클러스터 모드 구성과 운영 기준 |
-| `rds-aurora-cluster.md` | Aurora 클러스터 구조, 장애 조치, 운영 포인트 |
-| `rds-parameter-group.md` | RDS 파라미터 그룹 튜닝과 적용 전략 |
+| [elasticache-redis-cluster.md](elasticache-redis-cluster.md) | Redis 클러스터 모드 구성과 운영 기준 |
+| [rds-aurora-cluster.md](rds-aurora-cluster.md) | Aurora 클러스터 구조, 장애 조치, 운영 포인트 |
+| [rds-parameter-group.md](rds-parameter-group.md) | RDS 파라미터 그룹 튜닝과 적용 전략 |
 
 ## 함께 볼 문서
 

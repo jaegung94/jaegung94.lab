@@ -41,3 +41,19 @@ Istio 학습 문서는 목적별 번호 폴더로 나눠 관리합니다.
 Nginx와 비교하며 Istio를 이해하려면 [01-foundations/nginx-vs-istio.md](01-foundations/nginx-vs-istio.md)를 먼저 읽습니다.
 처음 설치 실습 문서는 [02-installation/install.md](02-installation/install.md)입니다.
 Helm 업그레이드 절차는 [02-installation/istio-upgrade.md](02-installation/istio-upgrade.md)입니다.
+
+<details>
+<summary>관련 파일과 참고 자료</summary>
+
+- [Istio mTLS 최적화 가이드](04-security/mtls-optimization-guide.md)
+- [모니터링 작성 기준 (Monitoring Guidelines)](90-standards/monitoring.md)
+- [보안 체크리스트 (Security Checklist)](90-standards/security-checklist.md)
+- [91-templates/incident-report.md](91-templates/incident-report.md)
+- [91-templates/runbook.md](91-templates/runbook.md)
+- [91-templates/service-doc.md](91-templates/service-doc.md)
+- [Agent: Istio Doc Writer](99-agents/doc-writer.md)
+- [Agent: Istio Mesh Advisor](99-agents/mesh-advisor.md)
+- [Agent: Istio Security Reviewer](99-agents/security-reviewer.md)
+- [Agent: Traffic Analyzer](99-agents/traffic-analyzer.md)
+
+</details>

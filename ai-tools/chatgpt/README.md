@@ -13,7 +13,6 @@
 | 2024-05-13 | [GPT-4o](https://openai.com/index/hello-gpt-4o/)가 음성, 이미지, 텍스트를 한 모델에서 다루는 방식을 선보였습니다. |
 | 2025-05-16 | [클라우드 코딩 에이전트 Codex](https://openai.com/index/introducing-codex/)가 저장소에서 코드를 수정하고 테스트하는 작업을 지원하기 시작했습니다. |
 
-2026년 12월에 확인한 [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)의 활용 예시에는 기존 프로젝트의 코딩 규칙을 따르며 변경 사항을 검증하는 작업이 있습니다.
 
 ## 장애 가설 세우기
 
@@ -27,7 +26,7 @@
 원인 후보 두 가지와 각각을 확인할 자료를 하나씩 골라 줘.
 ```
 
-첫 답변에서 결제사 장애나 알림 전송 실패를 단정하는지 살펴봅니다. 다음에는 [경보 규칙](../../observability/monitoring-test-1/monitoring/prometheus/rules.yml#L14-L25) 중 `CheckoutErrorBudgetBurn`을 같은 대화에 붙여 넣습니다.
+첫 답변에서 결제사 장애나 알림 전송 실패를 단정하는지 살펴봅니다. 다음에는 [경보 규칙](../../observability/08-lab/monitoring/prometheus/rules.yml#L14-L25) 중 `CheckoutErrorBudgetBurn`을 같은 대화에 붙여 넣습니다.
 
 ```text
 이 규칙에서 결제 오류율과 요청 수 조건을 따로 평가해 줘.

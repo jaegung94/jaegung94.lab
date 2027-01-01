@@ -24,4 +24,6 @@ envs/dev/internal-api       개발 계정에서 기존 ALB와 EC2 조회
 
 ## 관련 자료
 
-[Terraform 기초](../terraform-practice/README.md) · [팀별 저장소 구성](../terraform-test-1/README.md) · [AWS 모듈 구조 지침](https://docs.aws.amazon.com/prescriptive-guidance/latest/terraform-aws-provider-best-practices/structure.html)
+[Terraform 기초](../platform/aws/README.md) · [팀별 저장소 구성](../platform/teams/README.md) · [AWS 모듈 구조 지침](https://docs.aws.amazon.com/prescriptive-guidance/latest/terraform-aws-provider-best-practices/structure.html)
+
+[타깃 선택](modules/target-selection/README.md) · [접근 제어](modules/server-access/README.md) · [HTTP 등록](modules/http-targets/README.md) · [서비스 조합](services/internal-api/README.md)

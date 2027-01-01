@@ -2,25 +2,9 @@
 
 ## 트랜잭션의 물리적 구현: WAL (Write-Ahead Logging)
 
-ACID의 Atomicity와 Durability는 WAL로 구현됨.
+[PostgreSQL 16 WAL](https://www.postgresql.org/docs/16/wal-intro.html)의 핵심은 변경된 페이지를 영속화하기 전에 그 변경을 복구할 로그가 먼저 영속화돼야 한다는 순서입니다. 일반적인 동기 커밋은 커밋 레코드까지의 WAL 기록을 기다리며, 데이터 페이지는 이후 별도로 기록할 수 있습니다. 체크포인트는 복구 시 재생 범위에 영향을 줍니다. 미완료 트랜잭션 처리 방식은 엔진마다 다릅니다.
 
-```
-트랜잭션 COMMIT 흐름:
-① BEGIN
-② 변경사항 → 메모리 내 버퍼 페이지 수정
-③ 변경 내용 → WAL(Redo Log)에 순차 기록 (fsync)
-④ COMMIT 완료 응답
-⑤ 이후 백그라운드로 버퍼 → 디스크 플러시 (Checkpoint)
-
-Recovery 시:
-① WAL 재실행 (Redo): 커밋된 트랜잭션 복원
-② Undo Log 실행: 미완료 트랜잭션 롤백
-```
-
-**WAL이 순차 쓰기인 이유**: 랜덤 I/O보다 순차 I/O가 디스크에서 훨씬 빠름.
-버퍼에 쓰고 나중에 플러시 → 빠른 응답 + WAL로 내구성 보장.
-
----
+아래 잠금 예제는 별도 표기가 없으면 [MySQL 8.4 InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html)를 중심으로 읽습니다. 일반적인 잠금 모델의 호환 행렬을 엔진별 잠금 모드와 동일시하지 마세요. 전역 설정과 변경 SQL은 격리된 연습 환경에서 검토할 예시입니다.
 
 ## Lock의 종류와 호환성
 
@@ -165,13 +149,13 @@ UPDATE accounts SET balance = balance + 50 WHERE id = 1;   -- ROW 1 대기
 
 ### InnoDB 데드락 감지와 처리
 
-InnoDB는 **Wait-For Graph**를 유지하며 사이클(순환 대기) 자동 감지.
+InnoDB에서 교착 감지가 활성화되면 잠금 대기의 순환을 찾아 참여 트랜잭션 하나를 롤백할 수 있습니다.
 
 ```
 Wait-For Graph:
 A → B (A가 B가 가진 락을 대기)
 B → A (B가 A가 가진 락을 대기)
-→ 사이클 감지 → 둘 중 비용이 낮은 트랜잭션 롤백 (undone 레코드 수 기준)
+→ 사이클 감지 → 참여 트랜잭션 중 하나를 롤백해 대기를 풀 수 있음
 ```
 
 ```sql
@@ -234,13 +218,11 @@ WHERE id = 1 AND version = 5;  -- version이 바뀌었으면 0 rows affected
 ## 락 대기 & 타임아웃
 
 ```sql
--- 락 대기 타임아웃 설정 (기본 50초)
+-- 세션의 잠금 대기 시간 설정 예시
 SET SESSION innodb_lock_wait_timeout = 10;  -- 10초
 
 -- 현재 락 대기 상황 조회
 SELECT * FROM information_schema.INNODB_TRX;         -- 활성 트랜잭션
-SELECT * FROM information_schema.INNODB_LOCK_WAITS;  -- 대기 상황
-SELECT * FROM information_schema.INNODB_LOCKS;       -- 보유 락
 
 -- MySQL 8.0+
 SELECT * FROM performance_schema.data_locks;
@@ -279,25 +261,12 @@ SELECT * FROM t WHERE id = 1 LOCK IN SHARE MODE;  -- S락 (구버전)
 
 ## 격리 수준별 락 동작 (InnoDB)
 
-| 격리 수준 | 넥스트 키 락 | 갭 락 | Phantom Read |
-|---------|-----------|------|------------|
-| READ UNCOMMITTED | X | X | 발생 |
-| READ COMMITTED | X (레코드 락만) | X | 발생 |
-| REPEATABLE READ | O | O | InnoDB는 방지 |
-| SERIALIZABLE | O | O | 방지, 모든 SELECT에 S락 |
+[InnoDB 8.4의 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)에서 REPEATABLE READ의 일반 일관 읽기는 최초 일관 읽기의 스냅샷을 재사용합니다. 잠금 읽기와 갱신은 검색 인덱스와 조건에 따라 레코드나 범위를 잠급니다. 유일 인덱스의 모든 키를 동등 비교해 한 행을 찾는 경우와 범위를 스캔하는 경우를 구분합니다.
 
-**READ COMMITTED에서 갭 락 없는 이유**:
-- 갭 락 없음 → INSERT 허용 → Phantom Read 발생 가능
-- 하지만 동시성 높음, 데드락 가능성 낮음
-- PostgreSQL 기본값 (다른 MVCC 방식으로 Phantom Read 방지)
-
----
+READ COMMITTED에서는 일반 일관 읽기마다 새 스냅샷을 사용합니다. 일반 검색에서 갭 잠금이 줄지만 외래 키와 중복 키 검사 등의 예외가 있습니다. SERIALIZABLE에서는 자동 커밋 여부가 일반 SELECT의 잠금 동작에 영향을 줍니다.
 
 ## 실무 포인트
 
-- **느린 쿼리 = 긴 락 보유**: `EXPLAIN`으로 풀 테이블 스캔 확인. 인덱스 없는 컬럼으로 `FOR UPDATE`는 금물
-- **트랜잭션 내 사용자 인터랙션 금지**: 웹 요청 처리 중 트랜잭션 열어두고 응답 보낸 후 commit → 락이 수 초 이상 유지 → 데드락 발생
-- **`SHOW PROCESSLIST`**: `Lock wait` 상태 쿼리가 많으면 락 경합 심각. `KILL <id>`로 긴 트랜잭션 제거
-- **갭 락과 AUTO_INCREMENT**: `innodb_autoinc_lock_mode=2` (MySQL 8 기본) → 가장 빠른 AUTO_INCREMENT. 그러나 binlog `STATEMENT` 형식과 호환 불가 → `ROW` 형식 사용 권장
-- **데드락 발생 시 대응**: 애플리케이션 레벨에서 `deadlock detected` 에러 잡아서 재시도 (1205 오류). 재시도 없으면 요청 유실
-- **PostgreSQL vs MySQL 락**: PostgreSQL은 MVCC + S2PL, 넥스트 키 락 없음. `SELECT FOR UPDATE` + `SKIP LOCKED`으로 비관적 큐 구현 가능
+- [MySQL 8.4 오류 처리](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)에서 교착 상태(1213)는 트랜잭션 전체를 롤백합니다. 잠금 대기 시간 초과(1205)는 기본적으로 해당 문장을 롤백합니다. [오류 코드](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html)와 현재 트랜잭션 상태를 확인하고 재시도 경계를 정합니다.
+- [PostgreSQL 16 SQLSTATE](https://www.postgresql.org/docs/16/errcodes-appendix.html)에서 `40P01`은 교착 상태, `40001`은 직렬화 실패입니다. 업무 조건을 다시 읽도록 트랜잭션 전체를 재시도하되 횟수와 대기 시간을 제한합니다.
+- [SKIP LOCKED](https://www.postgresql.org/docs/16/sql-select.html)는 경쟁 중인 작업을 건너뛰어 여러 소비자가 서로 다른 행을 처리할 때 유용합니다. 잠긴 행이 보이지 않으므로 전체 명단이나 잔액 검증에는 적합하지 않습니다.

@@ -12,8 +12,8 @@ AWS 운영 중 발생한 장애, 이상 징후, 진단 절차를 정리한 폴�
 
 | 문서 | 설명 |
 |------|------|
-| `_index.md` | 트러블슈팅 문서 인덱스 |
-| `network-backend-timeout-syn-utm.md` | 멀티홉 백엔드 Timeout과 SYN 관찰 사례 분석 |
+| [_index.md](_index.md) | 트러블슈팅 문서 인덱스 |
+| [network-backend-timeout-syn-utm.md](network-backend-timeout-syn-utm.md) | 멀티홉 백엔드 Timeout과 SYN 관찰 사례 분석 |
 
 ## 함께 볼 문서
 

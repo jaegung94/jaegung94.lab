@@ -12,8 +12,8 @@ AWS 플랫폼 운영의 기반이 되는 CLI, 배포, Landing Zone 문서를 모
 
 | 문서 | 설명 |
 |------|------|
-| `aws-cli-internals.md` | AWS CLI 동작 원리와 인증 흐름 |
-| `aws-codedeploy.md` | CodeDeploy 배포 구성과 운영 기준 |
+| [aws-cli-internals.md](aws-cli-internals.md) | AWS CLI 동작 원리와 인증 흐름 |
+| [aws-codedeploy.md](aws-codedeploy.md) | CodeDeploy 배포 구성과 운영 기준 |
 | `landing-zone-architecture.md` | Enterprise Landing Zone 아키텍처 |
 
 ## 함께 볼 문서

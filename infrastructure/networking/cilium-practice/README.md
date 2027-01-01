@@ -15,13 +15,13 @@ Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observabilit
 
 - [학습 순서](#학습-순서)
 - [문서 목록](#문서-목록)
-  - [Installation](#-installation-2-docs)
-  - [Architecture](#-architecture-1-doc)
-  - [Security](#-security-3-docs)
-  - [Observability](#-observability-3-docs)
-  - [Networking](#-networking-4-docs)
-  - [Service Mesh](#-service-mesh-1-doc)
-  - [Operations](#-operations-3-docs)
+  - [Installation](#installation-2-docs)
+  - [Architecture](#architecture-1-doc)
+  - [Security](#security-3-docs)
+  - [Observability](#observability-3-docs)
+  - [Networking](#networking-4-docs)
+  - [Service Mesh](#service-mesh-1-doc)
+  - [Operations](#operations-3-docs)
 - [Manifest Structure](#manifest-structure)
 - [핵심 개념 요약](#핵심-개념-요약)
 
@@ -57,7 +57,7 @@ Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observabilit
 
 ## 문서 목록
 
-### 📦 Installation (2 docs)
+### Installation (2 docs)
 
 > Cilium 설치, 업그레이드, Helm 설정
 
@@ -68,7 +68,7 @@ Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observabilit
 
 ---
 
-### 🏗️ Architecture (1 doc)
+### Architecture (1 doc)
 
 > eBPF 기반 아키텍처, 컴포넌트 구조, 패킷 흐름
 
@@ -78,7 +78,7 @@ Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observabilit
 
 ---
 
-### 🔒 Security (3 docs)
+### Security (3 docs)
 
 > 네트워크 정책, 암호화, FQDN 기반 Egress 제어
 
@@ -90,7 +90,7 @@ Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observabilit
 
 ---
 
-### 📊 Observability (3 docs)
+### Observability (3 docs)
 
 > Hubble, Prometheus 메트릭, Grafana 대시보드
 
@@ -102,7 +102,7 @@ Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observabilit
 
 ---
 
-### 🌐 Networking (4 docs)
+### Networking (4 docs)
 
 > BPF 로드밸런싱, Egress Gateway, BGP, ENI 모드
 
@@ -115,7 +115,7 @@ Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observabilit
 
 ---
 
-### 🔗 Service Mesh (1 doc)
+### Service Mesh (1 doc)
 
 > 사이드카 없는 eBPF 기반 서비스 메시
 
@@ -125,7 +125,7 @@ Cilium 정책으로 Pod 간 통신을 제한하고 [Hubble](docs/05-observabilit
 
 ---
 
-### 🔧 Operations (3 docs)
+### Operations (3 docs)
 
 > 트러블슈팅, E2E 실습, eBPF 디버깅
 
@@ -192,3 +192,27 @@ Cilium Operator ──▶ IPAM (ENI 모드) ──▶ AWS EC2 ENI API
 - [Cilium Helm Chart](https://github.com/cilium/cilium/tree/main/01-installation/kubernetes/cilium)
 - [Cilium on EKS](https://docs.cilium.io/en/stable/installation/k8s-install-helm/)
 - [eBPF Documentation](https://ebpf.io/)
+
+[주제별 문서](docs/README.md)
+
+<details>
+<summary>관련 파일과 참고 자료</summary>
+
+- [Agent: Cilium Doc Writer](agents/doc-writer.md)
+- [Agent: Cilium Network Advisor](agents/network-advisor.md)
+- [Agent: Cilium Security Reviewer](agents/security-reviewer.md)
+- [Agent: Traffic Analyzer](agents/traffic-analyzer.md)
+- [Cilium 코드 작성 규칙 (Cilium Code Conventions)](rules/cilium-conventions.md)
+- [문서 작성 규칙 (Doc Writing Rules)](rules/doc-writing.md)
+- [모니터링 작성 기준 (Monitoring Guidelines)](rules/monitoring.md)
+- [보안 체크리스트 (Security Checklist)](rules/security-checklist.md)
+- [templates/incident-report.md](templates/incident-report.md)
+- [templates/runbook.md](templates/runbook.md)
+- [templates/service-doc.md](templates/service-doc.md)
+- [진단 명령어](tool-examples/claude/commands/add-troubleshooting.md)
+- [tool-examples/claude/commands/new-doc.md](tool-examples/claude/commands/new-doc.md)
+- [tool-examples/claude/commands/new-runbook.md](tool-examples/claude/commands/new-runbook.md)
+- [tool-examples/claude/commands/review-doc.md](tool-examples/claude/commands/review-doc.md)
+- [tool-examples/claude/commands/search-kb.md](tool-examples/claude/commands/search-kb.md)
+
+</details>

@@ -30,3 +30,14 @@
 - 부하 테스트는 운영 트래픽과 분리된 환경에서 먼저 수행합니다.
 - DB 파라미터 변경은 즉시 적용 가능 여부와 재부팅 필요 여부를 먼저 확인합니다.
 - scale-out, scale-up, rate limit, cache, query tuning 중 어떤 조치가 병목에 맞는지 판단한 뒤 적용합니다.
+
+<details>
+<summary>관련 파일과 참고 자료</summary>
+
+- [Connection Pool Sizing](database/connection-pool-sizing.md)
+- [RDS Parameter 변경 체크리스트](database/rds-parameter-checklist.md)
+- [CDN Logs Insights Queries](monitoring/cdn-log-insights-queries.md)
+- [CDN CloudWatch Metrics](monitoring/cloudwatch-cdn-metrics.md)
+- [Scale-out 의사결정 트리](runbooks/scale-out-decision-tree.md)
+
+</details>

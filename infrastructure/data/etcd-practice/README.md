@@ -62,3 +62,10 @@ etcd-practice/
 | 5 | 3 | 2 | 운영 고가용성 권장 |
 
 클러스터는 홀수 멤버 수로 구성합니다. 4노드는 장애 허용 범위가 3노드와 동일하면서 비용만 증가합니다.
+
+<details>
+<summary>관련 파일과 참고 자료</summary>
+
+- [etcd-practice — 프로젝트 가이드](assistant-guide.md)
+
+</details>

@@ -15,11 +15,11 @@
 
 - [학습 순서](#학습-순서)
 - [문서 목록](#문서-목록)
-  - [Installation](#-installation-4-docs)
-  - [Traffic Management](#-traffic-management-11-docs)
-  - [Security](#-security-8-docs)
-  - [Observability](#-observability-6-docs)
-  - [Envoy Deep Dive](#-envoy-deep-dive-7-docs)
+  - [Installation](#installation-4-docs)
+  - [Traffic Management](#traffic-management-11-docs)
+  - [Security](#security-8-docs)
+  - [Observability](#observability-6-docs)
+  - [Envoy Deep Dive](#envoy-deep-dive-7-docs)
 - [상세 구조](#상세-구조)
 - [핵심 개념 요약](#핵심-개념-요약)
 
@@ -58,7 +58,7 @@
 
 ## 문서 목록
 
-### 🧭 Concepts (1 doc)
+### Concepts (1 doc)
 
 > Nginx와 비교해 Istio의 역할, 기능, 성능 비용, 운영 방식을 이해
 
@@ -68,7 +68,7 @@
 
 ---
 
-### 📦 Installation (4 docs)
+### Installation (4 docs)
 
 > Istio 설치, 업그레이드, 사이드카 주입 원리, 성능 튜닝
 
@@ -81,7 +81,7 @@
 
 ---
 
-### 🚦 Traffic Management (11 docs)
+### Traffic Management (11 docs)
 
 > 트래픽 라우팅, 복원력, 부하 분산, 속도 제한
 
@@ -108,7 +108,7 @@
 
 ---
 
-### 🔒 Security (8 docs)
+### Security (8 docs)
 
 > mTLS, 인증서 관리, 접근 제어, 외부 CA 연동
 
@@ -132,7 +132,7 @@
 
 ---
 
-### 📊 Observability (6 docs)
+### Observability (6 docs)
 
 > 메트릭 수집, 분산 트레이싱, 대시보드, 알람
 
@@ -154,7 +154,7 @@
 
 ---
 
-### ⚙️ Envoy Deep Dive (7 docs)
+### Envoy Deep Dive (7 docs)
 
 > Envoy 내부 동작, xDS 프로토콜, 네트워크 진단
 

@@ -13,10 +13,10 @@ AWS 문서와 코드, 모니터링, 보안 검토에 적용할 공통 규칙을 
 
 | 문서 | 설명 |
 |------|------|
-| `aws-conventions.md` | AWS 리소스와 코드 작성 공통 규칙 |
-| `doc-writing.md` | 문서 구조, 표현, 검증 기준 |
-| `monitoring.md` | 메트릭, 로그, 알람 작성 기준 |
-| `security-checklist.md` | AWS 보안 검토 체크리스트 |
+| [aws-conventions.md](aws-conventions.md) | AWS 리소스와 코드 작성 공통 규칙 |
+| [doc-writing.md](doc-writing.md) | 문서 구조, 표현, 검증 기준 |
+| [monitoring.md](monitoring.md) | 메트릭, 로그, 알람 작성 기준 |
+| [security-checklist.md](security-checklist.md) | AWS 보안 검토 체크리스트 |
 
 ## 함께 볼 문서
 

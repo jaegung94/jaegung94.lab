@@ -11,11 +11,10 @@
 | 2023-03-14 | Anthropic이 [Claude와 Claude Instant](https://www.anthropic.com/news/introducing-claude)를 함께 소개했습니다. |
 | 2024-03-04 | [Claude 3](https://www.anthropic.com/news/claude-3-family)에서 Haiku, Sonnet, Opus 세 모델을 발표했습니다. 작업에 따라 속도와 비용, 복잡한 문제를 다루는 능력을 비교할 수 있게 됐습니다. |
 | 2025-02-24 | [Claude 3.7 Sonnet과 Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet)를 공개했습니다. Claude Code는 터미널에서 저장소를 다루는 도구입니다. |
-| 2026-12-21 | [Opus 5.6과 Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)을 발표했습니다. |
 
 ## 코드 리뷰 예제
 
-[결제 데모의 요청 처리 함수](../../observability/monitoring-test-1/demo/server.py#L126-L172)와 [테스트 코드](../../observability/monitoring-test-1/demo/test_demo.py#L32-L63)를 함께 제공합니다.
+[결제 데모의 요청 처리 함수](../../observability/08-lab/demo/server.py#L126-L172)와 [테스트 코드](../../observability/08-lab/demo/test_demo.py#L32-L63)를 함께 제공합니다.
 
 ```text
 이 데모에 GET /healthz, /checkout, /checkout?fail=1을 한 번씩 보냈어.
@@ -37,10 +36,10 @@
 
 </details>
 
-저장소 루트에서 다음 명령으로 [두 테스트](../../fundamentals/09-observability/README.md#결제-장애)를 실행합니다. HTTP 503은 테스트의 기대값이므로 정상 실행 시 마지막 줄에 `OK`가 표시됩니다.
+저장소 루트에서 다음 명령으로 [두 테스트](../../fundamentals/09-observability/practice.md#결제-장애)를 실행합니다. HTTP 503은 테스트의 기대값이므로 정상 실행 시 마지막 줄에 `OK`가 표시됩니다.
 
 ```sh
-python3 -B -m unittest discover -s observability/monitoring-test-1/demo -v
+python3 -B -m unittest discover -s observability/08-lab/demo -v
 ```
 
 ## 요청 작성
@@ -58,3 +57,13 @@ python3 -B -m unittest discover -s observability/monitoring-test-1/demo -v
 [작업 규칙](docs/rules/README.md) · [역할별 프롬프트](docs/agents/) · [작업 기록](ops/) · [AI 작업 지침](assistant-guide.md)
 
 [다음 실습 · Gemini로 경보 규칙 대조하기 →](../gemini/README.md#경보-규칙-대조하기)
+
+<details>
+<summary>관련 파일과 참고 자료</summary>
+
+- [Agent: Claude Doc Writer](docs/agents/doc-writer.md)
+- [Agent: Prompt Coach](docs/agents/prompt-coach.md)
+- [Agent: TokenOps Analyst](docs/agents/tokenops-analyst.md)
+- [Agent: Workflow Designer](docs/agents/workflow-designer.md)
+
+</details>

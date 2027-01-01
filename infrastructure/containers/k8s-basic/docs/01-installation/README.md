@@ -13,10 +13,10 @@ Kubernetes 설치는 단순히 `kubeadm init`을 실행하는 문제가 아니�
 
 ## 문서 순서
 
-1. `kubeadm.md` - kubeadm 기반 기본 설치 흐름
-2. `kubespray.md` - Kubespray로 kubeadm 기반 클러스터 자동화
-3. `external-etcd-large-cluster.md` - etcd 분리형 대규모 클러스터 설계
-4. `upgrade.md` - kubeadm/Kubespray 업그레이드 절차와 체크리스트
+1. [kubeadm.md](kubeadm.md) - kubeadm 기반 기본 설치 흐름
+2. [kubespray.md](kubespray.md) - Kubespray로 kubeadm 기반 클러스터 자동화
+3. [external-etcd-large-cluster.md](external-etcd-large-cluster.md) - etcd 분리형 대규모 클러스터 설계
+4. [upgrade.md](upgrade.md) - kubeadm/Kubespray 업그레이드 절차와 체크리스트
 
 ## 운영 기준 결론
 
