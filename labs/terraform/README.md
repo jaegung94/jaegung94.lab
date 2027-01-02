@@ -1,6 +1,15 @@
 [실습실](../README.md) · [모듈을 나누는 방법](../../02-devops-platform/03-infrastructure-as-code/MODULES.md) · [변경관리](../../02-devops-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md) · [상태와 이동](../../02-devops-platform/03-infrastructure-as-code/README.md)
 
-# Terraform으로 서브넷과 S3 송신 경로 설계하기
+# Terraform으로 AWS 변경을 설계하고 검토하기
+
+| 연습할 판단 | 시작할 곳 | 필요한 환경 |
+| --- | --- | --- |
+| 서브넷을 늘려도 기존 서버의 경로가 유지될까? | [서브넷 주소 설계](modules/subnet-plan/README.md) → [운영 PR 심사](change-management/README.md) → [배포 리허설](delivery/README.md) | 글로 검토 가능. 코드 시험은 아래 단계별 안내 참고 |
+| 삭제가 0건인 계획이라면 주문 처리를 계속할 수 있을까? | [SQS 주문 큐 변경 심사](enterprise/README.md) → [가상 주문 5건](enterprise/evidence/orders.csv) → [검토 기록](enterprise/CHANGE.md) | GitHub에서 풀 수 있다. 입력 시험은 Terraform, 계획 검사는 jq를 사용한다. |
+
+**여러 팀이 함께 운영할 때** [13개 기업의 실제 사례](enterprise/CASES.md)에서 계정 발급과 승인 방식을 비교한다. [루트·모듈·상태 분리](enterprise/ARCHITECTURE.md)와 [변경관리·복구 절차](enterprise/OPERATIONS.md)는 가상의 주문 서비스에 적용한 설계다.
+
+## 서브넷과 S3 송신 경로 설계하기
 
 두 영역에서 배포 파일을 읽는 서비스가 세 번째 영역을 열려 한다. 기존 서버의 주소가 바뀌면 안 되고, 동시에 이전 버전과 신규 버전을 띄울 수 있어야 한다. 배포 역할이 읽을 수 있는 것은 한 버킷의 `releases/` 아래 객체뿐이다. 이 조건을 코드와 실패 시험으로 옮겨 보자.
 
@@ -36,7 +45,7 @@
 
 이 구성은 일반 인터넷 출구, NAT, 실행 서버, IAM 역할, 버킷을 만들지 않는다. ECR API와 레지스트리용 인터페이스 엔드포인트도 없다. 컨테이너 기동에 필요한 [VPC 송신 경로](../../02-devops-platform/02-aws/README.md)와 [ECR의 엔드포인트 요구사항](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html)을 별도로 검토해야 한다.
 
-## 선택해서 확인하기
+## 네트워크 예제 실행하기
 
 CLI 범위는 Terraform 1.7 이상 2.0 미만이다. AWS 예제 루트는 `hashicorp/aws` 5.100.0으로 고정했고, 재사용 모듈은 5.100.0 이상 6.0 미만을 허용한다. 실제 배포용 상태나 자격증명이 없는 별도 작업 사본을 사용한다. 아래 경로는 저장소 루트를 기준으로 한다.
 

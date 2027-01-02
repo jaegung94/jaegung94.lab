@@ -23,6 +23,12 @@ CSV는 GitHub에서 표로 읽거나 스프레드시트로 열 수 있다. 앞�
 
 [세 번째 서브넷 추가 요청](terraform/change-management/README.md)을 맡아 PR의 입력과 운영 계획을 대조한다. [변경 기록 양식](terraform/change-management/CHANGE.md)에 코드 검토자와 실행 승인자를 구분해 적고, 긴급 변경과 부분 실패가 발생한 시점에 다음 행동을 결정한다.
 
+## 기업별 Terraform 운영 방식을 비교하고 주문 큐 심사하기
+
+[13개 기업의 공개 사례](terraform/enterprise/CASES.md)에서 계정 발급, 모듈 버전 관리, 배포 승인과 사용처 추적을 비교한다. [AWS 계정과 모듈 설계](terraform/enterprise/ARCHITECTURE.md)를 참고해 어느 팀이 무엇을 맡을지 정한다.
+
+[주문 큐 보관 기간 변경](terraform/enterprise/README.md)에서는 수정 1건, 삭제 0건인 계획을 [주문 5건](terraform/enterprise/evidence/orders.csv)과 대조한다. 운영에 반영할지 [검토 기록](terraform/enterprise/CHANGE.md)에 먼저 적은 뒤 판단 근거를 확인한다.
+
 ## 배포 자동화 연습하기
 
 [AWS 배포 리허설](terraform/delivery/README.md)을 실행해 바뀐 계획이나 만료된 승인이 차단되는지 본다. [당직자 런북](terraform/delivery/RUNBOOK.md)에서 승인 후의 자동 확인과 일부 실패 시 인계 절차를 연습한다. 실제 배포는 전용 환경을 별도로 구성해야 한다.

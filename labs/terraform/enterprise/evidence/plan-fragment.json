@@ -1,0 +1,21 @@
+{
+  "resource_changes": [
+    {
+      "address": "module.orders_queue.aws_sqs_queue.source",
+      "type": "aws_sqs_queue",
+      "mode": "managed",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "message_retention_seconds": 345600
+        },
+        "after": {
+          "message_retention_seconds": 86400
+        },
+        "after_unknown": {}
+      }
+    }
+  ]
+}
