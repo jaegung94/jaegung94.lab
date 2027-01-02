@@ -9,9 +9,9 @@
 | 실습 | 입력 | 연습할 결정 | 막힐 때 읽을 방법론 |
 | --- | --- | --- | --- |
 | [01 · 점검 승인](01-maintenance/README.md) | [호스트 배치](01-maintenance/hosts.csv) | 한 호스트를 비운 뒤 전원 계통까지 잃어도 되는가 | [장애 범위와 복구](../01-traditional-infra/METHODS.md) |
-| [02 · 카나리 확대](02-canary/README.md) | [버전별 요청](02-canary/requests.csv) | 전체 성공률이 좋아졌는데 확대를 멈춰야 할까 | [변경과 배포](../02-devops-platform/METHODS.md) |
-| [03 · 학습 병목](03-training/README.md) | [스텝 시간표](03-training/overlap.csv) | 통신 속도를 높이면 어느 구간이 실제로 줄어드는가 | [GPU 용량과 작업 시간](../03-ai-infrastructure/METHODS.md) |
-| [04 · 운영 봇 검토](04-ops-review/README.md) | [사건 시각과 권한](04-ops-review/events.csv) | 최신 문장을 게시할 수 있는 근거가 남아 있는가 | [AI를 활용한 운영](../03-ai-infrastructure/15-ai-for-operations/README.md) |
+| [02 · 카나리 확대](02-canary/README.md) | [버전별 요청](02-canary/requests.csv) | 전체 성공률이 좋아졌는데 확대를 멈춰야 할까 | [변경과 배포](../02-devops-sre-platform/METHODS.md) |
+| [03 · 학습 병목](03-training/README.md) | [스텝 시간표](03-training/overlap.csv) | 통신 속도를 높이면 어느 구간이 실제로 줄어드는가 | [GPU 용량과 작업 시간](../03-ai-infra-agent-ops/METHODS.md) |
+| [04 · 운영 봇 검토](04-ops-review/README.md) | [사건 시각과 권한](04-ops-review/events.csv) | 최신 문장을 게시할 수 있는 근거가 남아 있는가 | [AI를 활용한 운영](../03-ai-infra-agent-ops/15-ai-for-operations/README.md) |
 
 CSV는 GitHub에서 표로 읽거나 스프레드시트로 열 수 있다. 앞의 세 실습은 기본 문제와 조건을 바꾼 추가 문제로 구성된다. CSV는 추가 문제의 입력이다. 네 번째 실습은 행이 도착한 순서대로 판단한다.
 

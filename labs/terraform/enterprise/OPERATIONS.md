@@ -1,4 +1,4 @@
-[주문 큐 실습](README.md) · [모듈 설계](ARCHITECTURE.md) · [승인과 실행 주체](../../../02-devops-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md)
+[주문 큐 실습](README.md) · [모듈 설계](ARCHITECTURE.md) · [승인과 실행 주체](../../../02-devops-sre-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md)
 
 # 변경 요청부터 장애 복구까지 무엇을 확인할까
 

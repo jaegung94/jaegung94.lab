@@ -1,4 +1,4 @@
-[실습실](../README.md) · [모듈을 나누는 방법](../../02-devops-platform/03-infrastructure-as-code/MODULES.md) · [변경관리](../../02-devops-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md) · [상태와 이동](../../02-devops-platform/03-infrastructure-as-code/README.md)
+[실습실](../README.md) · [모듈을 나누는 방법](../../02-devops-sre-platform/03-infrastructure-as-code/MODULES.md) · [변경관리](../../02-devops-sre-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md) · [상태와 이동](../../02-devops-sre-platform/03-infrastructure-as-code/README.md)
 
 # Terraform으로 AWS 변경을 설계하고 검토하기
 
@@ -43,7 +43,7 @@
                             └─ S3 게이트웨이 엔드포인트 한 개와 읽기 정책
 ```
 
-이 구성은 일반 인터넷 출구, NAT, 실행 서버, IAM 역할, 버킷을 만들지 않는다. ECR API와 레지스트리용 인터페이스 엔드포인트도 없다. 컨테이너 기동에 필요한 [VPC 송신 경로](../../02-devops-platform/02-aws/README.md)와 [ECR의 엔드포인트 요구사항](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html)을 별도로 검토해야 한다.
+이 구성은 일반 인터넷 출구, NAT, 실행 서버, IAM 역할, 버킷을 만들지 않는다. ECR API와 레지스트리용 인터페이스 엔드포인트도 없다. 컨테이너 기동에 필요한 [VPC 송신 경로](../../02-devops-sre-platform/02-aws/README.md)와 [ECR의 엔드포인트 요구사항](https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html)을 별도로 검토해야 한다.
 
 ## 네트워크 예제 실행하기
 
@@ -93,4 +93,4 @@ terraform -chdir=labs/terraform/examples/private-egress test -no-color
 
 원본과 다른 실험은 별도 사본에서 진행한다. 마치면 바꾼 시험 입력과 원본의 차이를 검토한다. 실제 인프라가 생성되지 않는 이 절차에는 클라우드 자원 삭제 단계가 없다.
 
-[첫 모듈로 이동](modules/subnet-plan/README.md) · [Terraform 상태와 변경 검토](../../02-devops-platform/03-infrastructure-as-code/README.md)
+[첫 모듈로 이동](modules/subnet-plan/README.md) · [Terraform 상태와 변경 검토](../../02-devops-sre-platform/03-infrastructure-as-code/README.md)

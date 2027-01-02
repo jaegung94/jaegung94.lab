@@ -1,4 +1,4 @@
-[실습실](../README.md) · [운영 보조 봇의 설계](../../03-ai-infrastructure/15-ai-for-operations/README.md)
+[실습실](../README.md) · [운영 보조 봇의 설계](../../03-ai-infra-agent-ops/15-ai-for-operations/README.md)
 
 # 지금 이 장애 요약을 게시해도 될까
 
@@ -41,4 +41,4 @@
 
 최신 수정 번호를 읽은 직후 다른 담당자가 사건을 종료했다고 가정한다. 읽을 때 검사한 조건만 믿으면 이전 초안이 종료된 사건을 덮을 수 있다. 검토 결과에는 **실제로 게시할 때도 같은 수정 번호인지 한 번에 확인하는 주체**를 명시한다. 판정 결과와 근거의 시각만 기록하고 제한된 원문은 남기지 않는다.
 
-[OpenTelemetry의 발생·관측 시각](https://opentelemetry.io/docs/specs/otel/logs/data-model/) · [OWASP의 과도한 권한 방지 지침](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [운영 봇의 관측 시각과 서비스 수준](../../03-ai-infrastructure/15-ai-for-operations/README.md#관측성과-서비스-수준) · [실습실로](../README.md)
+[OpenTelemetry의 발생·관측 시각](https://opentelemetry.io/docs/specs/otel/logs/data-model/) · [OWASP의 과도한 권한 방지 지침](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [운영 봇의 관측 시각과 서비스 수준](../../03-ai-infra-agent-ops/15-ai-for-operations/README.md#관측성과-서비스-수준) · [실습실로](../README.md)

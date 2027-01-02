@@ -1,4 +1,4 @@
-[변경 요청](README.md) · [입력과 승인 기록](evidence/events.csv) · [변경관리 방법론](../../../02-devops-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md)
+[변경 요청](README.md) · [입력과 승인 기록](evidence/events.csv) · [변경관리 방법론](../../../02-devops-sre-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md)
 
 # CHG-017 검토 결과와 인계 예시
 

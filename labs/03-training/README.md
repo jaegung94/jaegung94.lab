@@ -1,4 +1,4 @@
-[실습실](../README.md) · [GPU 운영 방법론](../../03-ai-infrastructure/METHODS.md)
+[실습실](../README.md) · [GPU 운영 방법론](../../03-ai-infra-agent-ops/METHODS.md)
 
 # 동기식 학습이 늦어진 원인을 좁히기
 
@@ -43,4 +43,4 @@ A와 B가 각각 90ms와 115ms에 준비된다. A는 상대를 25ms 기다린다
 
 **결과 기록**에는 어느 시각을 관찰해야 이 가정을 반증할 수 있는지도 적는다. 실제 [PyTorch 2.8 DDP](https://docs.pytorch.org/docs/2.8/notes/ddp.html)에서는 기울기 묶음이 여러 개일 수 있다. 서로 다른 묶음을 비교하거나 호스트 시계 오차를 통신 대기로 해석하지 않도록 스텝·묶음 식별자와 실행 추적을 확인한다.
 
-[다음 실습 · 운영 봇의 게시 판단](../04-ops-review/README.md) · [추론과 KV 캐시 용량](../../03-ai-infrastructure/10-llm-inference/README.md)
+[다음 실습 · 운영 봇의 게시 판단](../04-ops-review/README.md) · [추론과 KV 캐시 용량](../../03-ai-infra-agent-ops/10-llm-inference/README.md)

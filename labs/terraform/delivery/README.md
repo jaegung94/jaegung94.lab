@@ -53,4 +53,4 @@ python3 -B -m unittest discover -s labs/terraform/delivery -v
 
 이 실습에서는 서울 리전 전용 VPC의 **네트워크 구성 확인**까지 자동화한다. 애플리케이션 배포, 트래픽 전환, 실제 파일 읽기, 운영망 변경과 자원 철거는 포함하지 않는다. [실행기](deploy.py)에는 로컬 운영자용 배포 명령이나 삭제 옵션이 없다.
 
-[다음 · 승인 화면과 실패 시 행동](RUNBOOK.md) · [변경 권한을 나누는 이유](../../../02-devops-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md)
+[다음 · 승인 화면과 실패 시 행동](RUNBOOK.md) · [변경 권한을 나누는 이유](../../../02-devops-sre-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md)

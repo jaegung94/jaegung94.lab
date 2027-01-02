@@ -108,6 +108,6 @@ Jan 06 09:02:15 host-a kernel: example device initialization timeout
 
 순서만 지정한 경우 필수 마운트의 실패가 앱 시작을 차단하는지도 살핀다. 정상 복귀의 조건은 기대한 볼륨의 데이터와 변경 이력이 일치하고 대표 요청이 그 볼륨에 기록되며 재기동 후에도 순서가 유지되는 것이다.
 
-이 판정 기준을 [Ansible 순차 변경](../../02-devops-platform/04-configuration-management/README.md)에 옮긴다면 첫 노드의 재부팅 완료와 서비스 복귀를 별개의 단계로 둔다. 한 대의 볼륨 정합성을 확인하지 못한 상태에서는 다음 묶음으로 넘어가지 않는다.
+이 판정 기준을 [Ansible 순차 변경](../../02-devops-sre-platform/04-configuration-management/README.md)에 옮긴다면 첫 노드의 재부팅 완료와 서비스 복귀를 별개의 단계로 둔다. 한 대의 볼륨 정합성을 확인하지 못한 상태에서는 다음 묶음으로 넘어가지 않는다.
 
-[점검 승인 실습](../../labs/01-maintenance/README.md) · [다음 분야 · DevOps & Platform](../../02-devops-platform/README.md)
+[점검 승인 실습](../../labs/01-maintenance/README.md) · [다음 분야 · DevOps · SRE · Platform](../../02-devops-sre-platform/README.md)

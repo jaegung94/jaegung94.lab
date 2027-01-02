@@ -1,4 +1,4 @@
-[주문 큐 실습](README.md) · [기업 사례](CASES.md) · [모듈의 책임과 인터페이스](../../../02-devops-platform/03-infrastructure-as-code/MODULES.md)
+[주문 큐 실습](README.md) · [기업 사례](CASES.md) · [모듈의 책임과 인터페이스](../../../02-devops-sre-platform/03-infrastructure-as-code/MODULES.md)
 
 # AWS 계정, Terraform 루트와 모듈을 어디서 나눌까
 

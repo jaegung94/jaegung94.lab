@@ -1,4 +1,4 @@
-[실습실](../README.md) · [변경과 배포 방법론](../../02-devops-platform/METHODS.md)
+[실습실](../README.md) · [변경과 배포 방법론](../../02-devops-sre-platform/METHODS.md)
 
 # 카나리 비중을 늘릴지 판단하기
 

@@ -1,4 +1,4 @@
-[← Lab](README.md) · [Traditional Infra](01-traditional-infra/README.md) · [DevOps & Platform](02-devops-platform/README.md) · [AI Infrastructure](03-ai-infrastructure/README.md)
+[← Lab](README.md) · [Traditional Infra](01-traditional-infra/README.md) · [DevOps · SRE · Platform](02-devops-sre-platform/README.md) · [AI Infra · Agent Ops](03-ai-infra-agent-ops/README.md)
 
 # 같은 장애로 보는 세 분야의 조직 구조와 운영 문화
 
@@ -12,7 +12,7 @@
 
 상품팀의 요청은 간단하다. “배경이 복잡한 사진에서도 같은 상품을 찾아 주세요.” 검색 서비스팀이 고객에게 결과를 내놓는 일과 장애 공지를 끝까지 맡는다. 이 팀이 다른 팀에 도움을 청할 때는 무엇을 넘겨야 할까?
 
-| 비교할 점 | Traditional Infra | DevOps & Platform | AI Infrastructure |
+| 비교할 점 | Traditional Infra | DevOps · SRE · Platform | AI Infra · Agent Ops |
 | --- | --- | --- | --- |
 | 주로 모이는 사람 | 데이터베이스 관리자(DBA), 네트워크·서버 엔지니어 | 서비스 개발자, DevOps·플랫폼 엔지니어 | 데이터·머신러닝 엔지니어, 모델 운영·가속기 담당자 |
 | 직접 책임지는 범위 | 원본 데이터와 장비, 연결 경로의 가용성 | 서비스팀은 사용자 결과, 플랫폼팀은 공통 배포 도구의 동작 | 학습·검색에 쓴 데이터, 모델 조합, 품질과 계산 자원 |
@@ -53,7 +53,7 @@ DBA는 상품 원본을 읽어 낸 시점과 그 뒤에 들어온 가격·재고
 
 [Oracle Database 19c의 DBA 업무](https://docs.oracle.com/en/database/oracle/oracle-database/19/admqs/introduction.html)와 [미국 노동통계국의 네트워크·시스템 관리 업무](https://www.bls.gov/ooh/computer-and-information-technology/network-and-computer-systems-administrators.htm)는 업무 범위를 이해하기 위한 예다. 물리 장비의 의존 관계를 그리는 과정은 [서버 점검 방법론](01-traditional-infra/METHODS.md)에서 이어진다.
 
-### DevOps & Platform에서 준비하는 것
+### DevOps · SRE · Platform에서 준비하는 것
 
 이 회사에서는 개발자와 운영자가 배포 결과를 함께 책임진다. **DevOps**를 실천하는 한 가지 방식이다. DevOps 엔지니어는 코드가 검사를 거쳐 서버에 올라가기까지의 과정을 서비스 개발자와 함께 설계한다. 개발자가 그 역할을 겸하는 팀도 있다.
 
@@ -67,7 +67,7 @@ DBA는 상품 원본을 읽어 낸 시점과 그 뒤에 들어온 가격·재고
 
 이 권한 배분은 이 사례의 선택이다. [DORA의 변경 승인 연구](https://dora.dev/capabilities/streamlining-change-approval/)를 참고해 동료 검토로 잡을 수 있는 실수와 별도 승인이 필요한 위험을 나눠 보자. [배포 판단 실습](labs/02-canary/README.md)에서는 새 버전에 보낼 범위를 직접 정해 볼 수 있다.
 
-### AI Infrastructure에서 준비하는 것
+### AI Infra · Agent Ops에서 준비하는 것
 
 데이터 엔지니어는 어떤 상품과 사진으로 색인을 만들었는지 기록한다. 머신러닝(ML) 엔지니어는 사진을 숫자로 바꾸는 모델을 만들고, 상품팀과 함께 ‘찾았다’의 뜻을 정한다. 같은 디자인의 다른 색도 정답으로 볼지에 따라 점수가 달라진다.
 
@@ -75,7 +75,7 @@ DBA는 상품 원본을 읽어 낸 시점과 그 뒤에 들어온 가격·재고
 
 이때 세 팀이 놓친 질문이 하나 있다. **새 색인을 서버에 복사하면, 이미 실행 중인 검색 프로그램도 그 파일을 읽고 있을까?**
 
-[AWS의 ML 역할 분담 가이드](https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp01.html)와 [Google Cloud의 데이터·모델 검증 절차](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning)를 참고했다. [모델 운영 글](03-ai-infrastructure/11-mlops/README.md)에서는 재현에 필요한 기록을 더 살펴본다.
+[AWS의 ML 역할 분담 가이드](https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp01.html)와 [Google Cloud의 데이터·모델 검증 절차](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning)를 참고했다. [모델 운영 글](03-ai-infra-agent-ops/11-mlops/README.md)에서는 재현에 필요한 기록을 더 살펴본다.
 
 ## 오후 2시 2분, 어디까지 멈출까
 

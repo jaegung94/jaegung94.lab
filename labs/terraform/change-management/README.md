@@ -1,4 +1,4 @@
-[Terraform 실습실](../README.md) · [변경관리 방법론](../../../02-devops-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md) · [검토 기록 양식](CHANGE.md)
+[Terraform 실습실](../README.md) · [변경관리 방법론](../../../02-devops-sre-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md) · [검토 기록 양식](CHANGE.md)
 
 # 운영 PR 한 건을 끝까지 심사하기
 

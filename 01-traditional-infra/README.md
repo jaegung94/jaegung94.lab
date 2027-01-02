@@ -1,16 +1,16 @@
-[← Lab](../README.md) · [다음 분야 · DevOps & Platform →](../02-devops-platform/README.md)
+[← Lab](../README.md) · [다음 분야 · DevOps · SRE · Platform →](../02-devops-sre-platform/README.md)
 
 # Traditional Infra
 
-새벽에 서버 한 대를 꺼도 될까? 평소에 서로 대신 일하던 두 서버가 같은 스위치에 물려 있다면, 그 스위치를 내리는 날에는 둘 다 멈춘다. 이 분야에서는 요청 한 건이 어느 장비를 지나 어디에 기록되는지 따라간다. 각 글의 상황과 수치는 설명을 위한 가상 예시다.
+## 전통적 인프라의 운영 방법론
 
-먼저 장비를 쌓아 두는 선반인 랙을 그린다. 전원과 케이블, 디스크를 그린 뒤 그 위에 운영체제와 가상 머신(VM)을 올려 보자. 서로 다른 주소로 접속하던 서비스가 같은 장비를 쓰는 곳이 보인다.
-
-## 물리 환경의 운영 방법론
-
-[서버 한 대를 안전하게 비우는 방법](METHODS.md)에서 장비 하나를 지워 보고도 일이 계속되는지 확인한다. 남은 서버가 요청을 모두 처리할 수 있어도 데이터 변경에 필요한 표가 부족할 수 있다.
-
-[세 분야의 조직과 운영 문화](../TEAMS.md)에서는 DBA(데이터베이스 관리자)와 네트워크·서버 엔지니어가 같은 검색 장애를 두고 어떤 기록을 맞춰 보는지 따라간다.
+| 구분 | 운영 방식 | 관련 문서 |
+| --- | --- | --- |
+| 장비 점검 | 전원·네트워크·스토리지를 공유하는 범위를 파악한다. 남은 서버의 처리 용량을 계산한다. 투표로 변경을 확정하는 시스템은 필요한 표 수도 확인한다. | [서버 한 대를 안전하게 비우는 방법](METHODS.md) |
+| 조직과 역할 | 서버 엔지니어는 장비와 운영체제, 네트워크 엔지니어는 연결 경로, 데이터베이스 관리자(DBA)는 데이터 보호와 복구를 맡는다. | [세 분야의 조직과 운영 문화](../TEAMS.md) |
+| 협업과 운영 문화 | 담당자들이 작업의 영향을 함께 검토한다. 불확실한 점도 공유하고, 중단을 결정할 사람과 다음 근무자에게 넘길 내용을 정한다. | [역할 분담과 인계](../TEAMS.md#우리-조직에서는-누가-이-일을-맡을까) |
+| 변경 관리 | 원상 복구와 서비스 확인에 필요한 시간을 먼저 확보한다. 첫 장비의 응답 시간과 오류율을 확인한 뒤 다음 장비를 점검한다. | [서버 점검과 서비스 복귀](12-operations/README.md) |
+| 장애 복구 | 장비 장애에는 대기 서버 전환을, 데이터 손상에는 정상 시점으로의 복원을 검토한다. 복구 후 실제 업무 처리를 확인한다. | [서버 전환](10-high-availability/README.md) · [백업과 재해 복구](11-backup-dr/README.md) |
 
 ## 서버가 일을 처리하는 과정
 
@@ -41,12 +41,12 @@
 
 ## 장비 증상에서 다음 조사로
 
-- **한 랙만 느리다** → [열 상태](01-computer-architecture/README.md) · [스위치](04-network/README.md) · [VM 배치](06-virtualization/README.md) · [GPU 서버의 카드 연결](../03-ai-infrastructure/03-gpu-server/README.md)
+- **한 랙만 느리다** → [열 상태](01-computer-architecture/README.md) · [스위치](04-network/README.md) · [VM 배치](06-virtualization/README.md) · [GPU 서버의 카드 연결](../03-ai-infra-agent-ops/03-gpu-server/README.md)
 - **쓰기가 밀린다** → [장치 응답](05-storage/README.md)과 [DB 기록 대기](08-database/README.md)를 구분한다. [서버 전환](10-high-availability/README.md)과 [과거로 복원](11-backup-dr/README.md)의 목적도 다르다.
-- **점검을 자동화한다** → [복귀 기준](12-operations/README.md)을 [Ansible 중단 조건](../02-devops-platform/04-configuration-management/README.md)으로 옮긴다.
+- **점검을 자동화한다** → [복귀 기준](12-operations/README.md)을 [Ansible 중단 조건](../02-devops-sre-platform/04-configuration-management/README.md)으로 옮긴다.
 
 ## 운영 연습
 
 [점검 승인 실습으로 이동](../labs/01-maintenance/README.md) · 한 호스트를 비운 뒤 추가 장애가 생기면 웹 처리량과 정족수가 어떻게 달라지는지 계산한다.
 
-[처음부터 읽기](01-computer-architecture/README.md) · [클라우드에서 장애 영역 나누기](../02-devops-platform/01-cloud-architecture/README.md)
+[처음부터 읽기](01-computer-architecture/README.md) · [클라우드에서 장애 영역 나누기](../02-devops-sre-platform/01-cloud-architecture/README.md)

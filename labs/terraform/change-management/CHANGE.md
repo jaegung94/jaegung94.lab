@@ -1,4 +1,4 @@
-[변경 심사 실습](README.md) · [승인과 실행 권한 설계](../../../02-devops-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md)
+[변경 심사 실습](README.md) · [승인과 실행 권한 설계](../../../02-devops-sre-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md)
 
 # Terraform 변경 요청과 인계 기록
 
