@@ -12,13 +12,16 @@
 
 ## 실습
 
-[실습실](labs/README.md)에서는 [점검 승인](labs/01-maintenance/README.md), [배포 판단](labs/02-canary/README.md), [학습 지연](labs/03-training/README.md), [운영 봇의 게시 조건](labs/04-ops-review/README.md)을 가상 기록으로 검토합니다.
+AWS 관련 실습부터 정리합니다. 전체 자료는 [실습실](labs/README.md)에서 볼 수 있으며, 구상 항목은 아직 실습 자료가 없습니다.
 
-[Terraform 코드 실습](labs/terraform/README.md)은 서브넷 주소 설계부터 AWS S3 송신 경로까지 두 모듈을 조합하고 경계값을 시험하는 과정입니다.
-
-[운영 PR 심사 실습](labs/terraform/change-management/README.md)에서는 세 번째 서브넷 추가 요청을 받아 코드 변경과 실행 계획을 대조합니다. 승인 뒤 긴급 변경이 끼어들거나 일부 작업만 성공했을 때 누구에게 판단을 넘길지도 정합니다.
-
-[AWS 배포 리허설](labs/terraform/delivery/README.md)에서는 계정 없이 승인과 중단 조건을 시험합니다. 별도 실습 계정에서 쓰는 [당직자 런북](labs/terraform/delivery/RUNBOOK.md)은 승인 한 번으로 계획 대조부터 AWS 경로 확인까지 이어지는 과정을 다룹니다.
+| 실습 | 해볼 내용 | 상태 |
+| --- | --- | --- |
+| [AWS Terraform 모듈 설계하기](labs/terraform/README.md) | 서브넷 주소 설계부터 AWS S3 경로와 읽기 정책까지 두 모듈을 조합해 경계값을 검토 | 코드 실습 |
+| [운영 PR 심사하기](labs/terraform/change-management/README.md) | 서브넷 추가 요청의 코드 변경과 실행 계획을 대조하고 긴급 변경·부분 실패 시 인계를 검토 | 가상 변경 |
+| [AWS 배포 리허설하기](labs/terraform/delivery/README.md) | 계정 없이 승인과 중단 조건을 시험하고, 별도 실습 계정의 [당직자 반복](labs/terraform/delivery/RUNBOOK.md)에서는 계획부터 경로 확인까지 검토 | 리허설 |
+| AWS FinOps 태그 정책 설계하기 | 비용 배분에 필요한 태그 기준과 누락 점검 방식을 정리 | 구상 |
+| AWS 보안 아키텍처 설계하기 | 계정·권한·네트워크 경계와 로그 수집 방식을 설계하고 검토 | 구상 |
+| [AWS 옵저버빌리티 설계하기](labs/aws-observability.md) | 가상 주문 API의 SLO·신호 수집·대시보드·알림과 조사 경로를 설계하고 테스트 계정 신호와 비교 | 설계 실습 |
 
 ## 운영 상황에서 시작하기
 
