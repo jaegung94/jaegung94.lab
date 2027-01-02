@@ -188,4 +188,6 @@
 
 [모델 서버](../09-model-serving/README.md)가 밀리면 선택적인 요약 작업을 줄인다. 잘못된 권한으로 자료를 읽었다면 모델 버전만 되돌려 끝내지 않고 [검색·캐시·수신 범위](../13-ai-security/README.md)를 확인한다. 이전 방식만으로도 호출과 변경 검토가 끝까지 진행되는지 점검하는 일까지가 복귀 훈련이다.
 
+[별도 글 · 운영 에이전트가 직접 변경을 실행할 때](AGENT-CHANGE-MANAGEMENT.md)에서는 변경 도구를 가진 별개의 에이전트가 승인을 확인하고 작업을 수행한 뒤, 사람이 복구를 맡는 과정을 따라간다.
+
 [운영 봇 게시 실습](../../labs/04-ops-review/README.md) · [DevOps · SRE · Platform 목차](../../02-devops-sre-platform/README.md) · [Lab 처음으로](../../README.md)
