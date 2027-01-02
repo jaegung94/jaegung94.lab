@@ -15,6 +15,14 @@
 
 `paths`는 각 키의 서브넷과 테이블 ID를 반환한다. `endpoint_id`는 공통 게이트웨이의 식별자다. `paths`를 사용하는 호출자는 연결 작업과 엔드포인트 생성에 대한 의존성도 받는다. 계획 중 실제 ID는 아직 미정일 수 있다.
 
+## 입력 키와 상태 주소를 대조하기
+
+`blue` 한 개를 골라 [자원 정의](main.tf)에서 `for_each`와 `each.key`를 따라간다. [예제 루트](../../examples/private-egress/main.tf)의 호출 이름은 `paths`다. 설계표에는 다음 관계가 보여야 한다.
+
+- `module.paths.aws_route_table_association.private["blue"]`는 같은 키의 서브넷 ID와 테이블 ID를 참조한다.
+- `module.paths.aws_vpc_endpoint.artifacts`는 모든 전용 테이블 ID를 받는다. 키가 늘어도 엔드포인트는 한 개다.
+- [모의 시험](tests/gateway.tftest.hcl)은 키 집합과 정책을 검사한다. 연결 객체의 수가 맞아도 ID를 잘못 연결할 수 있다. 코드 검토에서는 양쪽 참조를, 적용 후에는 실제 ID의 대응을 확인한다.
+
 ### 정책을 어디까지 믿을 수 있을까
 
 [게이트웨이 정책](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html)은 지정한 역할과 `releases/*`의 `s3:GetObject`만 대상으로 삼는다. 이 엔드포인트를 통과하는 목록 조회, 다른 버킷 읽기, ECR 레이어 읽기는 허용하지 않는다. 역할과 버킷의 권한, 암호화 키 사용 권한, 실제 네트워크 조건도 별도로 필요할 수 있다. 기존 사용자가 일반 S3 접근을 기대하는 테이블에 이 정책을 적용하면 그 접근을 끊을 수 있다.

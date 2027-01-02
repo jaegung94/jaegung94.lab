@@ -230,4 +230,4 @@ CHG-024에서 S04까지 쓰기가 차단됐고, 파일과 작업 이력을 대�
 
 [코드로 인프라를 바꾸는 절차](../../02-devops-sre-platform/03-infrastructure-as-code/CHANGE-MANAGEMENT.md#작업계획서와-실행-계획의-차이)에서는 작업계획서의 판본과 단계별 캡처에 대응하는 기록을 코드 리뷰, 승인한 계획, 실제 실행 이력에서 찾는다.
 
-[점검 승인 실습](../../labs/01-maintenance/README.md) · [다음 분야 · DevOps · SRE · Platform](../../02-devops-sre-platform/README.md)
+[다음 분야 · DevOps · SRE · Platform](../../02-devops-sre-platform/README.md)

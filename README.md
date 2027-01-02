@@ -16,9 +16,8 @@ AWS 관련 실습부터 정리합니다. 전체 자료는 [실습실](labs/READM
 
 | 실습 | 내용 |
 | --- | --- |
-| [AWS Terraform 모듈 설계하기](labs/terraform/README.md) | 서브넷 주소 설계부터 AWS S3 경로와 읽기 정책까지 두 모듈을 조합해 경계값을 검토 |
-| [운영 PR 심사하기](labs/terraform/change-management/README.md) | 서브넷 추가 요청의 코드 변경과 실행 계획을 대조하고 긴급 변경·부분 실패 시 인계를 검토 |
+| [AWS Terraform 모듈 설계하기](labs/terraform/README.md) | 서브넷과 S3 경로를 두 모듈로 나누고 입력·출력, 환경별 상태와 CI/CD 승인 절차를 설계 |
 | [AWS 배포 리허설하기](labs/terraform/delivery/README.md) | 계정 없이 승인과 중단 조건을 시험하고, 별도 실습 계정의 [당직자 반복](labs/terraform/delivery/RUNBOOK.md)에서는 계획부터 경로 확인까지 검토 |
-| [AWS FinOps](labs/aws-finops.md) | 계정별 비용 추이와 태그를 분석해 공용비를 배분하고 월말 예산 예측, 사용량·요금 최적화와 정기 검토 기준을 설계 |
+| [AWS FinOps](labs/aws-finops.md) | 개발·스테이징 EC2의 태그별 중지·시작 예약과 업무 복귀를 점검하고 크기 조정, 유휴 자원 정리, 비용 알림과 약정을 검토 |
 | [AWS 보안 아키텍처 설계](labs/aws-security-architecture.md) | 주문 API의 계정·권한, 네트워크 경계와 로그 수집을 설계하고 가상 검증 기록으로 배포 승인 여부를 판단 |
 | [AWS 옵저버빌리티 설계하기](labs/aws-observability.md) | 가상 주문 API의 SLO·신호 수집·대시보드·알림과 조사 경로를 설계하고 테스트 계정 신호와 비교 |

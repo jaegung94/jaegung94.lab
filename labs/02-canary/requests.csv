@@ -1,5 +1,0 @@
-version,query_class,requests,bad
-stable,short,2000,2
-stable,long,8000,80
-candidate,short,9000,18
-candidate,long,1000,12

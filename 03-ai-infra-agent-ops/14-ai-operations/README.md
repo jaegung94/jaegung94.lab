@@ -98,4 +98,4 @@ Linux와 NVIDIA GPU를 쓰는 Slurm 클러스터를 가정한다. 4개 노드에
 
 [다음 · AI를 활용한 인프라 운영](../15-ai-for-operations/README.md)
 
-[학습 지연 실습](../../labs/03-training/README.md) · [Lab 처음으로](../../README.md)
+[Lab 처음으로](../../README.md)

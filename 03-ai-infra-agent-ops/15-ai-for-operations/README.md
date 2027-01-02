@@ -190,4 +190,4 @@
 
 [별도 글 · 운영 에이전트가 직접 변경을 실행할 때](AGENT-CHANGE-MANAGEMENT.md)에서는 변경 도구를 가진 별개의 에이전트가 승인을 확인하고 작업을 수행한 뒤, 사람이 복구를 맡는 과정을 따라간다.
 
-[운영 봇 게시 실습](../../labs/04-ops-review/README.md) · [DevOps · SRE · Platform 목차](../../02-devops-sre-platform/README.md) · [Lab 처음으로](../../README.md)
+[DevOps · SRE · Platform 목차](../../02-devops-sre-platform/README.md) · [Lab 처음으로](../../README.md)
