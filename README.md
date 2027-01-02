@@ -4,11 +4,11 @@
 
 세 분야의 순서는 시대적·기술적 변화에 따라 인프라 운영이 전통적인 기반에서 DevOps·SRE·Platform을 거쳐 AI Infra·Agent Ops로 확장되어 온 흐름을 반영합니다. 세 분야는 설계 선택과 운영 기준을 설명합니다. 각 분야의 방법론 글에서 판단 순서를 살펴보고, 목차에 있는 기술별 글로 들어가 구체적인 동작과 예외를 확인할 수 있습니다.
 
-| 분야 | 다루는 질문 |
+| 분야 | 내용 |
 | --- | --- |
-| [01 · Traditional Infra](01-traditional-infra/README.md) | 요청이 서버와 네트워크, 디스크를 어떻게 지나고 장애가 나면 데이터는 어떻게 지킬까? |
-| [02 · DevOps · SRE · Platform](02-devops-platform/README.md) | 여러 팀이 서비스를 자주 배포하면서도 변경의 영향을 어떻게 제한할까? |
-| [03 · AI Infra · Agent Ops](03-ai-infrastructure/README.md) | GPU를 여러 작업에 나눠 쓰며 학습 처리량과 추론 응답 시간을 어떻게 관리할까? |
+| [01 · Traditional Infra](01-traditional-infra/README.md) | 컴퓨터 구조와 운영체제, Linux, 네트워크·스토리지, 가상화, 웹·데이터베이스, 보안, 고가용성·백업과 장애 복구 등 물리 기반 인프라 운영 |
+| [02 · DevOps · SRE · Platform](02-devops-platform/README.md) | 클라우드와 AWS, IaC·구성 관리, 컨테이너·Kubernetes, CI/CD·GitOps, 관측성·SRE, 플랫폼 엔지니어링과 보안·비용 관리 |
+| [03 · AI Infra · Agent Ops](03-ai-infrastructure/README.md) | GPU 서버·네트워크·스토리지와 클러스터, 분산 학습·모델 서빙·LLM 추론, MLOps와 AI·에이전트를 활용한 인프라 운영 |
 
 ## 실습
 
