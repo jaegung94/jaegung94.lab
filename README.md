@@ -14,14 +14,14 @@
 
 AWS 관련 실습부터 정리합니다. 전체 자료는 [실습실](labs/README.md)에서 볼 수 있으며, 구상 항목은 아직 실습 자료가 없습니다.
 
-| 실습 | 해볼 내용 | 상태 |
-| --- | --- | --- |
-| [AWS Terraform 모듈 설계하기](labs/terraform/README.md) | 서브넷 주소 설계부터 AWS S3 경로와 읽기 정책까지 두 모듈을 조합해 경계값을 검토 | 코드 실습 |
-| [운영 PR 심사하기](labs/terraform/change-management/README.md) | 서브넷 추가 요청의 코드 변경과 실행 계획을 대조하고 긴급 변경·부분 실패 시 인계를 검토 | 가상 변경 |
-| [AWS 배포 리허설하기](labs/terraform/delivery/README.md) | 계정 없이 승인과 중단 조건을 시험하고, 별도 실습 계정의 [당직자 반복](labs/terraform/delivery/RUNBOOK.md)에서는 계획부터 경로 확인까지 검토 | 리허설 |
-| AWS FinOps 태그 정책 설계하기 | 비용 배분에 필요한 태그 기준과 누락 점검 방식을 정리 | 구상 |
-| AWS 보안 아키텍처 설계하기 | 계정·권한·네트워크 경계와 로그 수집 방식을 설계하고 검토 | 구상 |
-| [AWS 옵저버빌리티 설계하기](labs/aws-observability.md) | 가상 주문 API의 SLO·신호 수집·대시보드·알림과 조사 경로를 설계하고 테스트 계정 신호와 비교 | 설계 실습 |
+| 실습 | 내용 |
+| --- | --- |
+| [AWS Terraform 모듈 설계하기](labs/terraform/README.md) | 서브넷 주소 설계부터 AWS S3 경로와 읽기 정책까지 두 모듈을 조합해 경계값을 검토 |
+| [운영 PR 심사하기](labs/terraform/change-management/README.md) | 서브넷 추가 요청의 코드 변경과 실행 계획을 대조하고 긴급 변경·부분 실패 시 인계를 검토 |
+| [AWS 배포 리허설하기](labs/terraform/delivery/README.md) | 계정 없이 승인과 중단 조건을 시험하고, 별도 실습 계정의 [당직자 반복](labs/terraform/delivery/RUNBOOK.md)에서는 계획부터 경로 확인까지 검토 |
+| AWS FinOps | 비용 가시화와 분석, 태그와 비용 배분, 예산과 예측, 사용량과 요금 최적화, 거버넌스와 지속적인 개선 |
+| AWS 보안 아키텍처 설계 | 계정과 권한, 네트워크 경계, 로그 수집을 포함한 보안 구조 설계와 검토 |
+| [AWS 옵저버빌리티 설계하기](labs/aws-observability.md) | 가상 주문 API의 SLO·신호 수집·대시보드·알림과 조사 경로를 설계하고 테스트 계정 신호와 비교 |
 
 ## 운영 상황에서 시작하기
 
