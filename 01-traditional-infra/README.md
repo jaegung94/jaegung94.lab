@@ -39,14 +39,4 @@
 | [11 · 백업과 재해 복구](11-backup-dr/README.md) | 복원 가능한 마지막 시각과 서비스 재개 시각을 어떻게 구할까? |
 | [12 · 서버 점검과 서비스 복귀](12-operations/README.md) | 한 번에 몇 대까지 재부팅할 수 있을까? |
 
-## 장비 증상에서 다음 조사로
-
-- **한 랙만 느리다** → [열 상태](01-computer-architecture/README.md) · [스위치](04-network/README.md) · [VM 배치](06-virtualization/README.md) · [GPU 서버의 카드 연결](../03-ai-infra-agent-ops/03-gpu-server/README.md)
-- **쓰기가 밀린다** → [장치 응답](05-storage/README.md)과 [DB 기록 대기](08-database/README.md)를 구분한다. [서버 전환](10-high-availability/README.md)과 [과거로 복원](11-backup-dr/README.md)의 목적도 다르다.
-- **점검을 자동화한다** → [복귀 기준](12-operations/README.md)을 [Ansible 중단 조건](../02-devops-sre-platform/04-configuration-management/README.md)으로 옮긴다.
-
-## 운영 연습
-
-[점검 승인 실습으로 이동](../labs/01-maintenance/README.md) · 한 호스트를 비운 뒤 추가 장애가 생기면 웹 처리량과 정족수가 어떻게 달라지는지 계산한다.
-
 [처음부터 읽기](01-computer-architecture/README.md) · [클라우드에서 장애 영역 나누기](../02-devops-sre-platform/01-cloud-architecture/README.md)
